@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_v4 = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -6,14 +6,18 @@
   <title>ATS Clean CV — Offline ATS-Optimized Resume Builder &amp; Formatter</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-2: #1f242e;
-      --border: #2b3240;
-      --text: #e6eaf2;
-      --muted: #96a0b5;
+      --bg: #0d1016;
+      --surface: #151922;
+      --surface-2: #1d2330;
+      --surface-3: #252c3c;
+      --border: #2c3547;
+      --border-focus: #3b82f6;
+      --text: #eef2f9;
+      --text-soft: #cbd5e1;
+      --muted: #8f9bb3;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
       --ok: #22c55e;
       --warn: #f59e0b;
       --bad: #ef4444;
@@ -40,7 +44,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at top, #181f2e 0%, #0f1115 65%);
+      background: radial-gradient(circle at top, #182032 0%, #0d1016 68%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -120,7 +124,6 @@
       font-size: 13.5px;
       font-family: var(--ui-font);
       outline: none;
-      transition: border-color 0.15s;
     }
 
     .lock-input-group input:focus {
@@ -171,7 +174,9 @@
       line-height: 1.45;
     }
 
-    /* Top Toolbar */
+    /* ================================
+       TOP TOOLBAR
+       ================================ */
     .topbar {
       position: sticky;
       top: 0;
@@ -180,9 +185,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: rgba(15, 17, 21, 0.94);
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(13, 16, 22, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -194,8 +199,8 @@
     }
 
     .brand-badge {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       display: grid;
@@ -210,7 +215,6 @@
       margin: 0;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
     .brand p {
@@ -234,14 +238,14 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 7px 11px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, transform 0.05s;
     }
 
     button:hover, .file-label:hover, select:hover {
-      background: #282f3c;
-      border-color: #3d475c;
+      background: var(--surface-3);
+      border-color: #414e68;
     }
 
     button:active { transform: translateY(1px); }
@@ -255,6 +259,17 @@
     button.primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    button.soft-accent {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.38);
+      color: #93c5fd;
+    }
+
+    button.soft-accent:hover {
+      background: rgba(59, 130, 246, 0.24);
+      color: #ffffff;
     }
 
     button.ghost-danger {
@@ -285,12 +300,12 @@
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      min-width: 245px;
+      min-width: 250px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
       display: none;
       z-index: 60;
     }
@@ -335,15 +350,17 @@
       margin: 5px 4px;
     }
 
-    /* Workspace Layout */
+    /* ================================
+       WORKSPACE LAYOUT
+       ================================ */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(360px, 470px) 1fr;
+      grid-template-columns: minmax(420px, 550px) 1fr;
       gap: 0;
-      min-height: calc(100vh - 57px);
+      min-height: calc(100vh - 53px);
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1060px) {
       .workspace {
         grid-template-columns: 1fr;
       }
@@ -353,12 +370,13 @@
     .editor-pane {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 16px;
+      padding: 14px 16px 28px;
       overflow-y: auto;
-      max-height: calc(100vh - 57px);
+      max-height: calc(100vh - 53px);
+      scroll-behavior: smooth;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1060px) {
       .editor-pane {
         max-height: none;
         border-right: none;
@@ -370,10 +388,10 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       background: var(--bg);
       padding: 4px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
     }
 
@@ -381,26 +399,82 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 7px 8px;
+      padding: 8px 8px;
       border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
     .tab-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
+    /* Quick Jump Bar inside CV Content */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+      padding: 7px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .jump-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
+    /* Quick Start Template Bar */
+    .template-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 9px;
+    }
+
+    .template-bar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .template-bar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Cards & Form Controls */
     .card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px;
+      padding: 14px;
       margin-bottom: 12px;
     }
 
@@ -417,66 +491,95 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .count-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #93c5fd;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
     .field {
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .field:last-child { margin-bottom: 0; }
 
     .field label {
       display: block;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--text-soft);
       margin-bottom: 4px;
     }
 
-    input[type="text"], input[type="email"], textarea {
+    input[type="text"], input[type="email"], textarea, .field select {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       color: var(--text);
-      padding: 7px 9px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      font-size: 13px;
       font-family: var(--ui-font);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, .field select:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     textarea {
       resize: vertical;
-      min-height: 70px;
+      min-height: 68px;
       line-height: 1.45;
     }
 
     .entry-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 9px;
+      padding: 11px;
       margin-bottom: 10px;
+    }
+
+    .entry-box:last-child {
+      margin-bottom: 0;
     }
 
     .entry-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       font-size: 12px;
       font-weight: 700;
       color: #93c5fd;
@@ -488,16 +591,215 @@
     }
 
     .mini-btn {
-      padding: 3px 7px;
+      padding: 4px 8px;
       font-size: 11px;
       border-radius: 5px;
     }
 
     .hint {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
       margin: 4px 0 0;
       line-height: 1.4;
+    }
+
+    /* ================================
+       FROM - TO DATE & CHECKBOX ROW
+       ================================ */
+    .to-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .to-row input[type="text"] {
+      flex: 1;
+    }
+
+    .present-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .present-toggle input[type="checkbox"] {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* ================================
+       EASY TAG / CHIP BUILDER (SKILLS & SOFT SKILLS)
+       ================================ */
+    .skill-subbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .skill-subbox:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .chip-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      min-height: 40px;
+      cursor: text;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .chip-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid #38445c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .skill-chip.soft {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+    }
+
+    .skill-chip button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .skill-chip button:hover {
+      color: #fca5a5;
+      background: transparent;
+    }
+
+    .chip-input {
+      flex: 1 1 130px;
+      min-width: 120px;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 3px 4px !important;
+      font-size: 12.5px !important;
+      color: var(--text);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .quick-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px dashed #3d4963;
+      color: var(--text-soft);
+    }
+
+    .quick-pill:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
+    /* ================================
+       EASY ROW LISTS (LANGUAGES, LINKS, RESPONSIBILITIES)
+       ================================ */
+    .inline-row {
+      display: grid;
+      grid-template-columns: 1fr 155px auto;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .inline-row:last-child { margin-bottom: 0; }
+
+    .link-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .link-row:last-child { margin-bottom: 0; }
+
+    .bullet-row {
+      display: grid;
+      grid-template-columns: 16px 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .bullet-marker {
+      color: #60a5fa;
+      font-weight: 800;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .icon-del {
+      padding: 6px 9px;
+      font-size: 12px;
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .icon-del:hover {
+      background: rgba(239, 68, 68, 0.2);
     }
 
     /* ATS Audit Panel */
@@ -606,16 +908,16 @@
 
     /* Right Preview Pane */
     .preview-pane {
-      background: #232731;
-      padding: 26px 20px 50px;
+      background: #222630;
+      padding: 24px 20px 50px;
       overflow-y: auto;
-      max-height: calc(100vh - 57px);
+      max-height: calc(100vh - 53px);
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1060px) {
       .preview-pane { max-height: none; }
     }
 
@@ -699,11 +1001,6 @@
       font-size: 9.5pt;
       color: #222222;
       word-break: break-word;
-    }
-
-    .cv-contact a {
-      color: #111111;
-      text-decoration: none;
     }
 
     .cv-section {
@@ -869,12 +1166,12 @@
       <div class="brand-badge">ATS</div>
       <div>
         <h1>ATS Clean CV</h1>
-        <p>100% Local &bull; Zero-Bloat Single-Column ATS Resume Formatter</p>
+        <p>Easy Section Builder &bull; 100% Local Single-Column ATS Formatter</p>
       </div>
     </div>
 
     <div class="actions">
-      <button type="button" id="btn-sanitize" title="Strip smart quotes, hidden Unicode chars, extra spaces, and non-ATS symbols">Sanitize Text</button>
+      <button type="button" id="btn-sanitize" title="Strip smart quotes, hidden Unicode chars, and extra spaces">Sanitize Text</button>
       <label class="file-label" title="Load a previously saved JSON backup">
         Load JSON
         <input type="file" id="input-load-json" class="file-input" accept=".json,application/json" />
@@ -916,100 +1213,172 @@
   </header>
 
   <main class="workspace">
-    <!-- LEFT: EDITOR & ATS LINTER -->
-    <section class="editor-pane" aria-label="CV Editor and ATS Tools">
+    <!-- LEFT: EASY FORM EDITOR & ATS LINTER -->
+    <section class="editor-pane" id="editor-pane" aria-label="CV Editor and ATS Tools">
       <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="content">1. CV Content</button>
-        <button type="button" class="tab-btn" data-tab="ats">2. ATS Audit</button>
-        <button type="button" class="tab-btn" data-tab="format">3. Format</button>
+        <button type="button" class="tab-btn active" data-tab="content">1. Fill CV</button>
+        <button type="button" class="tab-btn" data-tab="ats">2. ATS Score</button>
+        <button type="button" class="tab-btn" data-tab="format">3. Layout</button>
       </div>
 
-      <!-- TAB 1: CONTENT -->
+      <!-- TAB 1: EASY CONTENT FILLER -->
       <div class="tab-panel active" id="tab-content">
-        <div class="card">
+        <!-- Quick Jump Navigation -->
+        <div class="jump-bar" aria-label="Jump to section">
+          <button type="button" class="jump-pill" data-jump="sec-contact">Contact</button>
+          <button type="button" class="jump-pill" data-jump="sec-summary">Summary</button>
+          <button type="button" class="jump-pill" data-jump="sec-skills">Skills</button>
+          <button type="button" class="jump-pill" data-jump="sec-languages">Languages</button>
+          <button type="button" class="jump-pill" data-jump="sec-experience">Experience</button>
+          <button type="button" class="jump-pill" data-jump="sec-projects">Projects</button>
+          <button type="button" class="jump-pill" data-jump="sec-education">Education</button>
+          <button type="button" class="jump-pill" data-jump="sec-certs">Certifications</button>
+        </div>
+
+        <!-- Quick Start / Clear Bar -->
+        <div class="template-bar">
+          <span class="template-bar-label">Quick Start:</span>
+          <div class="template-bar-controls">
+            <button type="button" class="mini-btn ghost-danger" id="btn-clear-all" title="Empty all boxes to start fresh">Clear All Boxes</button>
+            <button type="button" class="mini-btn soft-accent" id="btn-load-photo-preset" title="Fill with Photo Editor & Retoucher sample">Photo Editor Sample</button>
+            <button type="button" class="mini-btn" id="btn-load-dev-preset" title="Fill with Software Engineer sample">Tech Sample</button>
+          </div>
+        </div>
+
+        <!-- 1. CONTACT INFORMATION -->
+        <div class="card" id="sec-contact">
           <div class="card-header">
             <h2 class="card-title">Contact Information</h2>
-            <button type="button" class="mini-btn ghost-danger" id="btn-reset">Reset Sample</button>
           </div>
           <div class="grid-2">
             <div class="field">
               <label for="f-name">Full Name</label>
-              <input type="text" id="f-name" placeholder="Jordan Taylor" />
+              <input type="text" id="f-name" placeholder="Sakib Ahmed" />
             </div>
             <div class="field">
-              <label for="f-headline">Target Role / Headline</label>
-              <input type="text" id="f-headline" placeholder="Senior Product Analyst" />
+              <label for="f-headline">Job Title / Headline</label>
+              <input type="text" id="f-headline" placeholder="E-Commerce Photo Editor & Retoucher" />
             </div>
             <div class="field">
-              <label for="f-email">Email</label>
-              <input type="email" id="f-email" placeholder="jordan.taylor@email.com" />
+              <label for="f-email">Email Address</label>
+              <input type="email" id="f-email" placeholder="you@example.com" />
             </div>
             <div class="field">
-              <label for="f-phone">Phone</label>
-              <input type="text" id="f-phone" placeholder="+1 (555) 234-5678" />
+              <label for="f-phone">Phone Number</label>
+              <input type="text" id="f-phone" placeholder="+880 1XXX-XXXXXX" />
             </div>
             <div class="field">
-              <label for="f-location">City, Country / State</label>
-              <input type="text" id="f-location" placeholder="Austin, TX" />
+              <label for="f-city">City</label>
+              <input type="text" id="f-city" placeholder="Mirpur, Kushtia" />
             </div>
             <div class="field">
-              <label for="f-links">LinkedIn / Portfolio (separate with |)</label>
-              <input type="text" id="f-links" placeholder="linkedin.com/in/jordantaylor | github.com/jtaylor" />
+              <label for="f-country">Country</label>
+              <input type="text" id="f-country" placeholder="Bangladesh" />
             </div>
+          </div>
+          <div class="field" style="margin-top:9px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label style="margin:0;">Portfolio / LinkedIn / Fiverr Links</label>
+              <button type="button" class="mini-btn soft-accent" id="btn-add-link">+ Add Link</button>
+            </div>
+            <div id="links-list"></div>
           </div>
         </div>
 
-        <div class="card">
+        <!-- 2. PROFESSIONAL SUMMARY -->
+        <div class="card" id="sec-summary">
           <div class="card-header">
             <h2 class="card-title">Professional Summary</h2>
           </div>
           <div class="field">
-            <textarea id="f-summary" rows="3" placeholder="2-4 concise sentences with years of experience, core domain, and measurable impact."></textarea>
+            <label for="f-summary">2–4 short sentences about your experience, core skills, and key results</label>
+            <textarea id="f-summary" rows="3" placeholder="Write a concise summary of your experience and strengths..."></textarea>
           </div>
         </div>
 
-        <div class="card">
+        <!-- 3. SKILLS & SOFT SKILLS -->
+        <div class="card" id="sec-skills">
           <div class="card-header">
-            <h2 class="card-title">Skills / Core Competencies</h2>
+            <h2 class="card-title">Skills &amp; Soft Skills <span class="count-badge" id="badge-skills">0</span></h2>
           </div>
-          <div class="field">
-            <label for="f-skills">One category per line using "Category: Skill 1, Skill 2"</label>
-            <textarea id="f-skills" rows="4" placeholder="Languages: Python, SQL, JavaScript"></textarea>
+
+          <!-- Hard / Technical Skills Box -->
+          <div class="skill-subbox">
+            <div class="skill-subhead">
+              <span>Hard / Technical Skills</span>
+              <span class="hint" style="margin:0;">Press Enter or Comma to add</span>
+            </div>
+            <div class="chip-box" id="hard-chip-box">
+              <div id="hard-chips-wrap" style="display:contents;"></div>
+              <input type="text" id="hard-chip-input" class="chip-input" placeholder="+ Add technical skill (e.g. Adobe Photoshop)..." />
+            </div>
+            <div class="quick-pills" id="hard-suggestions"></div>
+          </div>
+
+          <!-- Soft Skills Box -->
+          <div class="skill-subbox">
+            <div class="skill-subhead">
+              <span style="color:#86efac;">Soft Skills</span>
+              <span class="hint" style="margin:0;">Press Enter or Comma to add</span>
+            </div>
+            <div class="chip-box" id="soft-chip-box">
+              <div id="soft-chips-wrap" style="display:contents;"></div>
+              <input type="text" id="soft-chip-input" class="chip-input" placeholder="+ Add soft skill (e.g. Team Leadership)..." />
+            </div>
+            <div class="quick-pills" id="soft-suggestions"></div>
           </div>
         </div>
 
-        <div class="card">
+        <!-- 4. LANGUAGES -->
+        <div class="card" id="sec-languages">
           <div class="card-header">
-            <h2 class="card-title">Professional Experience</h2>
-            <button type="button" class="mini-btn" id="btn-add-exp">+ Add Role</button>
+            <h2 class="card-title">Languages <span class="count-badge" id="badge-languages">0</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-lang">+ Add Language</button>
+          </div>
+          <div id="languages-list"></div>
+          <div class="quick-pills">
+            <span class="hint" style="margin:0;">Quick add:</span>
+            <button type="button" class="quick-pill" data-quick-lang="Bengali|Native">Bengali (Native)</button>
+            <button type="button" class="quick-pill" data-quick-lang="English|Fluent">English (Fluent)</button>
+            <button type="button" class="quick-pill" data-quick-lang="Hindi|Conversational">Hindi (Conversational)</button>
+            <button type="button" class="quick-pill" data-quick-lang="Arabic|Basic">Arabic (Basic)</button>
+          </div>
+        </div>
+
+        <!-- 5. PROFESSIONAL EXPERIENCE -->
+        <div class="card" id="sec-experience">
+          <div class="card-header">
+            <h2 class="card-title">Experience <span class="count-badge" id="badge-exp">0</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-exp">+ Add Job</button>
           </div>
           <div id="exp-list"></div>
         </div>
 
-        <div class="card">
+        <!-- 6. PROJECTS -->
+        <div class="card" id="sec-projects">
           <div class="card-header">
-            <h2 class="card-title">Projects (Optional)</h2>
-            <button type="button" class="mini-btn" id="btn-add-proj">+ Add Project</button>
+            <h2 class="card-title">Projects <span class="count-badge" id="badge-proj">0</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-proj">+ Add Project</button>
           </div>
           <div id="proj-list"></div>
         </div>
 
-        <div class="card">
+        <!-- 7. EDUCATION -->
+        <div class="card" id="sec-education">
           <div class="card-header">
-            <h2 class="card-title">Education</h2>
-            <button type="button" class="mini-btn" id="btn-add-edu">+ Add Education</button>
+            <h2 class="card-title">Education <span class="count-badge" id="badge-edu">0</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-edu">+ Add Education</button>
           </div>
           <div id="edu-list"></div>
         </div>
 
-        <div class="card">
+        <!-- 8. CERTIFICATIONS -->
+        <div class="card" id="sec-certs">
           <div class="card-header">
-            <h2 class="card-title">Certifications (Optional)</h2>
+            <h2 class="card-title">Certifications <span class="count-badge" id="badge-certs">0</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-cert">+ Add Certification</button>
           </div>
-          <div class="field">
-            <label for="f-certs">One certification per line</label>
-            <textarea id="f-certs" rows="3" placeholder="AWS Certified Solutions Architect - Associate (2025)"></textarea>
-          </div>
+          <div id="certs-list"></div>
         </div>
       </div>
 
@@ -1036,7 +1405,7 @@
           </div>
           <div class="field">
             <label for="f-jd">Paste target Job Description to compare keywords locally</label>
-            <textarea id="f-jd" rows="5" placeholder="Paste the job requirements here to check matched vs. missing keywords..."></textarea>
+            <textarea id="f-jd" rows="5" placeholder="Paste job requirements here to see matched vs. missing keywords..."></textarea>
           </div>
           <div id="jd-results" class="hint">Paste a job description above to analyze keyword coverage.</div>
         </div>
@@ -1059,14 +1428,14 @@
           <div class="grid-2">
             <div class="field">
               <label for="opt-size">Paper Size</label>
-              <select id="opt-size" style="width:100%;">
+              <select id="opt-size">
                 <option value="letter">US Letter (8.5 x 11 in)</option>
                 <option value="a4">A4 (210 x 297 mm)</option>
               </select>
             </div>
             <div class="field">
               <label for="opt-font">ATS-Safe Font</label>
-              <select id="opt-font" style="width:100%;">
+              <select id="opt-font">
                 <option value="arial">Arial / Helvetica (Sans)</option>
                 <option value="calibri">Calibri / Segoe UI (Sans)</option>
                 <option value="serif">Georgia / Times (Serif)</option>
@@ -1074,14 +1443,14 @@
             </div>
             <div class="field">
               <label for="opt-align">Header Alignment</label>
-              <select id="opt-align" style="width:100%;">
+              <select id="opt-align">
                 <option value="left">Left Aligned</option>
                 <option value="center">Centered</option>
               </select>
             </div>
             <div class="field">
               <label for="opt-density">Spacing Density</label>
-              <select id="opt-density" style="width:100%;">
+              <select id="opt-density">
                 <option value="standard">Standard (Readable)</option>
                 <option value="compact">Compact (Fit 1 Page)</option>
               </select>
@@ -1122,12 +1491,7 @@
     (function () {
       /* ===========================================================
          PASSWORD & ACCESS CONFIGURATION — EDIT YOUR PASSWORD HERE
-         ===========================================================
-         Option A (Fastest): Change ACCESS_PASSWORD below.
-         Option B (Hidden from casual view-source on GitHub):
-           1. Leave ACCESS_PASSWORD as ""
-           2. Put your password's SHA-256 hex hash in ACCESS_PASSWORD_SHA256
-      */
+         =========================================================== */
       const TOOL_CONFIG = {
         ENABLE_PASSWORD_LOCK: true,
         ACCESS_PASSWORD: "ats2026",
@@ -1137,8 +1501,8 @@
         LOCK_HELP_TEXT: "Need the access password? Message the creator to get your password."
       };
 
-      const SESSION_AUTH_KEY = "ats_clean_cv_unlocked_v2";
-      const STORAGE_KEY = "ats_clean_cv_v1";
+      const SESSION_AUTH_KEY = "ats_clean_cv_unlocked_v4";
+      const STORAGE_KEY = "ats_clean_cv_v4";
 
       // Pure-JS SHA-256 (works offline on file:// as well as HTTPS / GitHub Pages)
       function sha256Hex(ascii) {
@@ -1149,7 +1513,6 @@
         const maxWord = mathPow(2, 32);
         let result = "";
         const words = [];
-        const asciiBitLength = ascii.length * 8;
         const hash = [];
         const k = [];
         let primeCounter = 0;
@@ -1241,9 +1604,7 @@
 
       function verifyPassword(input) {
         const hashTarget = (TOOL_CONFIG.ACCESS_PASSWORD_SHA256 || "").trim().toLowerCase();
-        if (hashTarget) {
-          return sha256Hex(input) === hashTarget;
-        }
+        if (hashTarget) return sha256Hex(input) === hashTarget;
         return input === TOOL_CONFIG.ACCESS_PASSWORD;
       }
 
@@ -1277,50 +1638,174 @@
         }
       });
 
-      btnLockNow.addEventListener("click", () => {
-        lockApp();
-      });
+      btnLockNow.addEventListener("click", lockApp);
 
       // ================================
-      // CV DATA & EDITOR LOGIC
+      // PRESETS & STRUCTURED STATE
       // ================================
-      const DEFAULT_DATA = {
+      const BLANK_DATA = {
+        name: "",
+        headline: "",
+        email: "",
+        phone: "",
+        city: "",
+        country: "",
+        links: [""],
+        summary: "",
+        hardSkills: [],
+        softSkills: [],
+        languages: [{ name: "", level: "Native" }],
+        experience: [
+          { role: "", company: "", location: "", from: "", to: "", current: false, bullets: [""] }
+        ],
+        projects: [],
+        education: [
+          { degree: "", subject: "", school: "", year: "", location: "", details: "" }
+        ],
+        certs: [],
+        options: { size: "letter", font: "arial", align: "left", density: "standard" }
+      };
+
+      const PHOTO_EDITOR_PRESET = {
+        name: "Sakib Ahmed",
+        headline: "Senior E-Commerce Photo Editor, Retoucher & Amazon Listing Designer",
+        email: "sakib9296@gmail.com",
+        phone: "+880 1927-991094",
+        city: "Mirpur, Kushtia",
+        country: "Bangladesh",
+        links: [
+          "fiverr.com/sakibahmed96",
+          "behance.net/sakibahmed96",
+          "linkedin.com/in/sakibahmed06"
+        ],
+        summary: "Results-driven E-Commerce Photo Editor, Retoucher, and Amazon Listing Designer with 6+ years of commercial experience (active on Fiverr since June 2020 with Level 1 Seller status and a 5.0-star rating across 146 client reviews). Proven track record of collaborating with 250+ global photographers, product photography studios, and brand owners while leading a dedicated retouching team for high-volume catalog production. Specializes in manual Adobe Photoshop and Adobe Lightroom workflows, including Pen Tool clipping paths with 0.5px feathering, pure white background extraction, jewelry and apparel ghost mannequin retouching, portrait frequency separation, and manual HDR/flambient real estate editing.",
+        hardSkills: [
+          "Adobe Photoshop",
+          "Adobe Lightroom",
+          "Manual Pen Tool Clipping Path (0.5px Feather)",
+          "Pure White Background Removal",
+          "Natural Drop & Reflection Shadows",
+          "Ghost Mannequin & Neck Joint",
+          "Jewelry Metal & Gemstone Retouching",
+          "Frequency Separation",
+          "Manual HDR & Flambient Blending",
+          "Color Correction & Food Grading",
+          "Amazon Listing Design & Infographics",
+          "Bulk Batch Processing",
+          "4K Image Upscaling",
+          "Image SEO & File Info Metadata"
+        ],
+        softSkills: [
+          "Team Leadership",
+          "Client Communication",
+          "Attention to Detail",
+          "Deadline Management",
+          "Quality Control",
+          "Problem Solving"
+        ],
+        languages: [
+          { name: "Bengali", level: "Native" },
+          { name: "English", level: "Fluent" }
+        ],
+        experience: [
+          {
+            role: "Senior E-Commerce Photo Editor & Retoucher",
+            company: "Fiverr (sakibahmed96) & Upwork — Freelance",
+            location: "Mirpur, Kushtia, Bangladesh (Remote)",
+            from: "Jun 2020",
+            to: "Present",
+            current: true,
+            bullets: [
+              "Delivered commercial photo editing, retouching, and Amazon listing design for 250+ global photographers, product studios, and brand owners, maintaining a 5.0-star rating across 146 client reviews.",
+              "Executed hand-drawn Pen Tool clipping paths with 0.5px feathering, pure white background extraction, and natural drop shadows compliant with Amazon, Shopify, Etsy, Alibaba, and Walmart standards.",
+              "Performed specialized retouching across high-end jewelry (metal color correction and gemstone enhancement), apparel (invisible ghost mannequin, neck joint, wrinkle removal, symmetry correction, and cloth replacement), and food color grading.",
+              "Edited residential and commercial real estate photography using manual HDR and flambient blending in Adobe Photoshop and Lightroom for crisp window pulls and balanced interior lighting."
+            ]
+          },
+          {
+            role: "Photo Retouching Team Lead",
+            company: "ClippingPathBD",
+            location: "Mirpur, Kushtia, Bangladesh",
+            from: "Jun 2020",
+            to: "Present",
+            current: true,
+            bullets: [
+              "Led a specialized photo retouching team to process high-volume bulk product catalogs with consistent color accuracy, edge precision, and on-time delivery for international clients including turbukse.no.",
+              "Standardized quality-control workflows for corporate headshot and family portrait retouching using non-destructive Frequency Separation and 4K resolution upscaling.",
+              "Implemented systematic image SEO across client deliverables using hyphen-separated keyword filenames, sRGB color calibration, and embedded Adobe Photoshop File Info metadata."
+            ]
+          }
+        ],
+        projects: [
+          {
+            name: "Global E-Commerce & Amazon Listing Retouching Portfolio",
+            tech: "Adobe Photoshop, Adobe Lightroom, Manual Pen Tool, Frequency Separation",
+            dates: "2020 - 2026",
+            bullets: [
+              "Completed end-to-end catalog retouching and Amazon listing visual optimization across jewelry, technical outdoor apparel, food, and consumer goods for 250+ international brands and studios.",
+              "Delivered consistent bulk background extraction, invisible ghost mannequin composites, and high-resolution sRGB assets optimized for marketplace conversion."
+            ]
+          },
+          {
+            name: "Adobe Photoshop Tutorials & 7-Day Headshot Retouching Course",
+            tech: "Adobe Photoshop, Adobe Premiere Pro, DaVinci Resolve, YouTube SEO",
+            dates: "2026",
+            bullets: [
+              "Produced step-by-step educational YouTube tutorials covering manual background removal, real estate HDR/flambient editing, headshot retouching, and invisible subject clipping paths.",
+              "Developed promotional campaign assets and curriculum materials for a 7-day Global Photoshop Editing Course focused on commercial headshot retouching."
+            ]
+          }
+        ],
+        education: [
+          {
+            degree: "Higher Secondary Certificate (HSC)",
+            subject: "Humanities / General",
+            school: "Mirpur Mahmudul Haque College",
+            year: "2018",
+            location: "Kushtia, Bangladesh",
+            details: ""
+          }
+        ],
+        certs: [
+          "Fiverr Level 1 Seller — Verified E-Commerce Photo Editing & Retouching Specialist (146 Reviews, 5.0 Rating)",
+          "Adobe Photoshop & Lightroom Commercial Retouching — Pen Tool Clipping Path, Frequency Separation & HDR/Flambient"
+        ],
+        options: { size: "letter", font: "arial", align: "left", density: "standard" }
+      };
+
+      const TECH_PRESET = {
         name: "Alex Rivera",
         headline: "Full-Stack Software Engineer",
         email: "alex.rivera@example.com",
         phone: "+1 (555) 390-1824",
-        location: "Austin, TX",
-        links: "linkedin.com/in/alexrivera | github.com/alexrivera",
+        city: "Austin, TX",
+        country: "United States",
+        links: ["linkedin.com/in/alexrivera", "github.com/alexrivera"],
         summary: "Results-driven Full-Stack Software Engineer with 6+ years of experience designing scalable web applications, REST APIs, and automated data pipelines. Proven track record of reducing cloud latency by 42%, accelerating release velocity, and delivering reliable client-side and backend tools used by 250K+ monthly active users.",
-        skills: [
-          "Languages: JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3",
-          "Frameworks & Libraries: React, Node.js, Express, Next.js, FastAPI",
-          "Cloud & DevOps: AWS (EC2, S3, Lambda), Docker, GitHub Actions, PostgreSQL, Redis",
-          "Practices: System Design, Automated Testing, CI/CD, Performance Optimization, Agile/Scrum"
-        ].join("\n"),
+        hardSkills: [
+          "JavaScript (ES6+)", "TypeScript", "Python", "SQL", "React", "Node.js",
+          "Express", "Next.js", "AWS (EC2, S3, Lambda)", "Docker", "PostgreSQL", "Redis"
+        ],
+        softSkills: [
+          "Technical Leadership", "System Architecture", "Agile Collaboration", "Mentoring", "Problem Solving"
+        ],
+        languages: [
+          { name: "English", level: "Native" },
+          { name: "Spanish", level: "Conversational" }
+        ],
         experience: [
           {
             role: "Senior Software Engineer",
             company: "Northstar Cloud Systems",
             location: "Austin, TX (Hybrid)",
-            dates: "Mar 2023 - Present",
+            from: "Mar 2023",
+            to: "Present",
+            current: true,
             bullets: [
               "Architected a high-throughput API gateway in Node.js and TypeScript serving 18M+ monthly requests with 99.98% uptime.",
               "Reduced PostgreSQL query latency by 42% through composite indexing, query plan tuning, and Redis caching.",
-              "Led a 4-engineer squad to migrate legacy batch jobs to AWS Lambda, cutting monthly infrastructure spend by $14,500.",
-              "Established automated CI/CD quality gates and unit test suites, decreasing production regression incidents by 55%."
-            ].join("\n")
-          },
-          {
-            role: "Software Engineer",
-            company: "Veridian Digital Labs",
-            location: "Remote",
-            dates: "Jun 2020 - Feb 2023",
-            bullets: [
-              "Built modular React and TypeScript analytics dashboards adopted by 40+ enterprise accounts, boosting weekly engagement by 31%.",
-              "Developed Python ETL pipelines processing 1.2M daily event records with automated schema validation and anomaly alerts.",
-              "Collaborated with product and design leads to streamline onboarding workflows, increasing user activation by 19%."
-            ].join("\n")
+              "Led a 4-engineer squad to migrate legacy batch jobs to AWS Lambda, cutting monthly infrastructure spend by $14,500."
+            ]
           }
         ],
         projects: [
@@ -1331,46 +1816,194 @@
             bullets: [
               "Engineered a zero-dependency browser utility that strips EXIF and document metadata 100% client-side with sub-50ms processing.",
               "Adopted by 12,000+ privacy-focused users with zero server costs and full offline capability."
-            ].join("\n")
+            ]
           }
         ],
         education: [
           {
-            degree: "Bachelor of Science in Computer Science",
+            degree: "Bachelor of Science (B.Sc.)",
+            subject: "Computer Science",
             school: "University of Texas at Austin",
+            year: "2020",
             location: "Austin, TX",
-            dates: "Aug 2016 - May 2020",
-            details: "GPA: 3.8/4.0 | Relevant Coursework: Data Structures, Distributed Systems, Database Management"
+            details: "GPA: 3.8/4.0"
           }
         ],
         certs: [
           "AWS Certified Developer - Associate (2024)",
           "Meta Front-End Developer Professional Certificate (2023)"
-        ].join("\n"),
-        options: {
-          size: "letter",
-          font: "arial",
-          align: "left",
-          density: "standard"
-        }
+        ],
+        options: { size: "letter", font: "arial", align: "left", density: "standard" }
       };
 
-      let state = loadState();
+      const SUGGESTED_HARD_SKILLS = [
+        "Adobe Photoshop", "Adobe Lightroom", "Clipping Path", "Background Removal",
+        "Ghost Mannequin", "Jewelry Retouching", "Frequency Separation", "HDR / Flambient",
+        "Color Correction", "Amazon Listing Design", "4K Upscaling", "Excel / Sheets"
+      ];
+
+      const SUGGESTED_SOFT_SKILLS = [
+        "Team Leadership", "Client Communication", "Attention to Detail",
+        "Time Management", "Quality Control", "Deadline-Driven", "Problem Solving", "Adaptability"
+      ];
+
+      const LANG_LEVELS = ["Native", "Fluent", "Professional Working", "Conversational", "Basic"];
+
+      function parseDateRange(datesStr) {
+        const s = String(datesStr || "").trim();
+        if (!s) return { from: "", to: "", current: false };
+        const parts = s.split(/\s*(?:-|–|—|\bto\b)\s*/i);
+        const from = (parts[0] || "").trim();
+        const toRaw = (parts[1] || "").trim();
+        const isPresent = /^present$/i.test(toRaw) || /^current$/i.test(toRaw);
+        return { from, to: isPresent ? "Present" : toRaw, current: isPresent };
+      }
+
+      // Normalize v1/v2/v3 or v4 JSON backups seamlessly
+      function normalizeState(rawObj) {
+        const base = structuredClone(PHOTO_EDITOR_PRESET);
+        if (!rawObj || typeof rawObj !== "object") return base;
+
+        // Handle city & country (or legacy combined location)
+        let city = typeof rawObj.city === "string" ? rawObj.city : "";
+        let country = typeof rawObj.country === "string" ? rawObj.country : "";
+        if (!city && !country && typeof rawObj.location === "string" && rawObj.location.trim()) {
+          const idx = rawObj.location.lastIndexOf(",");
+          if (idx > 0) {
+            city = rawObj.location.slice(0, idx).trim();
+            country = rawObj.location.slice(idx + 1).trim();
+          } else {
+            city = rawObj.location.trim();
+          }
+        }
+
+        const out = {
+          name: typeof rawObj.name === "string" ? rawObj.name : base.name,
+          headline: typeof rawObj.headline === "string" ? rawObj.headline : base.headline,
+          email: typeof rawObj.email === "string" ? rawObj.email : base.email,
+          phone: typeof rawObj.phone === "string" ? rawObj.phone : base.phone,
+          city,
+          country,
+          summary: typeof rawObj.summary === "string" ? rawObj.summary : base.summary,
+          links: [],
+          hardSkills: [],
+          softSkills: [],
+          languages: [],
+          experience: [],
+          projects: [],
+          education: [],
+          certs: [],
+          options: { ...base.options, ...(rawObj.options || {}) }
+        };
+
+        // Links
+        if (Array.isArray(rawObj.links)) {
+          out.links = rawObj.links.map(String);
+        } else if (typeof rawObj.links === "string") {
+          out.links = rawObj.links.split("|").map(s => s.trim()).filter(Boolean);
+        }
+        if (!out.links.length) out.links = [""];
+
+        // Hard & Soft Skills
+        if (Array.isArray(rawObj.hardSkills)) {
+          out.hardSkills = rawObj.hardSkills.map(String).filter(Boolean);
+          out.softSkills = Array.isArray(rawObj.softSkills) ? rawObj.softSkills.map(String).filter(Boolean) : [];
+        } else if (Array.isArray(rawObj.skills)) {
+          rawObj.skills.forEach(g => {
+            const cat = String(g.category || "").toLowerCase();
+            const items = Array.isArray(g.items) ? g.items.map(String).filter(Boolean) : [];
+            if (cat.includes("soft")) out.softSkills.push(...items);
+            else out.hardSkills.push(...items);
+          });
+        } else if (typeof rawObj.skills === "string") {
+          rawObj.skills.split(/\r?\n/).forEach(line => {
+            const idx = line.indexOf(":");
+            const items = (idx > 0 ? line.slice(idx + 1) : line).split(",").map(s => s.trim()).filter(Boolean);
+            out.hardSkills.push(...items);
+          });
+        }
+
+        // Languages
+        if (Array.isArray(rawObj.languages)) {
+          out.languages = rawObj.languages.map(l => ({
+            name: String(l.name || ""),
+            level: String(l.level || "Fluent")
+          }));
+        } else {
+          out.languages = structuredClone(base.languages);
+        }
+
+        // Experience (with From - To)
+        if (Array.isArray(rawObj.experience)) {
+          out.experience = rawObj.experience.map(e => {
+            let from = typeof e.from === "string" ? e.from : "";
+            let to = typeof e.to === "string" ? e.to : "";
+            let current = Boolean(e.current);
+            if (!from && !to && typeof e.dates === "string") {
+              const parsed = parseDateRange(e.dates);
+              from = parsed.from;
+              to = parsed.to;
+              current = parsed.current;
+            }
+            return {
+              role: String(e.role || ""),
+              company: String(e.company || ""),
+              location: String(e.location || ""),
+              from,
+              to: current ? "Present" : to,
+              current,
+              bullets: Array.isArray(e.bullets)
+                ? e.bullets.map(String)
+                : String(e.bullets || "").split(/\r?\n/).map(b => b.replace(/^[\s\-*•]+/, "").trim()).filter(Boolean)
+            };
+          });
+        }
+
+        // Projects
+        if (Array.isArray(rawObj.projects)) {
+          out.projects = rawObj.projects.map(p => ({
+            name: String(p.name || ""),
+            tech: String(p.tech || ""),
+            dates: String(p.dates || ""),
+            bullets: Array.isArray(p.bullets)
+              ? p.bullets.map(String)
+              : String(p.bullets || "").split(/\r?\n/).map(b => b.replace(/^[\s\-*•]+/, "").trim()).filter(Boolean)
+          }));
+        }
+
+        // Education (with Subject & Year)
+        if (Array.isArray(rawObj.education)) {
+          out.education = rawObj.education.map(ed => ({
+            degree: String(ed.degree || ""),
+            subject: String(ed.subject || ""),
+            school: String(ed.school || ""),
+            year: String(ed.year || ed.dates || ""),
+            location: String(ed.location || ""),
+            details: String(ed.details || "")
+          }));
+        }
+
+        // Certifications
+        if (Array.isArray(rawObj.certs)) {
+          out.certs = rawObj.certs.map(String);
+        } else if (typeof rawObj.certs === "string") {
+          out.certs = rawObj.certs.split(/\r?\n/).map(c => c.replace(/^[\s\-*•]+/, "").trim()).filter(Boolean);
+        }
+
+        return out;
+      }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_DATA);
-          const parsed = JSON.parse(raw);
-          return {
-            ...structuredClone(DEFAULT_DATA),
-            ...parsed,
-            options: { ...DEFAULT_DATA.options, ...(parsed.options || {}) }
-          };
+          if (!raw) return structuredClone(PHOTO_EDITOR_PRESET);
+          return normalizeState(JSON.parse(raw));
         } catch {
-          return structuredClone(DEFAULT_DATA);
+          return structuredClone(PHOTO_EDITOR_PRESET);
         }
       }
+
+      let state = loadState();
 
       function saveState() {
         try {
@@ -1399,13 +2032,6 @@
           .replace(/ +\n/g, "\n")
           .replace(/\n{3,}/g, "\n\n")
           .trim();
-      }
-
-      function splitLines(text) {
-        return String(text || "")
-          .split(/\r?\n/)
-          .map(l => l.replace(/^[\s\-*•]+/, "").trim())
-          .filter(Boolean);
       }
 
       function showToast(msg) {
@@ -1439,30 +2065,24 @@
         if (e.key === "Escape") closeDropdown();
       });
 
-      // Bind static fields
+      // Jump pills smooth scroll
+      document.querySelectorAll(".jump-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Static text fields
       const staticMap = [
         ["f-name", "name"],
         ["f-headline", "headline"],
         ["f-email", "email"],
         ["f-phone", "phone"],
-        ["f-location", "location"],
-        ["f-links", "links"],
-        ["f-summary", "summary"],
-        ["f-skills", "skills"],
-        ["f-certs", "certs"]
+        ["f-city", "city"],
+        ["f-country", "country"],
+        ["f-summary", "summary"]
       ];
-
-      function hydrateForm() {
-        for (const [id, key] of staticMap) {
-          const el = document.getElementById(id);
-          if (el) el.value = state[key] || "";
-        }
-        document.getElementById("opt-size").value = state.options.size;
-        document.getElementById("opt-font").value = state.options.font;
-        document.getElementById("opt-align").value = state.options.align;
-        document.getElementById("opt-density").value = state.options.density;
-        renderDynamicEditors();
-      }
 
       for (const [id, key] of staticMap) {
         const el = document.getElementById(id);
@@ -1479,15 +2099,294 @@
         });
       });
 
-      function renderDynamicEditors() {
-        const expWrap = document.getElementById("exp-list");
-        expWrap.innerHTML = "";
+      // ================================
+      // RENDER EASY DYNAMIC EDITORS
+      // ================================
+      function renderLinksEditor() {
+        const wrap = document.getElementById("links-list");
+        wrap.innerHTML = "";
+        state.links.forEach((val, idx) => {
+          const row = document.createElement("div");
+          row.className = "link-row";
+          row.innerHTML = `
+            <input type="text" placeholder="e.g. fiverr.com/username or linkedin.com/in/username" value="${escapeHtml(val)}" />
+            <button type="button" class="icon-del" title="Remove link">&times;</button>
+          `;
+          const inp = row.querySelector("input");
+          inp.addEventListener("input", () => {
+            state.links[idx] = inp.value;
+            updateAll();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            if (state.links.length === 1) state.links[0] = "";
+            else state.links.splice(idx, 1);
+            renderLinksEditor();
+            updateAll();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById("btn-add-link").addEventListener("click", () => {
+        state.links.push("");
+        renderLinksEditor();
+        const inputs = document.querySelectorAll("#links-list input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      // ================================
+      // HARD SKILLS & SOFT SKILLS TAG EDITORS
+      // ================================
+      function renderSkillChips() {
+        const total = state.hardSkills.length + state.softSkills.length;
+        document.getElementById("badge-skills").textContent = String(total);
+
+        // Hard Skills
+        const hardWrap = document.getElementById("hard-chips-wrap");
+        hardWrap.innerHTML = state.hardSkills.map((sk, idx) => `
+          <span class="skill-chip">
+            <span>${escapeHtml(sk)}</span>
+            <button type="button" data-del-hard="${idx}" aria-label="Remove ${escapeHtml(sk)}">&times;</button>
+          </span>
+        `).join("");
+
+        hardWrap.querySelectorAll("[data-del-hard]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.hardSkills.splice(Number(btn.dataset.delHard), 1);
+            renderSkillChips();
+            updateAll();
+          });
+        });
+
+        const hardSugWrap = document.getElementById("hard-suggestions");
+        const unusedHard = SUGGESTED_HARD_SKILLS.filter(s => !state.hardSkills.some(x => x.toLowerCase() === s.toLowerCase())).slice(0, 6);
+        hardSugWrap.innerHTML = unusedHard.length
+          ? `<span class="hint" style="margin:0;">Tap to add:</span>` + unusedHard.map(s => `<button type="button" class="quick-pill" data-add-hard="${escapeHtml(s)}">+ ${escapeHtml(s)}</button>`).join("")
+          : "";
+        hardSugWrap.querySelectorAll("[data-add-hard]").forEach(btn => {
+          btn.addEventListener("click", () => addSkillTag("hardSkills", btn.dataset.addHard));
+        });
+
+        // Soft Skills
+        const softWrap = document.getElementById("soft-chips-wrap");
+        softWrap.innerHTML = state.softSkills.map((sk, idx) => `
+          <span class="skill-chip soft">
+            <span>${escapeHtml(sk)}</span>
+            <button type="button" data-del-soft="${idx}" aria-label="Remove ${escapeHtml(sk)}">&times;</button>
+          </span>
+        `).join("");
+
+        softWrap.querySelectorAll("[data-del-soft]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.softSkills.splice(Number(btn.dataset.delSoft), 1);
+            renderSkillChips();
+            updateAll();
+          });
+        });
+
+        const softSugWrap = document.getElementById("soft-suggestions");
+        const unusedSoft = SUGGESTED_SOFT_SKILLS.filter(s => !state.softSkills.some(x => x.toLowerCase() === s.toLowerCase())).slice(0, 6);
+        softSugWrap.innerHTML = unusedSoft.length
+          ? `<span class="hint" style="margin:0;">Tap to add:</span>` + unusedSoft.map(s => `<button type="button" class="quick-pill" data-add-soft="${escapeHtml(s)}">+ ${escapeHtml(s)}</button>`).join("")
+          : "";
+        softSugWrap.querySelectorAll("[data-add-soft]").forEach(btn => {
+          btn.addEventListener("click", () => addSkillTag("softSkills", btn.dataset.addSoft));
+        });
+      }
+
+      function addSkillTag(targetKey, rawText) {
+        const parts = String(rawText || "").split(",").map(s => s.trim()).filter(Boolean);
+        if (!parts.length) return;
+        for (const p of parts) {
+          if (!state[targetKey].some(x => x.toLowerCase() === p.toLowerCase())) {
+            state[targetKey].push(p);
+          }
+        }
+        renderSkillChips();
+        updateAll();
+      }
+
+      function wireChipInput(boxId, inputId, targetKey) {
+        const box = document.getElementById(boxId);
+        const inp = document.getElementById(inputId);
+
+        box.addEventListener("click", (e) => {
+          if (e.target === box) inp.focus();
+        });
+
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === ",") {
+            e.preventDefault();
+            addSkillTag(targetKey, inp.value);
+            inp.value = "";
+            inp.focus();
+          } else if (e.key === "Backspace" && !inp.value && state[targetKey].length) {
+            state[targetKey].pop();
+            renderSkillChips();
+            updateAll();
+          }
+        });
+
+        inp.addEventListener("blur", () => {
+          if (inp.value.trim()) {
+            addSkillTag(targetKey, inp.value);
+            inp.value = "";
+          }
+        });
+
+        inp.addEventListener("paste", (e) => {
+          const text = (e.clipboardData || window.clipboardData).getData("text");
+          if (text && (text.includes(",") || text.includes("\n"))) {
+            e.preventDefault();
+            addSkillTag(targetKey, text.replace(/\r?\n/g, ","));
+            inp.value = "";
+          }
+        });
+      }
+
+      wireChipInput("hard-chip-box", "hard-chip-input", "hardSkills");
+      wireChipInput("soft-chip-box", "soft-chip-input", "softSkills");
+
+      // ================================
+      // LANGUAGES EDITOR
+      // ================================
+      function renderLanguagesEditor() {
+        const wrap = document.getElementById("languages-list");
+        wrap.innerHTML = "";
+        const activeCount = state.languages.filter(l => l.name.trim()).length;
+        document.getElementById("badge-languages").textContent = String(activeCount);
+
+        if (!state.languages.length) {
+          wrap.innerHTML = `<p class="hint" style="margin:0;">No languages added yet. Click <strong>+ Add Language</strong> or tap a quick button below.</p>`;
+          return;
+        }
+
+        state.languages.forEach((lang, idx) => {
+          const row = document.createElement("div");
+          row.className = "inline-row";
+          const opts = LANG_LEVELS.map(lv => `<option value="${lv}" ${lang.level === lv ? "selected" : ""}>${lv}</option>`).join("");
+          row.innerHTML = `
+            <input type="text" placeholder="Language (e.g. English, Bengali)" value="${escapeHtml(lang.name)}" />
+            <select aria-label="Proficiency level">${opts}</select>
+            <button type="button" class="icon-del" title="Remove language">&times;</button>
+          `;
+          const inp = row.querySelector("input");
+          const sel = row.querySelector("select");
+          inp.addEventListener("input", () => {
+            lang.name = inp.value;
+            document.getElementById("badge-languages").textContent = String(state.languages.filter(l => l.name.trim()).length);
+            updateAll();
+          });
+          sel.addEventListener("change", () => {
+            lang.level = sel.value;
+            updateAll();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.languages.splice(idx, 1);
+            renderLanguagesEditor();
+            updateAll();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById("btn-add-lang").addEventListener("click", () => {
+        state.languages.push({ name: "", level: "Fluent" });
+        renderLanguagesEditor();
+        updateAll();
+        const inputs = document.querySelectorAll("#languages-list input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      document.querySelectorAll("[data-quick-lang]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [name, level] = btn.dataset.quickLang.split("|");
+          if (state.languages.some(l => l.name.trim().toLowerCase() === name.toLowerCase())) {
+            showToast(`${name} is already added.`);
+            return;
+          }
+          if (state.languages.length === 1 && !state.languages[0].name.trim()) {
+            state.languages[0] = { name, level };
+          } else {
+            state.languages.push({ name, level });
+          }
+          renderLanguagesEditor();
+          updateAll();
+        });
+      });
+
+      // ================================
+      // RESPONSIBILITIES / BULLETS HELPER
+      // ================================
+      function renderBulletRows(container, bulletsArr, rerenderFn, placeholderText) {
+        container.innerHTML = "";
+        const list = bulletsArr.length ? bulletsArr : [""];
+        if (!bulletsArr.length) bulletsArr.push("");
+
+        list.forEach((bText, bIdx) => {
+          const row = document.createElement("div");
+          row.className = "bullet-row";
+          row.innerHTML = `
+            <span class="bullet-marker">&bull;</span>
+            <input type="text" placeholder="${escapeHtml(placeholderText)}" value="${escapeHtml(bText)}" />
+            <button type="button" class="icon-del" title="Remove line">&times;</button>
+          `;
+          const inp = row.querySelector("input");
+
+          inp.addEventListener("input", () => {
+            bulletsArr[bIdx] = inp.value;
+            updateAll();
+          });
+
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              bulletsArr.splice(bIdx + 1, 0, "");
+              rerenderFn();
+              updateAll();
+              const nextInputs = container.querySelectorAll("input");
+              if (nextInputs[bIdx + 1]) nextInputs[bIdx + 1].focus();
+            }
+          });
+
+          inp.addEventListener("paste", (e) => {
+            const pasted = (e.clipboardData || window.clipboardData).getData("text");
+            if (pasted && pasted.includes("\n")) {
+              e.preventDefault();
+              const lines = pasted.split(/\r?\n/).map(l => l.replace(/^[\s\-*•]+/, "").trim()).filter(Boolean);
+              if (lines.length) {
+                bulletsArr.splice(bIdx, 1, ...lines);
+                rerenderFn();
+                updateAll();
+              }
+            }
+          });
+
+          row.querySelector("button").addEventListener("click", () => {
+            if (bulletsArr.length === 1) bulletsArr[0] = "";
+            else bulletsArr.splice(bIdx, 1);
+            rerenderFn();
+            updateAll();
+          });
+
+          container.appendChild(row);
+        });
+      }
+
+      // ================================
+      // EXPERIENCE EDITOR (From - To + Responsibilities)
+      // ================================
+      function renderExperienceEditor() {
+        const wrap = document.getElementById("exp-list");
+        wrap.innerHTML = "";
+        document.getElementById("badge-exp").textContent = String(state.experience.length);
+
         state.experience.forEach((item, idx) => {
           const box = document.createElement("div");
           box.className = "entry-box";
           box.innerHTML = `
             <div class="entry-head">
-              <span>Role #${idx + 1}</span>
+              <span>Job #${idx + 1}</span>
               <div class="entry-actions">
                 <button type="button" class="mini-btn" data-move="up">Up</button>
                 <button type="button" class="mini-btn" data-move="down">Down</button>
@@ -1495,22 +2394,109 @@
               </div>
             </div>
             <div class="grid-2">
-              <div class="field"><label>Job Title</label><input type="text" data-k="role" value="${escapeHtml(item.role)}" /></div>
-              <div class="field"><label>Company</label><input type="text" data-k="company" value="${escapeHtml(item.company)}" /></div>
-              <div class="field"><label>Dates (e.g. Jan 2022 - Present)</label><input type="text" data-k="dates" value="${escapeHtml(item.dates)}" /></div>
-              <div class="field"><label>Location</label><input type="text" data-k="location" value="${escapeHtml(item.location)}" /></div>
+              <div class="field"><label>Job Title</label><input type="text" data-k="role" placeholder="e.g. Photo Editor" value="${escapeHtml(item.role)}" /></div>
+              <div class="field"><label>Company / Platform</label><input type="text" data-k="company" placeholder="e.g. Fiverr / Studio Name" value="${escapeHtml(item.company)}" /></div>
+              <div class="field"><label>From</label><input type="text" data-k="from" placeholder="e.g. Jun 2020" value="${escapeHtml(item.from)}" /></div>
+              <div class="field">
+                <label>To</label>
+                <div class="to-row">
+                  <input type="text" data-k="to" placeholder="e.g. Dec 2025" value="${escapeHtml(item.current ? "Present" : item.to)}" ${item.current ? "disabled" : ""} />
+                  <label class="present-toggle" title="Currently working here">
+                    <input type="checkbox" data-present="1" ${item.current ? "checked" : ""} />
+                    <span>Present</span>
+                  </label>
+                </div>
+              </div>
             </div>
-            <div class="field" style="margin-top:8px;">
-              <label>Achievement Bullets (one per line)</label>
-              <textarea rows="4" data-k="bullets">${escapeHtml(item.bullets)}</textarea>
+            <div class="field" style="margin-top:9px;">
+              <label>Location</label>
+              <input type="text" data-k="location" placeholder="e.g. Mirpur, Kushtia, Bangladesh (Remote)" value="${escapeHtml(item.location)}" />
+            </div>
+            <div class="field" style="margin-top:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <label style="margin:0;">Responsibilities (Press Enter for next line)</label>
+                <button type="button" class="mini-btn soft-accent" data-add-bullet="1">+ Add Responsibility</button>
+              </div>
+              <div data-bullets-wrap="1"></div>
             </div>
           `;
-          bindEntryEvents(box, state.experience, idx);
-          expWrap.appendChild(box);
-        });
 
-        const projWrap = document.getElementById("proj-list");
-        projWrap.innerHTML = "";
+          box.querySelectorAll("[data-k]").forEach(el => {
+            el.addEventListener("input", () => {
+              item[el.dataset.k] = el.value;
+              updateAll();
+            });
+          });
+
+          const presentChk = box.querySelector("[data-present]");
+          const toInput = box.querySelector('[data-k="to"]');
+          presentChk.addEventListener("change", () => {
+            item.current = presentChk.checked;
+            if (item.current) {
+              item.to = "Present";
+              toInput.value = "Present";
+              toInput.disabled = true;
+            } else {
+              item.to = "";
+              toInput.value = "";
+              toInput.disabled = false;
+              toInput.focus();
+            }
+            updateAll();
+          });
+
+          const bWrap = box.querySelector("[data-bullets-wrap]");
+          const rerenderBullets = () => renderBulletRows(bWrap, item.bullets, rerenderBullets, "Write your responsibility or key result...");
+          rerenderBullets();
+
+          box.querySelector("[data-add-bullet]").addEventListener("click", () => {
+            item.bullets.push("");
+            rerenderBullets();
+            const inputs = bWrap.querySelectorAll("input");
+            if (inputs.length) inputs[inputs.length - 1].focus();
+          });
+
+          box.querySelector("[data-remove]").addEventListener("click", () => {
+            state.experience.splice(idx, 1);
+            renderExperienceEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="up"]').addEventListener("click", () => {
+            if (idx === 0) return;
+            [state.experience[idx - 1], state.experience[idx]] = [state.experience[idx], state.experience[idx - 1]];
+            renderExperienceEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="down"]').addEventListener("click", () => {
+            if (idx === state.experience.length - 1) return;
+            [state.experience[idx + 1], state.experience[idx]] = [state.experience[idx], state.experience[idx + 1]];
+            renderExperienceEditor();
+            updateAll();
+          });
+
+          wrap.appendChild(box);
+        });
+      }
+
+      document.getElementById("btn-add-exp").addEventListener("click", () => {
+        state.experience.push({ role: "", company: "", location: "", from: "", to: "", current: false, bullets: [""] });
+        renderExperienceEditor();
+        updateAll();
+      });
+
+      // ================================
+      // PROJECTS EDITOR
+      // ================================
+      function renderProjectsEditor() {
+        const wrap = document.getElementById("proj-list");
+        wrap.innerHTML = "";
+        document.getElementById("badge-proj").textContent = String(state.projects.length);
+
+        if (!state.projects.length) {
+          wrap.innerHTML = `<p class="hint" style="margin:0;">Optional section. Click <strong>+ Add Project</strong> to showcase key work or portfolios.</p>`;
+          return;
+        }
+
         state.projects.forEach((item, idx) => {
           const box = document.createElement("div");
           box.className = "entry-box";
@@ -1527,18 +2513,70 @@
               <div class="field"><label>Project Name</label><input type="text" data-k="name" value="${escapeHtml(item.name)}" /></div>
               <div class="field"><label>Year / Dates</label><input type="text" data-k="dates" value="${escapeHtml(item.dates)}" /></div>
             </div>
-            <div class="field"><label>Technologies / Tools</label><input type="text" data-k="tech" value="${escapeHtml(item.tech)}" /></div>
-            <div class="field">
-              <label>Impact Bullets (one per line)</label>
-              <textarea rows="3" data-k="bullets">${escapeHtml(item.bullets)}</textarea>
+            <div class="field"><label>Tools / Software Used</label><input type="text" data-k="tech" value="${escapeHtml(item.tech)}" /></div>
+            <div class="field" style="margin-top:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <label style="margin:0;">Project Details / Results</label>
+                <button type="button" class="mini-btn soft-accent" data-add-bullet="1">+ Add Line</button>
+              </div>
+              <div data-bullets-wrap="1"></div>
             </div>
           `;
-          bindEntryEvents(box, state.projects, idx);
-          projWrap.appendChild(box);
-        });
 
-        const eduWrap = document.getElementById("edu-list");
-        eduWrap.innerHTML = "";
+          box.querySelectorAll("[data-k]").forEach(el => {
+            el.addEventListener("input", () => {
+              item[el.dataset.k] = el.value;
+              updateAll();
+            });
+          });
+
+          const bWrap = box.querySelector("[data-bullets-wrap]");
+          const rerenderBullets = () => renderBulletRows(bWrap, item.bullets, rerenderBullets, "Describe project scope or outcome...");
+          rerenderBullets();
+
+          box.querySelector("[data-add-bullet]").addEventListener("click", () => {
+            item.bullets.push("");
+            rerenderBullets();
+            const inputs = bWrap.querySelectorAll("input");
+            if (inputs.length) inputs[inputs.length - 1].focus();
+          });
+
+          box.querySelector("[data-remove]").addEventListener("click", () => {
+            state.projects.splice(idx, 1);
+            renderProjectsEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="up"]').addEventListener("click", () => {
+            if (idx === 0) return;
+            [state.projects[idx - 1], state.projects[idx]] = [state.projects[idx], state.projects[idx - 1]];
+            renderProjectsEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="down"]').addEventListener("click", () => {
+            if (idx === state.projects.length - 1) return;
+            [state.projects[idx + 1], state.projects[idx]] = [state.projects[idx], state.projects[idx + 1]];
+            renderProjectsEditor();
+            updateAll();
+          });
+
+          wrap.appendChild(box);
+        });
+      }
+
+      document.getElementById("btn-add-proj").addEventListener("click", () => {
+        state.projects.push({ name: "", tech: "", dates: "", bullets: [""] });
+        renderProjectsEditor();
+        updateAll();
+      });
+
+      // ================================
+      // EDUCATION EDITOR (Degree, Subject, Institution, Year)
+      // ================================
+      function renderEducationEditor() {
+        const wrap = document.getElementById("edu-list");
+        wrap.innerHTML = "";
+        document.getElementById("badge-edu").textContent = String(state.education.length);
+
         state.education.forEach((item, idx) => {
           const box = document.createElement("div");
           box.className = "entry-box";
@@ -1552,76 +2590,155 @@
               </div>
             </div>
             <div class="grid-2">
-              <div class="field"><label>Degree / Program</label><input type="text" data-k="degree" value="${escapeHtml(item.degree)}" /></div>
-              <div class="field"><label>Institution</label><input type="text" data-k="school" value="${escapeHtml(item.school)}" /></div>
-              <div class="field"><label>Dates</label><input type="text" data-k="dates" value="${escapeHtml(item.dates)}" /></div>
-              <div class="field"><label>Location</label><input type="text" data-k="location" value="${escapeHtml(item.location)}" /></div>
-            </div>
-            <div class="field" style="margin-top:8px;">
-              <label>Honors / Coursework / GPA (Optional)</label>
-              <input type="text" data-k="details" value="${escapeHtml(item.details)}" />
+              <div class="field"><label>Degree / Exam</label><input type="text" data-k="degree" placeholder="e.g. Bachelor of Arts / HSC" value="${escapeHtml(item.degree)}" /></div>
+              <div class="field"><label>Subject / Group</label><input type="text" data-k="subject" placeholder="e.g. English / Science" value="${escapeHtml(item.subject)}" /></div>
+              <div class="field"><label>School / College / University</label><input type="text" data-k="school" placeholder="Institution name" value="${escapeHtml(item.school)}" /></div>
+              <div class="field"><label>Year</label><input type="text" data-k="year" placeholder="e.g. 2022 or 2018 - 2022" value="${escapeHtml(item.year)}" /></div>
+              <div class="field"><label>Location (Optional)</label><input type="text" data-k="location" placeholder="e.g. Kushtia, Bangladesh" value="${escapeHtml(item.location)}" /></div>
+              <div class="field"><label>GPA / Result (Optional)</label><input type="text" data-k="details" placeholder="e.g. GPA 4.50 / 5.00" value="${escapeHtml(item.details)}" /></div>
             </div>
           `;
-          bindEntryEvents(box, state.education, idx);
-          eduWrap.appendChild(box);
-        });
-      }
-
-      function bindEntryEvents(box, arr, idx) {
-        box.querySelectorAll("[data-k]").forEach(el => {
-          el.addEventListener("input", () => {
-            arr[idx][el.dataset.k] = el.value;
+          box.querySelectorAll("[data-k]").forEach(el => {
+            el.addEventListener("input", () => {
+              item[el.dataset.k] = el.value;
+              updateAll();
+            });
+          });
+          box.querySelector("[data-remove]").addEventListener("click", () => {
+            state.education.splice(idx, 1);
+            renderEducationEditor();
             updateAll();
           });
-        });
-        box.querySelector("[data-remove]").addEventListener("click", () => {
-          arr.splice(idx, 1);
-          renderDynamicEditors();
-          updateAll();
-        });
-        box.querySelector('[data-move="up"]').addEventListener("click", () => {
-          if (idx === 0) return;
-          [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
-          renderDynamicEditors();
-          updateAll();
-        });
-        box.querySelector('[data-move="down"]').addEventListener("click", () => {
-          if (idx === arr.length - 1) return;
-          [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
-          renderDynamicEditors();
-          updateAll();
+          box.querySelector('[data-move="up"]').addEventListener("click", () => {
+            if (idx === 0) return;
+            [state.education[idx - 1], state.education[idx]] = [state.education[idx], state.education[idx - 1]];
+            renderEducationEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="down"]').addEventListener("click", () => {
+            if (idx === state.education.length - 1) return;
+            [state.education[idx + 1], state.education[idx]] = [state.education[idx], state.education[idx + 1]];
+            renderEducationEditor();
+            updateAll();
+          });
+          wrap.appendChild(box);
         });
       }
 
-      document.getElementById("btn-add-exp").addEventListener("click", () => {
-        state.experience.push({ role: "", company: "", location: "", dates: "", bullets: "" });
-        renderDynamicEditors();
-        updateAll();
-      });
-
-      document.getElementById("btn-add-proj").addEventListener("click", () => {
-        state.projects.push({ name: "", tech: "", dates: "", bullets: "" });
-        renderDynamicEditors();
-        updateAll();
-      });
-
       document.getElementById("btn-add-edu").addEventListener("click", () => {
-        state.education.push({ degree: "", school: "", location: "", dates: "", details: "" });
-        renderDynamicEditors();
+        state.education.push({ degree: "", subject: "", school: "", year: "", location: "", details: "" });
+        renderEducationEditor();
         updateAll();
       });
 
-      // Build Semantic ATS CV HTML fragment
-      function buildCvInnerHtml() {
-        const contacts = [
-          state.location,
+      // ================================
+      // CERTIFICATIONS EDITOR
+      // ================================
+      function renderCertsEditor() {
+        const wrap = document.getElementById("certs-list");
+        wrap.innerHTML = "";
+        const activeCount = state.certs.filter(c => c.trim()).length;
+        document.getElementById("badge-certs").textContent = String(activeCount);
+
+        if (!state.certs.length) {
+          wrap.innerHTML = `<p class="hint" style="margin:0;">Optional section. Click <strong>+ Add Certification</strong> to list credentials or awards.</p>`;
+          return;
+        }
+
+        state.certs.forEach((cert, idx) => {
+          const row = document.createElement("div");
+          row.className = "link-row";
+          row.innerHTML = `
+            <input type="text" placeholder="e.g. Adobe Certified Professional (2025)" value="${escapeHtml(cert)}" />
+            <button type="button" class="icon-del" title="Remove certification">&times;</button>
+          `;
+          const inp = row.querySelector("input");
+          inp.addEventListener("input", () => {
+            state.certs[idx] = inp.value;
+            document.getElementById("badge-certs").textContent = String(state.certs.filter(c => c.trim()).length);
+            updateAll();
+          });
+          row.querySelector("button").addEventListener("click", () => {
+            state.certs.splice(idx, 1);
+            renderCertsEditor();
+            updateAll();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById("btn-add-cert").addEventListener("click", () => {
+        state.certs.push("");
+        renderCertsEditor();
+        updateAll();
+        const inputs = document.querySelectorAll("#certs-list input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      function hydrateForm() {
+        for (const [id, key] of staticMap) {
+          const el = document.getElementById(id);
+          if (el) el.value = state[key] || "";
+        }
+        document.getElementById("opt-size").value = state.options.size;
+        document.getElementById("opt-font").value = state.options.font;
+        document.getElementById("opt-align").value = state.options.align;
+        document.getElementById("opt-density").value = state.options.density;
+        renderLinksEditor();
+        renderSkillChips();
+        renderLanguagesEditor();
+        renderExperienceEditor();
+        renderProjectsEditor();
+        renderEducationEditor();
+        renderCertsEditor();
+      }
+
+      // ================================
+      // FORMAT HELPERS FOR CV OUTPUT
+      // ================================
+      function getFormattedLocation() {
+        return [state.city, state.country].map(s => String(s || "").trim()).filter(Boolean).join(", ");
+      }
+
+      function getCleanContacts() {
+        return [
+          getFormattedLocation(),
           state.phone,
           state.email,
-          ...String(state.links || "").split("|").map(s => s.trim())
+          ...state.links.map(s => s.trim())
         ].filter(Boolean);
+      }
 
-        const skillLines = splitLines(state.skills);
-        const certLines = splitLines(state.certs);
+      function formatJobDateRange(e) {
+        const from = String(e.from || "").trim();
+        const to = e.current ? "Present" : String(e.to || "").trim();
+        if (from && to) return `${from} - ${to}`;
+        return from || to;
+      }
+
+      function formatEduHeading(ed) {
+        const deg = String(ed.degree || "").trim();
+        const sub = String(ed.subject || "").trim();
+        if (deg && sub) return `${deg} — ${sub}`;
+        return deg || sub || "Degree";
+      }
+
+      function getCleanLanguages() {
+        return state.languages
+          .map(l => ({ name: l.name.trim(), level: l.level.trim() }))
+          .filter(l => l.name.length > 0);
+      }
+
+      function getCleanCerts() {
+        return state.certs.map(c => c.trim()).filter(Boolean);
+      }
+
+      function buildCvInnerHtml() {
+        const contacts = getCleanContacts();
+        const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
+        const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
+        const langs = getCleanLanguages();
+        const certs = getCleanCerts();
 
         let html = `
           <header class="cv-header">
@@ -1640,33 +2757,32 @@
           `;
         }
 
-        if (skillLines.length) {
-          const items = skillLines.map(line => {
-            const colonIdx = line.indexOf(":");
-            if (colonIdx > 0 && colonIdx < 36) {
-              const cat = line.slice(0, colonIdx).trim();
-              const vals = line.slice(colonIdx + 1).trim();
-              return `<li><strong>${escapeHtml(cat)}:</strong> ${escapeHtml(vals)}</li>`;
-            }
-            return `<li>${escapeHtml(line)}</li>`;
-          }).join("");
+        if (hardSkills.length || softSkills.length) {
+          let skillItems = "";
+          if (hardSkills.length) {
+            skillItems += `<li><strong>Technical &amp; Core Skills:</strong> ${escapeHtml(hardSkills.join(", "))}</li>`;
+          }
+          if (softSkills.length) {
+            skillItems += `<li><strong>Soft Skills:</strong> ${escapeHtml(softSkills.join(", "))}</li>`;
+          }
           html += `
             <section class="cv-section">
-              <h2 class="cv-section-title">Core Competencies &amp; Technical Skills</h2>
-              <ul class="cv-skills-list">${items}</ul>
+              <h2 class="cv-section-title">Skills &amp; Core Competencies</h2>
+              <ul class="cv-skills-list">${skillItems}</ul>
             </section>
           `;
         }
 
-        const validExp = state.experience.filter(e => e.role || e.company || e.bullets);
+        const validExp = state.experience.filter(e => e.role || e.company || e.bullets.some(b => b.trim()));
         if (validExp.length) {
           const expHtml = validExp.map(e => {
-            const bullets = splitLines(e.bullets);
+            const bullets = e.bullets.map(b => b.trim()).filter(Boolean);
+            const dateStr = formatJobDateRange(e);
             return `
               <div class="cv-item">
                 <div class="cv-item-row">
                   <h3 class="cv-role">${escapeHtml(e.role || "Role Title")}</h3>
-                  ${e.dates ? `<span class="cv-date">${escapeHtml(e.dates)}</span>` : ""}
+                  ${dateStr ? `<span class="cv-date">${escapeHtml(dateStr)}</span>` : ""}
                 </div>
                 ${(e.company || e.location) ? `
                   <div class="cv-org-row">
@@ -1686,10 +2802,10 @@
           `;
         }
 
-        const validProj = state.projects.filter(p => p.name || p.bullets);
+        const validProj = state.projects.filter(p => p.name || p.bullets.some(b => b.trim()));
         if (validProj.length) {
           const projHtml = validProj.map(p => {
-            const bullets = splitLines(p.bullets);
+            const bullets = p.bullets.map(b => b.trim()).filter(Boolean);
             return `
               <div class="cv-item">
                 <div class="cv-item-row">
@@ -1708,13 +2824,13 @@
           `;
         }
 
-        const validEdu = state.education.filter(ed => ed.degree || ed.school);
+        const validEdu = state.education.filter(ed => ed.degree || ed.subject || ed.school);
         if (validEdu.length) {
           const eduHtml = validEdu.map(ed => `
             <div class="cv-item">
               <div class="cv-item-row">
-                <h3 class="cv-role">${escapeHtml(ed.degree || "Degree")}</h3>
-                ${ed.dates ? `<span class="cv-date">${escapeHtml(ed.dates)}</span>` : ""}
+                <h3 class="cv-role">${escapeHtml(formatEduHeading(ed))}</h3>
+                ${ed.year ? `<span class="cv-date">${escapeHtml(ed.year)}</span>` : ""}
               </div>
               ${(ed.school || ed.location) ? `
                 <div class="cv-org-row">
@@ -1733,11 +2849,21 @@
           `;
         }
 
-        if (certLines.length) {
+        if (langs.length) {
+          const langLine = langs.map(l => l.level ? `${escapeHtml(l.name)} (${escapeHtml(l.level)})` : escapeHtml(l.name)).join(" &nbsp;|&nbsp; ");
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Languages</h2>
+              <p class="cv-summary">${langLine}</p>
+            </section>
+          `;
+        }
+
+        if (certs.length) {
           html += `
             <section class="cv-section">
               <h2 class="cv-section-title">Certifications</h2>
-              <ul class="cv-bullets">${certLines.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+              <ul class="cv-bullets">${certs.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
             </section>
           `;
         }
@@ -1745,7 +2871,6 @@
         return html;
       }
 
-      // Build Word-compatible ATS HTML (linear single-column, no flex dependency for MS Word)
       function buildWordDocumentHtml() {
         const fontCss = state.options.font === "serif"
           ? 'Georgia, "Times New Roman", serif'
@@ -1754,15 +2879,11 @@
         const align = state.options.align === "center" ? "center" : "left";
         const pageSize = state.options.size === "a4" ? "210mm 297mm" : "8.5in 11in";
 
-        const contacts = [
-          state.location,
-          state.phone,
-          state.email,
-          ...String(state.links || "").split("|").map(s => s.trim())
-        ].filter(Boolean);
-
-        const skillLines = splitLines(state.skills);
-        const certLines = splitLines(state.certs);
+        const contacts = getCleanContacts();
+        const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
+        const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
+        const langs = getCleanLanguages();
+        const certs = getCleanCerts();
 
         let body = `
           <div style="text-align:${align}; border-bottom:1.5pt solid #111111; padding-bottom:8pt; margin-bottom:10pt;">
@@ -1780,59 +2901,62 @@
             `<p style="margin:0 0 6pt 0;">${escapeHtml(state.summary.trim())}</p>`;
         }
 
-        if (skillLines.length) {
-          body += sectionHeading("Core Competencies & Technical Skills");
-          skillLines.forEach(line => {
-            const idx = line.indexOf(":");
-            if (idx > 0 && idx < 36) {
-              body += `<p style="margin:0 0 2.5pt 0;"><strong>${escapeHtml(line.slice(0, idx).trim())}:</strong> ${escapeHtml(line.slice(idx + 1).trim())}</p>`;
-            } else {
-              body += `<p style="margin:0 0 2.5pt 0;">${escapeHtml(line)}</p>`;
-            }
-          });
+        if (hardSkills.length || softSkills.length) {
+          body += sectionHeading("Skills & Core Competencies");
+          if (hardSkills.length) {
+            body += `<p style="margin:0 0 2.5pt 0;"><strong>Technical & Core Skills:</strong> ${escapeHtml(hardSkills.join(", "))}</p>`;
+          }
+          if (softSkills.length) {
+            body += `<p style="margin:0 0 2.5pt 0;"><strong>Soft Skills:</strong> ${escapeHtml(softSkills.join(", "))}</p>`;
+          }
         }
 
-        const validExp = state.experience.filter(e => e.role || e.company || e.bullets);
+        const validExp = state.experience.filter(e => e.role || e.company || e.bullets.some(b => b.trim()));
         if (validExp.length) {
           body += sectionHeading("Professional Experience");
           validExp.forEach(e => {
-            const meta = [e.company, e.location, e.dates].filter(Boolean).map(escapeHtml).join(" | ");
+            const meta = [e.company, e.location, formatJobDateRange(e)].filter(Boolean).map(escapeHtml).join(" | ");
             body += `<p style="margin:6pt 0 1pt 0; font-weight:bold; color:#000000;">${escapeHtml(e.role || "Role Title")}</p>`;
             if (meta) body += `<p style="margin:0 0 3pt 0; font-size:9.5pt; color:#222222; font-style:italic;">${meta}</p>`;
-            const bullets = splitLines(e.bullets);
+            const bullets = e.bullets.map(b => b.trim()).filter(Boolean);
             if (bullets.length) {
               body += `<ul style="margin:2pt 0 6pt 18pt; padding:0;">${bullets.map(b => `<li style="margin:0 0 2pt 0;">${escapeHtml(b)}</li>`).join("")}</ul>`;
             }
           });
         }
 
-        const validProj = state.projects.filter(p => p.name || p.bullets);
+        const validProj = state.projects.filter(p => p.name || p.bullets.some(b => b.trim()));
         if (validProj.length) {
           body += sectionHeading("Selected Projects");
           validProj.forEach(p => {
             const header = [p.name || "Project", p.tech, p.dates].filter(Boolean).map(escapeHtml).join(" | ");
             body += `<p style="margin:6pt 0 2pt 0; font-weight:bold; color:#000000;">${header}</p>`;
-            const bullets = splitLines(p.bullets);
+            const bullets = p.bullets.map(b => b.trim()).filter(Boolean);
             if (bullets.length) {
               body += `<ul style="margin:2pt 0 6pt 18pt; padding:0;">${bullets.map(b => `<li style="margin:0 0 2pt 0;">${escapeHtml(b)}</li>`).join("")}</ul>`;
             }
           });
         }
 
-        const validEdu = state.education.filter(ed => ed.degree || ed.school);
+        const validEdu = state.education.filter(ed => ed.degree || ed.subject || ed.school);
         if (validEdu.length) {
           body += sectionHeading("Education");
           validEdu.forEach(ed => {
-            const meta = [ed.school, ed.location, ed.dates].filter(Boolean).map(escapeHtml).join(" | ");
-            body += `<p style="margin:5pt 0 1pt 0; font-weight:bold; color:#000000;">${escapeHtml(ed.degree || "Degree")}</p>`;
+            const meta = [ed.school, ed.location, ed.year].filter(Boolean).map(escapeHtml).join(" | ");
+            body += `<p style="margin:5pt 0 1pt 0; font-weight:bold; color:#000000;">${escapeHtml(formatEduHeading(ed))}</p>`;
             if (meta) body += `<p style="margin:0 0 2pt 0; font-size:9.5pt; color:#222222; font-style:italic;">${meta}</p>`;
             if (ed.details) body += `<p style="margin:0 0 5pt 0; font-size:9.5pt;">${escapeHtml(ed.details)}</p>`;
           });
         }
 
-        if (certLines.length) {
+        if (langs.length) {
+          body += sectionHeading("Languages") +
+            `<p style="margin:0 0 5pt 0;">${langs.map(l => l.level ? `${escapeHtml(l.name)} (${escapeHtml(l.level)})` : escapeHtml(l.name)).join(" | ")}</p>`;
+        }
+
+        if (certs.length) {
           body += sectionHeading("Certifications") +
-            `<ul style="margin:2pt 0 0 18pt; padding:0;">${certLines.map(c => `<li style="margin:0 0 2pt 0;">${escapeHtml(c)}</li>`).join("")}</ul>`;
+            `<ul style="margin:2pt 0 0 18pt; padding:0;">${certs.map(c => `<li style="margin:0 0 2pt 0;">${escapeHtml(c)}</li>`).join("")}</ul>`;
         }
 
         return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
@@ -1854,53 +2978,61 @@
 </html>`;
       }
 
-      // Build Plain Text ATS Representation
       function buildPlainText() {
         const lines = [];
         if (state.name) lines.push(state.name.toUpperCase());
         if (state.headline) lines.push(state.headline);
-        const contacts = [state.location, state.phone, state.email, ...String(state.links || "").split("|").map(s => s.trim())].filter(Boolean);
+        const contacts = getCleanContacts();
         if (contacts.length) lines.push(contacts.join(" | "));
 
         if (state.summary && state.summary.trim()) {
           lines.push("", "PROFESSIONAL SUMMARY", state.summary.trim());
         }
 
-        const skills = splitLines(state.skills);
-        if (skills.length) {
-          lines.push("", "CORE COMPETENCIES & TECHNICAL SKILLS", ...skills);
+        const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
+        const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
+        if (hardSkills.length || softSkills.length) {
+          lines.push("", "SKILLS & CORE COMPETENCIES");
+          if (hardSkills.length) lines.push(`Technical & Core Skills: ${hardSkills.join(", ")}`);
+          if (softSkills.length) lines.push(`Soft Skills: ${softSkills.join(", ")}`);
         }
 
-        const validExp = state.experience.filter(e => e.role || e.company || e.bullets);
+        const validExp = state.experience.filter(e => e.role || e.company || e.bullets.some(b => b.trim()));
         if (validExp.length) {
           lines.push("", "PROFESSIONAL EXPERIENCE");
           validExp.forEach(e => {
-            lines.push(`${e.role}${e.company ? " | " + e.company : ""}${e.location ? " | " + e.location : ""}${e.dates ? " (" + e.dates + ")" : ""}`);
-            splitLines(e.bullets).forEach(b => lines.push("- " + b));
+            const d = formatJobDateRange(e);
+            lines.push(`${e.role}${e.company ? " | " + e.company : ""}${e.location ? " | " + e.location : ""}${d ? " (" + d + ")" : ""}`);
+            e.bullets.map(b => b.trim()).filter(Boolean).forEach(b => lines.push("- " + b));
             lines.push("");
           });
         }
 
-        const validProj = state.projects.filter(p => p.name || p.bullets);
+        const validProj = state.projects.filter(p => p.name || p.bullets.some(b => b.trim()));
         if (validProj.length) {
           lines.push("SELECTED PROJECTS");
           validProj.forEach(p => {
             lines.push(`${p.name}${p.tech ? " | " + p.tech : ""}${p.dates ? " (" + p.dates + ")" : ""}`);
-            splitLines(p.bullets).forEach(b => lines.push("- " + b));
+            p.bullets.map(b => b.trim()).filter(Boolean).forEach(b => lines.push("- " + b));
             lines.push("");
           });
         }
 
-        const validEdu = state.education.filter(ed => ed.degree || ed.school);
+        const validEdu = state.education.filter(ed => ed.degree || ed.subject || ed.school);
         if (validEdu.length) {
           lines.push("EDUCATION");
           validEdu.forEach(ed => {
-            lines.push(`${ed.degree}${ed.school ? " | " + ed.school : ""}${ed.location ? " | " + ed.location : ""}${ed.dates ? " (" + ed.dates + ")" : ""}`);
+            lines.push(`${formatEduHeading(ed)}${ed.school ? " | " + ed.school : ""}${ed.location ? " | " + ed.location : ""}${ed.year ? " (" + ed.year + ")" : ""}`);
             if (ed.details) lines.push(ed.details);
           });
         }
 
-        const certs = splitLines(state.certs);
+        const langs = getCleanLanguages();
+        if (langs.length) {
+          lines.push("", "LANGUAGES", langs.map(l => l.level ? `${l.name} (${l.level})` : l.name).join(" | "));
+        }
+
+        const certs = getCleanCerts();
         if (certs.length) {
           lines.push("", "CERTIFICATIONS", ...certs.map(c => "- " + c));
         }
@@ -1932,16 +3064,16 @@
 
         const words = plain.split(/\s+/).filter(Boolean).length;
         const allBullets = [
-          ...state.experience.flatMap(e => splitLines(e.bullets)),
-          ...state.projects.flatMap(p => splitLines(p.bullets))
+          ...state.experience.flatMap(e => e.bullets.map(b => b.trim()).filter(Boolean)),
+          ...state.projects.flatMap(p => p.bullets.map(b => b.trim()).filter(Boolean))
         ];
         const metricBullets = allBullets.filter(b => /(\d+%|\$\d+|\d+\+|\d+[kKmMbB]|\b\d{2,}\b)/.test(b));
         const hasEmail = /\S+@\S+\.\S+/.test(state.email || "");
         const hasPhone = /\d{7,}/.test((state.phone || "").replace(/\D/g, ""));
         const hasSummary = (state.summary || "").trim().length >= 50;
-        const hasSkills = splitLines(state.skills).length >= 2;
+        const hasSkills = (state.hardSkills.length + state.softSkills.length) >= 3;
         const hasDirtyChars = /[\u200B-\u200D\uFEFF\u2018\u2019\u201C\u201D]/.test(plain);
-        const hasDates = state.experience.length === 0 || state.experience.every(e => (e.dates || "").trim().length >= 4);
+        const hasDates = state.experience.length === 0 || state.experience.every(e => formatJobDateRange(e).length >= 4);
 
         const checks = [];
         let score = 100;
@@ -1964,24 +3096,24 @@
         }
 
         if (allBullets.length > 0 && metricBullets.length / allBullets.length >= 0.45) {
-          checks.push({ lvl: "ok", text: `${metricBullets.length} of ${allBullets.length} bullets include measurable numbers or metrics.` });
+          checks.push({ lvl: "ok", text: `${metricBullets.length} of ${allBullets.length} responsibilities include measurable numbers or metrics.` });
         } else {
           score -= 12;
-          checks.push({ lvl: "warn", text: `Only ${metricBullets.length} of ${allBullets.length} bullets have numbers/metrics (%, $, scale). Aim for 50%+.` });
+          checks.push({ lvl: "warn", text: `Only ${metricBullets.length} of ${allBullets.length} responsibilities have numbers/metrics (%, $, scale). Aim for 50%+.` });
         }
 
         if (hasSummary && hasSkills) {
           checks.push({ lvl: "ok", text: "Standard Summary and Skills sections detected for keyword indexing." });
         } else {
           score -= 10;
-          checks.push({ lvl: "warn", text: "Add a concise Professional Summary and categorized Skills block." });
+          checks.push({ lvl: "warn", text: "Add a concise Professional Summary and at least 3 Skills." });
         }
 
         if (hasDates) {
-          checks.push({ lvl: "ok", text: "All experience entries contain clear employment dates." });
+          checks.push({ lvl: "ok", text: "All experience entries contain clear From - To dates." });
         } else {
           score -= 10;
-          checks.push({ lvl: "bad", text: "One or more experience entries are missing dates." });
+          checks.push({ lvl: "bad", text: "One or more experience entries are missing From / To dates." });
         }
 
         if (!hasDirtyChars) {
@@ -2077,31 +3209,64 @@
         });
       });
 
+      // Quick Start / Clear Buttons
+      document.getElementById("btn-clear-all").addEventListener("click", () => {
+        if (!confirm("Clear all boxes so you can type your own CV from scratch?")) return;
+        state = structuredClone(BLANK_DATA);
+        hydrateForm();
+        updateAll();
+        showToast("All boxes cleared — ready for your details.");
+      });
+
+      document.getElementById("btn-load-photo-preset").addEventListener("click", () => {
+        state = structuredClone(PHOTO_EDITOR_PRESET);
+        hydrateForm();
+        updateAll();
+        showToast("Loaded Photo Editor & Retoucher sample.");
+      });
+
+      document.getElementById("btn-load-dev-preset").addEventListener("click", () => {
+        state = structuredClone(TECH_PRESET);
+        hydrateForm();
+        updateAll();
+        showToast("Loaded Tech / Software Engineer sample.");
+      });
+
       // Sanitize Text
       document.getElementById("btn-sanitize").addEventListener("click", () => {
-        ["name", "headline", "email", "phone", "location", "links", "summary", "skills", "certs"].forEach(k => {
+        ["name", "headline", "email", "phone", "city", "country", "summary"].forEach(k => {
           state[k] = cleanString(state[k]);
+        });
+        state.links = state.links.map(cleanString);
+        state.hardSkills = state.hardSkills.map(cleanString).filter(Boolean);
+        state.softSkills = state.softSkills.map(cleanString).filter(Boolean);
+        state.languages.forEach(l => {
+          l.name = cleanString(l.name);
+          l.level = cleanString(l.level);
         });
         state.experience.forEach(e => {
           e.role = cleanString(e.role);
           e.company = cleanString(e.company);
           e.location = cleanString(e.location);
-          e.dates = cleanString(e.dates);
-          e.bullets = cleanString(e.bullets);
+          e.from = cleanString(e.from);
+          e.to = e.current ? "Present" : cleanString(e.to);
+          e.bullets = e.bullets.map(cleanString);
         });
         state.projects.forEach(p => {
           p.name = cleanString(p.name);
           p.tech = cleanString(p.tech);
           p.dates = cleanString(p.dates);
-          p.bullets = cleanString(p.bullets);
+          p.bullets = p.bullets.map(cleanString);
         });
         state.education.forEach(ed => {
           ed.degree = cleanString(ed.degree);
+          ed.subject = cleanString(ed.subject);
           ed.school = cleanString(ed.school);
+          ed.year = cleanString(ed.year);
           ed.location = cleanString(ed.location);
-          ed.dates = cleanString(ed.dates);
           ed.details = cleanString(ed.details);
         });
+        state.certs = state.certs.map(cleanString);
         hydrateForm();
         updateAll();
         showToast("Sanitized smart quotes, hidden Unicode, and stray whitespace.");
@@ -2124,7 +3289,6 @@
         return (state.name || "ats-cv").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "ats-cv";
       }
 
-      // Download ATS PDF (clean filename + native vector print-to-PDF)
       document.getElementById("btn-dl-pdf").addEventListener("click", () => {
         closeDropdown();
         const prevTitle = document.title;
@@ -2133,14 +3297,12 @@
         setTimeout(() => { document.title = prevTitle; }, 800);
       });
 
-      // Download ATS Word (.doc)
       document.getElementById("btn-dl-doc").addEventListener("click", () => {
         closeDropdown();
         downloadFile(`${slugName()}-ats-cv.doc`, "\ufeff" + buildWordDocumentHtml(), "application/msword;charset=utf-8");
         showToast("Downloaded ATS-friendly Word (.doc) file.");
       });
 
-      // Download Pure Standalone ATS HTML
       document.getElementById("btn-dl-html").addEventListener("click", () => {
         closeDropdown();
         const fontCss = state.options.font === "serif"
@@ -2200,33 +3362,25 @@ ${buildCvInnerHtml()}
         showToast("Downloaded pure ATS HTML file.");
       });
 
-      // Download Plain Text
       document.getElementById("btn-dl-txt").addEventListener("click", () => {
         closeDropdown();
         downloadFile(`${slugName()}-ats-cv.txt`, buildPlainText(), "text/plain;charset=utf-8");
         showToast("Downloaded ATS plain-text (.txt) file.");
       });
 
-      // Save JSON Backup
       document.getElementById("btn-dl-json").addEventListener("click", () => {
         closeDropdown();
         downloadFile(`${slugName()}-cv-backup.json`, JSON.stringify(state, null, 2), "application/json;charset=utf-8");
         showToast("Saved JSON backup.");
       });
 
-      // Load JSON
       document.getElementById("input-load-json").addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            state = {
-              ...structuredClone(DEFAULT_DATA),
-              ...parsed,
-              options: { ...DEFAULT_DATA.options, ...(parsed.options || {}) }
-            };
+            state = normalizeState(JSON.parse(reader.result));
             hydrateForm();
             updateAll();
             showToast("Loaded CV JSON successfully.");
@@ -2238,15 +3392,6 @@ ${buildCvInnerHtml()}
         e.target.value = "";
       });
 
-      // Reset sample
-      document.getElementById("btn-reset").addEventListener("click", () => {
-        if (!confirm("Reset all fields back to the ATS sample CV?")) return;
-        state = structuredClone(DEFAULT_DATA);
-        hydrateForm();
-        updateAll();
-        showToast("Reset to sample ATS CV.");
-      });
-
       // Initial render
       hydrateForm();
       updateAll();
@@ -2254,3 +3399,10 @@ ${buildCvInnerHtml()}
   </script>
 </body>
 </html>
+"""
+
+output_path = "ats-clean-cv-tool-v4.html"
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(html_v4)
+
+print(f"Generated {output_path} ({len(html_v4)} bytes)")
