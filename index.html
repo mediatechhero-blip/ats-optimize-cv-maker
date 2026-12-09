@@ -1419,9 +1419,10 @@
       margin-bottom: 0;
     }
 
-    /* PRINT / PDF OUTPUT — ONLY THE CLEAN ATS CV */
+    /* PRINT / PDF OUTPUT — ZERO BROWSER URL OR DATE/TIME STAMP */
     @page {
-      margin: 0.5in 0.55in;
+      size: auto;
+      margin: 0;
     }
 
     @media print {
@@ -1434,6 +1435,8 @@
         color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .lock-screen, .modal-backdrop, .topbar, .editor-pane, .preview-meta, .toast {
@@ -1455,8 +1458,12 @@
         width: 100% !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        padding: 0 !important;
+        padding: 0.48in 0.55in !important;
         margin: 0 !important;
+      }
+
+      .cv-sheet.density-compact {
+        padding: 0.38in 0.48in !important;
       }
     }
   </style>
@@ -1838,7 +1845,7 @@
             </div>
           </div>
           <p class="hint" style="margin-top:10px;">
-            <strong>PDF Tip:</strong> When choosing <em>Download ATS PDF</em>, select <strong>Save as PDF</strong> and disable "Headers and footers" in your print dialog so no browser URL or date appears on your resume.
+            <strong>Clean PDF &amp; Print:</strong> Browser web links (URLs) and date/time headers are automatically suppressed when printing or saving as PDF.
           </p>
         </div>
 
@@ -3874,8 +3881,13 @@
         closeDropdown();
         const prevTitle = document.title;
         document.title = `${slugName()}-ats-cv`;
+        const restoreTitle = () => {
+          document.title = prevTitle;
+          window.removeEventListener("afterprint", restoreTitle);
+        };
+        window.addEventListener("afterprint", restoreTitle);
         window.print();
-        setTimeout(() => { document.title = prevTitle; }, 800);
+        setTimeout(restoreTitle, 1500);
       });
 
       document.getElementById("btn-dl-doc").addEventListener("click", () => {
@@ -3902,10 +3914,10 @@
   <title>${escapeHtml(state.name || "CV")} - Resume</title>
   <style>
     * { box-sizing: border-box; }
-    @page { margin: 0.5in 0.55in; }
+    @page { size: auto; margin: 0; }
     body {
       margin: 0 auto;
-      padding: 0.5in 0.55in;
+      padding: 0.48in 0.55in;
       max-width: ${maxWidth};
       background: #ffffff;
       color: #111111;
@@ -3913,7 +3925,7 @@
       font-size: ${fontSize};
       line-height: ${lineHeight};
     }
-    @media print { body { padding: 0; max-width: none; } }
+    @media print { body { padding: 0.48in 0.55in; max-width: none; } }
     .cv-header { text-align: ${align}; margin-bottom: 12px; border-bottom: 1.5px solid #111111; padding-bottom: 10px; }
     .cv-header.has-photo { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
     .cv-header.has-photo.photo-left { flex-direction: row-reverse; }
@@ -3987,4 +3999,4 @@ ${buildCvInnerHtml()}
   </script>
 </body>
 </html>
-Sizing and positioning profile photos for resume layouts
+Analyzing multi-page document margin behavior
