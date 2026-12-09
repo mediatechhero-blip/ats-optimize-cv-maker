@@ -354,6 +354,121 @@
       text-decoration: underline;
     }
 
+
+    /* ================================
+       CV PHOTO UPLOADER & 300x300 RESIZER
+       ================================ */
+    .photo-box {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px;
+      margin-bottom: 11px;
+      background: var(--surface);
+      border: 1px dashed #3b4863;
+      border-radius: 9px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .photo-box.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder-icon {
+      color: var(--muted);
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.25;
+      padding: 4px;
+    }
+
+    .photo-dim-badge {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 16, 22, 0.88);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .photo-controls {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .photo-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .photo-tune-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 115px;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 560px) {
+      .photo-tune-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-tune-panel label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .photo-tune-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 4px 0;
+    }
+
+    .photo-tune-panel select {
+      width: 100%;
+      padding: 5px 7px;
+      font-size: 11.5px;
+    }
+
     /* ================================
        TOP TOOLBAR
        ================================ */
@@ -1160,6 +1275,36 @@
       text-align: center;
     }
 
+    .cv-header.has-photo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left !important;
+    }
+
+    .cv-header.has-photo.photo-left {
+      flex-direction: row-reverse;
+    }
+
+    .cv-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cv-photo {
+      width: 86px;
+      height: 86px;
+      object-fit: cover;
+      border: 1px solid #222222;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .cv-photo.shape-square { border-radius: 2px; }
+    .cv-photo.shape-rounded { border-radius: 10px; }
+    .cv-photo.shape-circle { border-radius: 50%; }
+
     .cv-name {
       margin: 0 0 3px 0;
       font-size: 20pt;
@@ -1440,6 +1585,44 @@
           <div class="card-header">
             <h2 class="card-title">Contact Information</h2>
           </div>
+
+          <!-- Optional CV Photo (Auto-Resized to 300x300 px) -->
+          <div class="photo-box" id="photo-drop-zone">
+            <div class="photo-thumb-wrap" id="photo-thumb-wrap">
+              <div class="photo-placeholder-icon" id="photo-placeholder">No Photo<br/>300&times;300</div>
+              <img id="photo-preview-img" alt="CV Profile Photo 300x300" style="display:none;" />
+              <span class="photo-dim-badge" id="photo-dim-badge" style="display:none;">300&times;300 px</span>
+            </div>
+            <div class="photo-controls">
+              <div class="photo-btn-row">
+                <label class="file-label soft-accent" style="padding:5px 10px; font-size:12px;">
+                  <span id="photo-upload-label">+ Add Photo (300&times;300)</span>
+                  <input type="file" id="input-cv-photo" class="file-input" accept="image/*" />
+                </label>
+                <button type="button" class="mini-btn" id="btn-dl-photo-300" style="display:none;" title="Download the resized 300x300 px JPG file">Download 300&times;300</button>
+                <button type="button" class="mini-btn ghost-danger" id="btn-remove-photo" style="display:none;">Remove</button>
+              </div>
+              <p class="hint" style="margin:0;">Optional. Any uploaded photo is automatically cropped &amp; resized to <strong>300 &times; 300 px</strong>.</p>
+              <div class="photo-tune-panel" id="photo-tune-panel" style="display:none;">
+                <div>
+                  <label for="photo-zoom">Zoom (<span id="photo-zoom-val">100%</span>)</label>
+                  <input type="range" id="photo-zoom" min="100" max="180" step="2" value="100" />
+                </div>
+                <div>
+                  <label for="photo-offset-y">Vertical Crop (<span id="photo-offset-val">20%</span>)</label>
+                  <input type="range" id="photo-offset-y" min="0" max="100" step="2" value="20" />
+                </div>
+                <div>
+                  <label for="photo-shape">Shape</label>
+                  <select id="photo-shape">
+                    <option value="square">Square</option>
+                    <option value="rounded">Rounded</option>
+                    <option value="circle">Circle</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="grid-2">
             <div class="field">
               <label for="f-name">Full Name</label>
@@ -1643,6 +1826,14 @@
               <select id="opt-density">
                 <option value="standard">Standard (Readable)</option>
                 <option value="compact">Compact (Fit 1 Page)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-photo-pos">CV Photo Placement</label>
+              <select id="opt-photo-pos">
+                <option value="right">Right of Header</option>
+                <option value="left">Left of Header</option>
+                <option value="hidden">Hidden (Strict ATS Mode)</option>
               </select>
             </div>
           </div>
@@ -1908,6 +2099,10 @@
         phone: "",
         city: "",
         country: "",
+        photo: "",
+        photoShape: "square",
+        photoZoom: 100,
+        photoOffsetY: 20,
         links: [""],
         summary: "",
         hardSkills: [],
@@ -1921,7 +2116,7 @@
           { degree: "", subject: "", school: "", year: "", location: "", details: "" }
         ],
         certs: [],
-        options: { size: "letter", font: "arial", align: "left", density: "standard" }
+        options: { size: "letter", font: "arial", align: "left", density: "standard", photoPos: "right" }
       };
 
       // Optional Demo Sample (Generic placeholder data only — zero personal info)
@@ -1997,7 +2192,11 @@
           "Google Data Analytics Professional Certificate (2023)",
           "Tableau Desktop Specialist (2022)"
         ],
-        options: { size: "letter", font: "arial", align: "left", density: "standard" }
+        photo: "",
+        photoShape: "square",
+        photoZoom: 100,
+        photoOffsetY: 20,
+        options: { size: "letter", font: "arial", align: "left", density: "standard", photoPos: "right" }
       };
 
       const SUGGESTED_HARD_SKILLS = [
@@ -2047,6 +2246,10 @@
           phone: typeof rawObj.phone === "string" ? rawObj.phone : "",
           city,
           country,
+          photo: typeof rawObj.photo === "string" ? rawObj.photo : "",
+          photoShape: ["square", "rounded", "circle"].includes(rawObj.photoShape) ? rawObj.photoShape : "square",
+          photoZoom: Number.isFinite(Number(rawObj.photoZoom)) ? Math.min(180, Math.max(100, Number(rawObj.photoZoom))) : 100,
+          photoOffsetY: Number.isFinite(Number(rawObj.photoOffsetY)) ? Math.min(100, Math.max(0, Number(rawObj.photoOffsetY))) : 20,
           summary: typeof rawObj.summary === "string" ? rawObj.summary : "",
           links: [],
           hardSkills: [],
@@ -2253,6 +2456,189 @@
           state.options[opt] = e.target.value;
           updateAll();
         });
+      });
+
+      document.getElementById("opt-photo-pos").addEventListener("change", (e) => {
+        state.options.photoPos = e.target.value;
+        updateAll();
+      });
+
+      // ================================
+      // 300x300 PIXEL PHOTO RESIZER ENGINE
+      // ================================
+      let rawSourceImage = null; // Keeps high-res Image in memory for crisp zoom/crop adjustments
+
+      function renderResized300x300(imgEl, zoomPct, offsetYPct) {
+        const TARGET = 300;
+        const canvas = document.createElement("canvas");
+        canvas.width = TARGET;
+        canvas.height = TARGET;
+        const ctx = canvas.getContext("2d");
+
+        // White background in case PNG has transparency
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, TARGET, TARGET);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        const sw0 = imgEl.naturalWidth || imgEl.width;
+        const sh0 = imgEl.naturalHeight || imgEl.height;
+        const baseSide = Math.min(sw0, sh0);
+        const zoom = Math.max(1, (zoomPct || 100) / 100);
+        const cropSide = baseSide / zoom;
+
+        const maxShiftX = Math.max(0, sw0 - cropSide);
+        const maxShiftY = Math.max(0, sh0 - cropSide);
+        const sx = maxShiftX * 0.5;
+        const sy = maxShiftY * (Math.min(100, Math.max(0, offsetYPct)) / 100);
+
+        ctx.drawImage(imgEl, sx, sy, cropSide, cropSide, 0, 0, TARGET, TARGET);
+        return canvas.toDataURL("image/jpeg", 0.92);
+      }
+
+      function syncPhotoUi() {
+        const hasPhoto = Boolean(state.photo);
+        const imgEl = document.getElementById("photo-preview-img");
+        const phEl = document.getElementById("photo-placeholder");
+        const badgeEl = document.getElementById("photo-dim-badge");
+        const dlBtn = document.getElementById("btn-dl-photo-300");
+        const rmBtn = document.getElementById("btn-remove-photo");
+        const tunePanel = document.getElementById("photo-tune-panel");
+        const uploadLbl = document.getElementById("photo-upload-label");
+
+        const radiusMap = { square: "4px", rounded: "12px", circle: "50%" };
+        imgEl.style.borderRadius = radiusMap[state.photoShape] || "4px";
+
+        document.getElementById("photo-zoom").value = state.photoZoom;
+        document.getElementById("photo-zoom-val").textContent = `${state.photoZoom}%`;
+        document.getElementById("photo-offset-y").value = state.photoOffsetY;
+        document.getElementById("photo-offset-val").textContent = `${state.photoOffsetY}%`;
+        document.getElementById("photo-shape").value = state.photoShape;
+
+        if (hasPhoto) {
+          imgEl.src = state.photo;
+          imgEl.style.display = "block";
+          phEl.style.display = "none";
+          badgeEl.style.display = "block";
+          dlBtn.style.display = "inline-block";
+          rmBtn.style.display = "inline-block";
+          tunePanel.style.display = "grid";
+          uploadLbl.textContent = "Change Photo";
+        } else {
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+          phEl.style.display = "block";
+          badgeEl.style.display = "none";
+          dlBtn.style.display = "none";
+          rmBtn.style.display = "none";
+          tunePanel.style.display = "none";
+          uploadLbl.textContent = "+ Add Photo (300×300)";
+        }
+      }
+
+      function handlePhotoFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Please choose a valid image file (JPG, PNG, WebP).");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            rawSourceImage = img;
+            state.photoZoom = 100;
+            state.photoOffsetY = 20;
+            state.photo = renderResized300x300(img, state.photoZoom, state.photoOffsetY);
+            syncPhotoUi();
+            updateAll();
+            showToast(`Photo resized to 300×300 px (from ${img.naturalWidth}×${img.naturalHeight}).`);
+          };
+          img.onerror = () => showToast("Could not read image file.");
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function reprocessExistingPhoto() {
+        if (!state.photo) return;
+        if (rawSourceImage) {
+          state.photo = renderResized300x300(rawSourceImage, state.photoZoom, state.photoOffsetY);
+          syncPhotoUi();
+          updateAll();
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          rawSourceImage = img;
+          state.photo = renderResized300x300(img, state.photoZoom, state.photoOffsetY);
+          syncPhotoUi();
+          updateAll();
+        };
+        img.src = state.photo;
+      }
+
+      const photoInput = document.getElementById("input-cv-photo");
+      const photoDropZone = document.getElementById("photo-drop-zone");
+
+      photoInput.addEventListener("change", (e) => {
+        if (e.target.files[0]) handlePhotoFile(e.target.files[0]);
+        e.target.value = "";
+      });
+
+      ["dragenter", "dragover"].forEach(evt => {
+        photoDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          photoDropZone.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(evt => {
+        photoDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          photoDropZone.classList.remove("dragover");
+        });
+      });
+
+      photoDropZone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handlePhotoFile(file);
+      });
+
+      document.getElementById("photo-zoom").addEventListener("input", (e) => {
+        state.photoZoom = Number(e.target.value);
+        document.getElementById("photo-zoom-val").textContent = `${state.photoZoom}%`;
+        reprocessExistingPhoto();
+      });
+
+      document.getElementById("photo-offset-y").addEventListener("input", (e) => {
+        state.photoOffsetY = Number(e.target.value);
+        document.getElementById("photo-offset-val").textContent = `${state.photoOffsetY}%`;
+        reprocessExistingPhoto();
+      });
+
+      document.getElementById("photo-shape").addEventListener("change", (e) => {
+        state.photoShape = e.target.value;
+        syncPhotoUi();
+        updateAll();
+      });
+
+      document.getElementById("btn-remove-photo").addEventListener("click", () => {
+        state.photo = "";
+        rawSourceImage = null;
+        syncPhotoUi();
+        updateAll();
+        showToast("CV photo removed.");
+      });
+
+      document.getElementById("btn-dl-photo-300").addEventListener("click", () => {
+        if (!state.photo) return;
+        const a = document.createElement("a");
+        a.href = state.photo;
+        a.download = `${slugName()}-300x300.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("Downloaded 300×300 px JPG photo.");
       });
 
       // ================================
@@ -2840,6 +3226,9 @@
         document.getElementById("opt-font").value = state.options.font;
         document.getElementById("opt-align").value = state.options.align;
         document.getElementById("opt-density").value = state.options.density;
+        document.getElementById("opt-photo-pos").value = state.options.photoPos || "right";
+        rawSourceImage = null;
+        syncPhotoUi();
         renderLinksEditor();
         renderSkillChips();
         renderLanguagesEditor();
@@ -2896,13 +3285,28 @@
         const langs = getCleanLanguages();
         const certs = getCleanCerts();
 
-        let html = `
-          <header class="cv-header">
-            <h1 class="cv-name">${escapeHtml(state.name || "Your Full Name")}</h1>
-            ${state.headline ? `<p class="cv-headline">${escapeHtml(state.headline)}</p>` : ""}
-            ${contacts.length ? `<p class="cv-contact">${contacts.map(escapeHtml).join(" &nbsp;|&nbsp; ")}</p>` : ""}
-          </header>
-        `;
+        const showPhoto = Boolean(state.photo) && state.options.photoPos !== "hidden";
+        const photoLeftClass = state.options.photoPos === "left" ? " photo-left" : "";
+        const shapeClass = `shape-${state.photoShape || "square"}`;
+
+        let html = showPhoto
+          ? `
+            <header class="cv-header has-photo${photoLeftClass}">
+              <div class="cv-header-text">
+                <h1 class="cv-name">${escapeHtml(state.name || "Your Full Name")}</h1>
+                ${state.headline ? `<p class="cv-headline">${escapeHtml(state.headline)}</p>` : ""}
+                ${contacts.length ? `<p class="cv-contact">${contacts.map(escapeHtml).join(" &nbsp;|&nbsp; ")}</p>` : ""}
+              </div>
+              <img class="cv-photo ${shapeClass}" src="${state.photo}" width="300" height="300" alt="${escapeHtml(state.name || "Profile Photo")}" />
+            </header>
+          `
+          : `
+            <header class="cv-header">
+              <h1 class="cv-name">${escapeHtml(state.name || "Your Full Name")}</h1>
+              ${state.headline ? `<p class="cv-headline">${escapeHtml(state.headline)}</p>` : ""}
+              ${contacts.length ? `<p class="cv-contact">${contacts.map(escapeHtml).join(" &nbsp;|&nbsp; ")}</p>` : ""}
+            </header>
+          `;
 
         if (state.summary && state.summary.trim()) {
           html += `
@@ -3041,13 +3445,32 @@
         const langs = getCleanLanguages();
         const certs = getCleanCerts();
 
-        let body = `
-          <div style="text-align:${align}; border-bottom:1.5pt solid #111111; padding-bottom:8pt; margin-bottom:10pt;">
-            <p style="margin:0 0 2pt 0; font-size:19pt; font-weight:bold; color:#000000;">${escapeHtml(state.name || "Your Full Name")}</p>
-            ${state.headline ? `<p style="margin:0 0 4pt 0; font-size:11pt; font-weight:bold; color:#222222;">${escapeHtml(state.headline)}</p>` : ""}
-            ${contacts.length ? `<p style="margin:0; font-size:9.5pt; color:#222222;">${contacts.map(escapeHtml).join(" | ")}</p>` : ""}
-          </div>
+        const showWordPhoto = Boolean(state.photo) && state.options.photoPos !== "hidden";
+        const wordPhotoImg = showWordPhoto
+          ? `<img src="${state.photo}" width="84" height="84" style="width:84px; height:84px; border:1pt solid #222222;" alt="${escapeHtml(state.name || "Photo")}" />`
+          : "";
+        const wordTextCell = `
+          <p style="margin:0 0 2pt 0; font-size:19pt; font-weight:bold; color:#000000;">${escapeHtml(state.name || "Your Full Name")}</p>
+          ${state.headline ? `<p style="margin:0 0 4pt 0; font-size:11pt; font-weight:bold; color:#222222;">${escapeHtml(state.headline)}</p>` : ""}
+          ${contacts.length ? `<p style="margin:0; font-size:9.5pt; color:#222222;">${contacts.map(escapeHtml).join(" | ")}</p>` : ""}
         `;
+
+        let body = showWordPhoto
+          ? `
+            <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border-bottom:1.5pt solid #111111; margin-bottom:10pt;">
+              <tr>
+                ${state.options.photoPos === "left"
+                  ? `<td width="96" valign="middle" style="padding:0 12pt 8pt 0;">${wordPhotoImg}</td><td valign="middle" style="padding:0 0 8pt 0; text-align:left;">${wordTextCell}</td>`
+                  : `<td valign="middle" style="padding:0 12pt 8pt 0; text-align:left;">${wordTextCell}</td><td width="96" align="right" valign="middle" style="padding:0 0 8pt 0;">${wordPhotoImg}</td>`
+                }
+              </tr>
+            </table>
+          `
+          : `
+            <div style="text-align:${align}; border-bottom:1.5pt solid #111111; padding-bottom:8pt; margin-bottom:10pt;">
+              ${wordTextCell}
+            </div>
+          `;
 
         const sectionHeading = (title) =>
           `<p style="margin:11pt 0 5pt 0; font-size:10.5pt; font-weight:bold; text-transform:uppercase; color:#000000; border-bottom:0.75pt solid #333333; padding-bottom:2pt; page-break-after:avoid;">${title}</p>`;
@@ -3280,6 +3703,14 @@
           checks.push({ lvl: "warn", text: 'Smart quotes or hidden characters detected. Click "Sanitize Text" in the top bar.' });
         }
 
+        if (state.photo) {
+          if (state.options.photoPos === "hidden") {
+            checks.push({ lvl: "ok", text: "300×300 px photo stored, currently hidden for strict US ATS parsing." });
+          } else {
+            checks.push({ lvl: "ok", text: "Profile photo resized to exact 300×300 px (set Placement to Hidden in Layout for strict US ATS portals)." });
+          }
+        }
+
         score = Math.max(0, Math.min(100, score));
         const scoreEl = document.getElementById("ats-score");
         scoreEl.textContent = score;
@@ -3484,6 +3915,13 @@
     }
     @media print { body { padding: 0; max-width: none; } }
     .cv-header { text-align: ${align}; margin-bottom: 12px; border-bottom: 1.5px solid #111111; padding-bottom: 10px; }
+    .cv-header.has-photo { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+    .cv-header.has-photo.photo-left { flex-direction: row-reverse; }
+    .cv-header-text { flex: 1; min-width: 0; }
+    .cv-photo { width: 86px; height: 86px; object-fit: cover; border: 1px solid #222222; flex-shrink: 0; display: block; }
+    .cv-photo.shape-square { border-radius: 2px; }
+    .cv-photo.shape-rounded { border-radius: 10px; }
+    .cv-photo.shape-circle { border-radius: 50%; }
     .cv-name { margin: 0 0 3px 0; font-size: 20pt; font-weight: 700; color: #000000; line-height: 1.15; }
     .cv-headline { margin: 0 0 6px 0; font-size: 11pt; font-weight: 600; color: #222222; }
     .cv-contact { margin: 0; font-size: 9.5pt; color: #222222; }
@@ -3549,3 +3987,4 @@ ${buildCvInnerHtml()}
   </script>
 </body>
 </html>
+Sizing and positioning profile photos for resume layouts
