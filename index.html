@@ -106,7 +106,7 @@
       margin: 0 0 18px;
       font-size: 12.5px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.18;
     }
 
     .lock-input-group {
@@ -171,7 +171,7 @@
       border-top: 1px solid var(--border);
       font-size: 11.5px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.18;
     }
 
 
@@ -467,6 +467,335 @@
       width: 100%;
       padding: 5px 7px;
       font-size: 11.5px;
+    }
+
+
+    /* ================================
+       AUTO-CONVERT CV UPLOADER CARD
+       ================================ */
+    .auto-convert-card {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.12) 0%, rgba(21, 25, 34, 0.95) 100%);
+      border: 1.5px dashed rgba(59, 130, 246, 0.55);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .auto-convert-card.dragover {
+      border-style: solid;
+      border-color: #60a5fa;
+      background: rgba(59, 130, 246, 0.2);
+    }
+
+    .auto-convert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .auto-convert-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .auto-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .auto-convert-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .convert-status {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      display: none;
+    }
+
+    .convert-status.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+    }
+
+    .convert-status.busy {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.38);
+      color: #bfdbfe;
+    }
+
+    .raw-paste-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .raw-paste-drawer.open {
+      display: block;
+    }
+
+
+    /* ================================
+       POST-UNLOCK 2-OPTION CHOOSER SCREEN
+       ================================ */
+    .mode-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: radial-gradient(circle at top, #182238 0%, #0d1016 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .mode-screen.hidden {
+      display: none !important;
+    }
+
+    .mode-container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      animation: popIn 0.18s ease-out;
+    }
+
+    .mode-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mode-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mode-subtitle {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.18;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: left;
+    }
+
+    @media (max-width: 640px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-choice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 20px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s, background 0.16s, transform 0.1s, box-shadow 0.16s;
+    }
+
+    .mode-choice-card:hover {
+      border-color: var(--accent);
+      background: #121824;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.2);
+    }
+
+    .mode-choice-card.details-card:hover {
+      border-color: #22c55e;
+      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.18);
+    }
+
+    .mode-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .details-card .mode-num {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .mode-card-title {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mode-card-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .details-card .mode-card-tag {
+      color: #86efac;
+    }
+
+    .mode-card-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .mode-card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .details-card .mode-card-cta {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Change CV Type Button */
+    .change-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid #3b4863;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+    }
+
+    .change-mode-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-3);
+      color: #ffffff;
+    }
+
+    .brand-badge.is-general-badge {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+    }
+
+    /* Strict Mode Isolation: ATS CV vs General CV */
+    body.mode-ats .details-only {
+      display: none !important;
+    }
+
+    body.mode-details .ats-only {
+      display: none !important;
+    }
+
+    body.mode-details .tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Natural Top-to-Bottom Section Ordering in General CV Editor */
+    body.mode-details #tab-content.active {
+      display: flex;
+      flex-direction: column;
+    }
+    body.mode-details #tab-content .jump-bar { order: 0; }
+    body.mode-details #cv-drop-zone { order: 1; }
+    body.mode-details .template-bar { order: 2; }
+    body.mode-details #sec-contact { order: 3; }
+    body.mode-details #sec-objective { order: 4; }
+    body.mode-details #sec-summary { order: 5; }
+    body.mode-details #sec-self-profile { order: 6; }
+    body.mode-details #sec-experience { order: 7; }
+    body.mode-details #sec-education { order: 8; }
+    body.mode-details #sec-training { order: 9; }
+    body.mode-details #sec-certs { order: 10; }
+    body.mode-details #sec-projects { order: 11; }
+    body.mode-details #sec-extracurricular { order: 12; }
+    body.mode-details #sec-computer { order: 13; }
+    body.mode-details #sec-languages { order: 14; }
+    body.mode-details #sec-hobbies { order: 15; }
+    body.mode-details #sec-personal { order: 16; }
+    body.mode-details #sec-references { order: 17; }
+    body.mode-details #sec-declaration { order: 18; }
+
+    .details-section-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
     /* ================================
@@ -855,7 +1184,7 @@
     textarea {
       resize: vertical;
       min-height: 68px;
-      line-height: 1.45;
+      line-height: 1.18;
     }
 
     .entry-box {
@@ -1230,24 +1559,36 @@
     /* ================================
        ATS-OPTIMIZED CV DOCUMENT STYLES
        ================================ */
+    .preview-pane .print-page-table {
+      display: none;
+    }
+
+    @media print {
+      .preview-pane .print-page-table {
+        display: table !important;
+      }
+    }
+
     .cv-sheet {
       width: 100%;
       max-width: 816px;
       min-height: 1056px;
       background: #ffffff;
       color: #111111;
-      padding: 46px 52px;
+      padding: 48px 52px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       border-radius: 2px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 10.5pt;
-      line-height: 1.42;
+      line-height: 1.15;
       -webkit-font-smoothing: antialiased;
+      background: #ffffff;
     }
 
     .cv-sheet.size-a4 {
       max-width: 794px;
       min-height: 1123px;
+      background: #ffffff;
     }
 
     .cv-sheet.font-serif {
@@ -1260,7 +1601,7 @@
 
     .cv-sheet.density-compact {
       font-size: 9.8pt;
-      line-height: 1.34;
+      line-height: 1.12;
       padding: 36px 44px;
     }
 
@@ -1419,7 +1760,322 @@
       margin-bottom: 0;
     }
 
-    /* PRINT / PDF OUTPUT — ZERO BROWSER URL OR DATE/TIME STAMP */
+    /* Details CV Preview Blocks */
+    .cv-biodata-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      font-size: 9.8pt;
+    }
+
+    .cv-biodata-row {
+      display: flex;
+      gap: 6px;
+      line-height: 1.15;
+    }
+
+    .cv-biodata-label {
+      font-weight: 700;
+      min-width: 122px;
+      color: #111111;
+      flex-shrink: 0;
+    }
+
+    .cv-ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+    }
+
+    .cv-ref-card {
+      font-size: 9.6pt;
+      line-height: 1.15;
+      break-inside: avoid;
+    }
+
+    .cv-signature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 22px;
+      font-size: 9.8pt;
+      break-inside: avoid;
+    }
+
+    .cv-signature-box {
+      border-top: 1px solid #222222;
+      padding-top: 3px;
+      min-width: 170px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ================================================
+       2. GENERAL CV — CLASSIC CURRICULUM VITAE STYLING
+       ================================================ */
+    .cv-sheet.is-general {
+      padding: 40px 48px;
+      font-size: 10.2pt;
+      line-height: 1.15;
+    }
+
+    .cv-sheet.is-general.density-compact {
+      padding: 32px 40px;
+      font-size: 9.6pt;
+      line-height: 1.12;
+    }
+
+    .gen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #111111;
+    }
+
+    .gen-header-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gen-banner {
+      display: inline-block;
+      margin: 0 0 2px 0;
+      font-size: 15pt;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1.5px solid #111111;
+      padding-bottom: 1px;
+    }
+
+    .gen-of {
+      margin: 2px 0 3px 0;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #333333;
+    }
+
+    .gen-name {
+      margin: 0 0 5px 0;
+      font-size: 18.5pt;
+      font-weight: 800;
+      color: #000000;
+      line-height: 1.15;
+    }
+
+    .gen-headline {
+      margin: 0 0 5px 0;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #222222;
+    }
+
+    .gen-contact-lines {
+      margin: 0;
+      font-size: 9.6pt;
+      color: #111111;
+      line-height: 1.18;
+    }
+
+    .gen-photo {
+      width: 106px;
+      height: 118px;
+      object-fit: cover;
+      border: 1.5px solid #222222;
+      padding: 2px;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .gen-photo.shape-rounded { border-radius: 8px; }
+    .gen-photo.shape-circle { border-radius: 50%; width: 106px; height: 106px; }
+
+    .cv-sheet.is-general .cv-section {
+      margin-top: 12px;
+    }
+
+    .cv-sheet.is-general .cv-section-title {
+      background: #e5e7eb;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: 1px solid #94a3b8;
+      padding: 3.5px 8px;
+      margin: 0 0 7px 0;
+      font-size: 10.2pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .gen-arrow-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .gen-arrow-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 3px;
+    }
+
+    .gen-arrow-list li::before {
+      content: "➤";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 8.5pt;
+      color: #111111;
+    }
+
+    .gen-num-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .gen-num-list li {
+      margin-bottom: 3px;
+    }
+
+    .gen-kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+    }
+
+    .gen-kv-table td {
+      padding: 2.2px 0;
+      vertical-align: top;
+      line-height: 1.15;
+    }
+
+    .gen-kv-key {
+      width: 158px;
+      font-weight: 700;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .gen-kv-sep {
+      width: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: #111111;
+    }
+
+    .gen-exp-block {
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+
+    .gen-exp-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .gen-edu-item {
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    .gen-edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+
+    /* Live Preview styled like Print PDF pages (screen only) */
+    .pdf-pages-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .pdf-page-card {
+      position: relative;
+      width: 100%;
+      max-width: 816px;
+      min-height: 1056px;
+      background: #ffffff;
+      color: #111111;
+      padding: 48px 52.8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      border-radius: 2px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.15;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .pdf-page-card.size-a4 {
+      max-width: 794px;
+      min-height: 1123px;
+    }
+
+    .pdf-page-card.font-serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .pdf-page-card.font-calibri {
+      font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    .pdf-page-card.density-compact {
+      font-size: 9.8pt;
+      line-height: 1.12;
+      padding: 38.4px 46px;
+    }
+
+    .pdf-page-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media print {
+      .pdf-pages-screen {
+        display: none !important;
+      }
+    }
+
+    /* Screen defaults for print-spacer table wrapper */
+    .print-page-table {
+      width: 100%;
+      max-width: 816px;
+      border-collapse: collapse;
+      border: none;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .print-page-body,
+    .print-page-body > tr,
+    .print-page-body > tr > td {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+    }
+
+    .print-page-head,
+    .print-page-foot {
+      display: none;
+    }
+
+    /* PRINT / PDF OUTPUT — ZERO BROWSER URL/TIME (@page margin:0) + FULL MARGINS ON EVERY PAGE */
     @page {
       size: auto;
       margin: 0;
@@ -1439,7 +2095,7 @@
         print-color-adjust: exact;
       }
 
-      .lock-screen, .modal-backdrop, .topbar, .editor-pane, .preview-meta, .toast {
+      .lock-screen, .mode-screen, .modal-backdrop, .topbar, .editor-pane, .preview-meta, .pdf-pages-screen, .toast {
         display: none !important;
       }
 
@@ -1452,21 +2108,97 @@
         overflow: visible !important;
       }
 
-      .cv-sheet {
+      .print-page-table {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-page-head {
+        display: table-header-group !important;
+      }
+
+      .print-page-body {
+        display: table-row-group !important;
+      }
+
+      .print-page-foot {
+        display: table-footer-group !important;
+      }
+
+      .print-page-head > tr,
+      .print-page-body > tr,
+      .print-page-foot > tr {
+        display: table-row !important;
+      }
+
+      .print-page-head > tr > td,
+      .print-page-foot > tr > td {
+        display: table-cell !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+
+      .print-page-body > tr > td {
+        display: table-cell !important;
+        padding: 0 0.55in !important;
+        border: none !important;
+        vertical-align: top !important;
+      }
+
+      body.print-compact .print-page-body > tr > td {
+        padding: 0 0.48in !important;
+      }
+
+      .print-spacer-top {
+        height: 0.50in;
+        width: 100%;
+      }
+
+      .print-spacer-bottom {
+        height: 0.50in;
+        width: 100%;
+      }
+
+      body.print-compact .print-spacer-top,
+      body.print-compact .print-spacer-bottom {
+        height: 0.40in;
+      }
+
+      .cv-sheet,
+      .cv-sheet.size-a4,
+      .cv-sheet.is-general,
+      .cv-sheet.density-compact,
+      .cv-sheet.is-general.density-compact {
+        background-image: none !important;
         max-width: none !important;
         min-height: 0 !important;
         width: 100% !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        padding: 0.48in 0.55in !important;
+        padding: 0 !important;
         margin: 0 !important;
       }
 
-      .cv-sheet.density-compact {
-        padding: 0.38in 0.48in !important;
+      .cv-section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .cv-item,
+      .gen-edu-item,
+      .gen-kv-table tr,
+      .cv-ref-card,
+      .cv-signature-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
   </style>
+  <style id="dynamic-print-style"></style>
 </head>
 <body class="app-locked">
   <!-- PASSWORD LOCK SCREEN -->
@@ -1498,45 +2230,81 @@
     </div>
   </div>
 
+  <!-- POST-UNLOCK 2-OPTION MODE CHOOSER -->
+  <div class="mode-screen hidden" id="mode-chooser-screen" role="dialog" aria-modal="true" aria-labelledby="mode-chooser-title">
+    <div class="mode-container">
+      <div class="mode-badge">Unlocked &bull; Select CV Type</div>
+      <h2 class="mode-title" id="mode-chooser-title">Choose Your CV Format</h2>
+      <p class="mode-subtitle">Select which CV format you want to open. Each option opens its own dedicated builder.</p>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-choice-card" id="btn-choose-ats">
+          <div>
+            <div class="mode-num">1</div>
+            <h3 class="mode-card-title">1. ATS CV</h3>
+            <div class="mode-card-tag">Modern Single-Column ATS Resume</div>
+            <p class="mode-card-desc">
+              Clean, modern 1&ndash;2 page ATS resume built for online job portals (Workday, Greenhouse, Taleo, LinkedIn, Upwork &amp; Fiverr). Includes Contact, Summary, Hard &amp; Soft Skills, Languages, Experience, Projects, Education, and Certifications.
+            </p>
+          </div>
+          <span class="mode-card-cta">Open 1. ATS CV &rarr;</span>
+        </button>
+
+        <button type="button" class="mode-choice-card details-card" id="btn-choose-details">
+          <div>
+            <div class="mode-num">2</div>
+            <h3 class="mode-card-title">2. General CV</h3>
+            <div class="mode-card-tag">Classic Curriculum Vitae &amp; Biodata Layout</div>
+            <p class="mode-card-desc">
+              Traditional Curriculum Vitae layout with shaded section headers, Career Objective, Career Summary, Self Profiles, aligned Experience &amp; Computer Competence tables, Academic Qualifications, Training &amp; Certifications, Personal Profile (Biodata), References, and Declaration.
+            </p>
+          </div>
+          <span class="mode-card-cta">Open 2. General CV &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MAIN TOOL HEADER -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">ATS</div>
+      <div class="brand-badge" id="brand-badge">ATS</div>
       <div>
-        <h1>ATS Clean CV</h1>
-        <p>Easy Section Builder &bull; 100% Local Single-Column ATS Formatter</p>
+        <h1 id="brand-title">ATS CV Builder</h1>
+        <p id="brand-subtitle">Single-Column ATS-Optimized Resume Formatter</p>
       </div>
     </div>
 
     <div class="actions">
+      <button type="button" class="change-mode-btn" id="btn-open-mode-chooser" title="Choose between 1. ATS CV and 2. General CV">&larr; Change CV</button>
       <button type="button" id="btn-sanitize" title="Strip smart quotes, hidden Unicode chars, and extra spaces">Sanitize Text</button>
-      <label class="file-label" title="Load a previously saved JSON backup">
-        Load JSON
-        <input type="file" id="input-load-json" class="file-input" accept=".json,application/json" />
+      <label class="file-label soft-accent" title="Upload an existing CV (PDF, DOCX, DOC, TXT, HTML, JSON) to auto-fill">
+        <span id="top-upload-label">Upload Old CV</span>
+        <input type="file" id="input-upload-cv-top" class="file-input" accept=".pdf,.docx,.doc,.txt,.html,.htm,.md,.rtf,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain,text/html,application/json" />
       </label>
 
       <!-- DOWNLOAD MENU -->
       <div class="dropdown" id="download-dropdown">
         <button type="button" class="primary dropdown-toggle" id="btn-download-menu" aria-haspopup="true" aria-expanded="false">
-          <span>Download CV</span>
+          <span id="dl-menu-btn-label">Download CV</span>
           <span style="font-size:10px;">&#9662;</span>
         </button>
         <div class="dropdown-menu" role="menu" aria-label="Download Formats">
           <button type="button" class="dropdown-item" id="btn-dl-pdf" role="menuitem">
-            <span class="dropdown-item-title">Download ATS PDF (.pdf)</span>
-            <span class="dropdown-item-sub">Selectable vector text (best for ATS portals)</span>
+            <span class="dropdown-item-title" id="dl-pdf-title">Download ATS PDF (.pdf)</span>
+            <span class="dropdown-item-sub" id="dl-pdf-sub">Clean multi-page PDF with zero browser URL/time</span>
           </button>
           <button type="button" class="dropdown-item" id="btn-dl-doc" role="menuitem">
-            <span class="dropdown-item-title">Download Word (.doc)</span>
-            <span class="dropdown-item-sub">Instant 1-click ATS-friendly MS Word file</span>
+            <span class="dropdown-item-title" id="dl-doc-title">Download Word (.doc)</span>
+            <span class="dropdown-item-sub" id="dl-doc-sub">Instant 1-click editable MS Word document</span>
           </button>
           <button type="button" class="dropdown-item" id="btn-dl-html" role="menuitem">
             <span class="dropdown-item-title">Download Pure HTML (.html)</span>
             <span class="dropdown-item-sub">Clean standalone CV with zero editor code</span>
           </button>
           <button type="button" class="dropdown-item" id="btn-dl-txt" role="menuitem">
-            <span class="dropdown-item-title">Download ATS Plain Text (.txt)</span>
-            <span class="dropdown-item-sub">Raw linear parser output for ATS checks</span>
+            <span class="dropdown-item-title" id="dl-txt-title">Download Plain Text (.txt)</span>
+            <span class="dropdown-item-sub" id="dl-txt-sub">Clean linear plain-text CV output</span>
           </button>
           <div class="dropdown-divider"></div>
           <button type="button" class="dropdown-item" id="btn-dl-json" role="menuitem">
@@ -1559,9 +2327,9 @@
     <!-- LEFT: EASY FORM EDITOR & ATS LINTER -->
     <section class="editor-pane" id="editor-pane" aria-label="CV Editor and ATS Tools">
       <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="content">1. Fill CV</button>
-        <button type="button" class="tab-btn" data-tab="ats">2. ATS Score</button>
-        <button type="button" class="tab-btn" data-tab="format">3. Layout</button>
+        <button type="button" class="tab-btn active" id="tab-btn-content" data-tab="content">1. Fill ATS CV</button>
+        <button type="button" class="tab-btn ats-only" id="tab-btn-ats" data-tab="ats">2. ATS Score</button>
+        <button type="button" class="tab-btn" id="tab-btn-format" data-tab="format">3. Layout</button>
       </div>
 
       <!-- TAB 1: EASY CONTENT FILLER -->
@@ -1569,13 +2337,56 @@
         <!-- Quick Jump Navigation -->
         <div class="jump-bar" aria-label="Jump to section">
           <button type="button" class="jump-pill" data-jump="sec-contact">Contact</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-objective">Objective</button>
           <button type="button" class="jump-pill" data-jump="sec-summary">Summary</button>
-          <button type="button" class="jump-pill" data-jump="sec-skills">Skills</button>
-          <button type="button" class="jump-pill" data-jump="sec-languages">Languages</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-self-profile">Self Profiles</button>
+          <button type="button" class="jump-pill ats-only" data-jump="sec-skills">Skills</button>
           <button type="button" class="jump-pill" data-jump="sec-experience">Experience</button>
-          <button type="button" class="jump-pill" data-jump="sec-projects">Projects</button>
           <button type="button" class="jump-pill" data-jump="sec-education">Education</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-training">Training</button>
           <button type="button" class="jump-pill" data-jump="sec-certs">Certifications</button>
+          <button type="button" class="jump-pill" data-jump="sec-projects">Projects</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-extracurricular">Activities</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-computer">Computer</button>
+          <button type="button" class="jump-pill" data-jump="sec-languages">Languages</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-hobbies">Hobbies</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-personal">Personal Profile</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-references">References</button>
+          <button type="button" class="jump-pill details-only" data-jump="sec-declaration">Declaration</button>
+        </div>
+
+        <!-- UPLOAD & AUTO-CONVERT EXISTING CV TO ATS -->
+        <div class="auto-convert-card" id="cv-drop-zone">
+          <div class="auto-convert-top">
+            <h2 class="auto-convert-title">
+              <span id="upload-card-title">Upload Old CV &rarr; Auto-Convert to ATS</span>
+              <span class="auto-badge" id="upload-card-badge">Auto-ATS</span>
+            </h2>
+          </div>
+          <p class="hint" id="upload-card-desc" style="margin-top:4px; color:var(--text-soft);">
+            Drop or upload any existing CV (<strong>PDF, DOCX, DOC, TXT, HTML, JSON</strong>). The tool automatically extracts your details, strips non-ATS formatting, and builds a clean ATS resume.
+          </p>
+          <div class="auto-convert-btns">
+            <label class="file-label primary" style="padding:6px 12px; font-size:12px;">
+              <span>+ Upload CV File</span>
+              <input type="file" id="input-upload-cv-card" class="file-input" accept=".pdf,.docx,.doc,.txt,.html,.htm,.md,.rtf,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain,text/html,application/json" />
+            </label>
+            <button type="button" class="mini-btn" id="btn-toggle-paste-cv">Paste Raw CV Text</button>
+            <button type="button" class="mini-btn" id="btn-toggle-extracted" style="display:none;">View Extracted Text</button>
+          </div>
+
+          <div class="convert-status" id="convert-status" role="status" aria-live="polite"></div>
+
+          <div class="raw-paste-drawer" id="raw-paste-drawer">
+            <div class="field">
+              <label for="f-raw-cv-paste">Paste your existing CV text below and click Convert</label>
+              <textarea id="f-raw-cv-paste" rows="5" placeholder="Paste text copied from your old PDF, Word, or LinkedIn profile..."></textarea>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="primary mini-btn" id="btn-run-paste-convert">Convert Text to ATS CV</button>
+              <button type="button" class="mini-btn" id="btn-close-paste-cv">Close</button>
+            </div>
+          </div>
         </div>
 
         <!-- Quick Start / Clear Bar -->
@@ -1677,7 +2488,7 @@
         </div>
 
         <!-- 3. SKILLS & SOFT SKILLS -->
-        <div class="card" id="sec-skills">
+        <div class="card ats-only" id="sec-skills">
           <div class="card-header">
             <h2 class="card-title">Skills &amp; Soft Skills <span class="count-badge" id="badge-skills">0</span></h2>
           </div>
@@ -1759,6 +2570,193 @@
             <button type="button" class="mini-btn soft-accent" id="btn-add-cert">+ Add Certification</button>
           </div>
           <div id="certs-list"></div>
+        </div>
+
+        <!-- 9. CAREER OBJECTIVE (GENERAL CV) -->
+        <div class="card details-only" id="sec-objective">
+          <div class="card-header">
+            <h2 class="card-title">Career Objective <span class="details-section-badge">General CV</span></h2>
+          </div>
+          <div class="field">
+            <label for="f-objective">Career goal and what you aim to contribute to the organization</label>
+            <textarea id="f-objective" rows="3" placeholder="Seeking a challenging role in a reputed organization where I can apply my academic background, technical skills, and practical experience..."></textarea>
+          </div>
+        </div>
+
+        <!-- 9B. SELF PROFILES (GENERAL CV) -->
+        <div class="card details-only" id="sec-self-profile">
+          <div class="card-header">
+            <h2 class="card-title">Self Profiles <span class="details-section-badge">General CV</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-self-profile">+ Add Point</button>
+          </div>
+          <div id="self-profile-list"></div>
+          <div class="quick-pills">
+            <span class="hint" style="margin:0;">Quick add:</span>
+            <button type="button" class="quick-pill" data-quick-sp="Dedicated, organized, and detail-oriented professional.">+ Dedicated &amp; organized</button>
+            <button type="button" class="quick-pill" data-quick-sp="Fast learner able to deliver consistently under strict quality standards.">+ Fast learner</button>
+            <button type="button" class="quick-pill" data-quick-sp="Strong time management, communication, and team coordination skills.">+ Time management</button>
+          </div>
+        </div>
+
+        <!-- 9C. COMPUTER COMPETENCE (GENERAL CV) -->
+        <div class="card details-only" id="sec-computer">
+          <div class="card-header">
+            <h2 class="card-title">Computer Competence <span class="details-section-badge">General CV</span></h2>
+          </div>
+          <p class="hint" style="margin-top:0; margin-bottom:8px;">
+            Optional structured lines for General CV (if left blank, your Hard / Technical Skills will be shown automatically).
+          </p>
+          <div class="field">
+            <label for="f-comp-os">Operating System</label>
+            <input type="text" id="f-comp-os" placeholder="e.g. Windows 7 / 8 / 10 / 11" />
+          </div>
+          <div class="field">
+            <label for="f-comp-apps">Application Program &amp; Office Tools</label>
+            <textarea id="f-comp-apps" rows="2" placeholder="e.g. Microsoft Office Word, Excel, Access, PowerPoint, Google Workspace, Bengali & English Typing"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-comp-design">Design, Web &amp; Specialized Software (Optional)</label>
+            <input type="text" id="f-comp-design" placeholder="e.g. Adobe Photoshop, Adobe Illustrator, SEO, Zoom" />
+          </div>
+        </div>
+
+        <!-- 10. TRAINING & WORKSHOPS (DETAILS CV) -->
+        <div class="card details-only" id="sec-training">
+          <div class="card-header">
+            <h2 class="card-title">Training &amp; Courses <span class="count-badge" id="badge-training">0</span> <span class="details-section-badge">General CV</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-training">+ Add Training</button>
+          </div>
+          <div id="training-list"></div>
+        </div>
+
+        <!-- 11. PERSONAL INFORMATION / BIODATA (DETAILS CV) -->
+        <div class="card details-only" id="sec-personal">
+          <div class="card-header">
+            <h2 class="card-title">Personal Information (Biodata) <span class="details-section-badge">General CV</span></h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-father">Father's Name</label>
+              <input type="text" id="f-father" placeholder="Father's full name" />
+            </div>
+            <div class="field">
+              <label for="f-mother">Mother's Name</label>
+              <input type="text" id="f-mother" placeholder="Mother's full name" />
+            </div>
+            <div class="field">
+              <label for="f-dob">Date of Birth</label>
+              <input type="text" id="f-dob" placeholder="e.g. 09/12/1998" />
+            </div>
+            <div class="field">
+              <label for="f-birthplace">Birth Place</label>
+              <input type="text" id="f-birthplace" placeholder="e.g. Mirpur" />
+            </div>
+            <div class="field">
+              <label for="f-district">Home District</label>
+              <input type="text" id="f-district" placeholder="e.g. Kushtia" />
+            </div>
+            <div class="field">
+              <label for="f-gender">Gender</label>
+              <select id="f-gender">
+                <option value="">Select...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-marital">Marital Status</label>
+              <select id="f-marital">
+                <option value="">Select...</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-nationality">Nationality</label>
+              <input type="text" id="f-nationality" placeholder="e.g. Bangladeshi" />
+            </div>
+            <div class="field">
+              <label for="f-religion">Religion (Optional)</label>
+              <input type="text" id="f-religion" placeholder="e.g. Islam / Hinduism / Christianity" />
+            </div>
+            <div class="field">
+              <label for="f-blood">Blood Group (Optional)</label>
+              <select id="f-blood">
+                <option value="">Select...</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:9px;">
+            <label for="f-nid">NID / Passport Number (Optional)</label>
+            <input type="text" id="f-nid" placeholder="National ID or Passport number" />
+          </div>
+          <div class="field" style="margin-top:9px;">
+            <label for="f-present-addr">Present Address</label>
+            <input type="text" id="f-present-addr" placeholder="House/Village, Post Office, Upazila/Thana, District" />
+          </div>
+          <div class="field" style="margin-top:9px;">
+            <label for="f-perm-addr">Permanent Address</label>
+            <input type="text" id="f-perm-addr" placeholder="House/Village, Post Office, Upazila/Thana, District" />
+          </div>
+        </div>
+
+        <!-- 12. EXTRACURRICULAR & VOLUNTEER ACTIVITIES (DETAILS CV) -->
+        <div class="card details-only" id="sec-extracurricular">
+          <div class="card-header">
+            <h2 class="card-title">Extracurricular &amp; Volunteer Activities <span class="details-section-badge">General CV</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-extra">+ Add Activity</button>
+          </div>
+          <div id="extra-list"></div>
+        </div>
+
+        <!-- 13. HOBBIES & INTERESTS (DETAILS CV) -->
+        <div class="card details-only" id="sec-hobbies">
+          <div class="card-header">
+            <h2 class="card-title">Hobbies &amp; Interests <span class="count-badge" id="badge-hobbies">0</span> <span class="details-section-badge">General CV</span></h2>
+          </div>
+          <div class="chip-box" id="hobby-chip-box">
+            <div id="hobby-chips-wrap" style="display:contents;"></div>
+            <input type="text" id="hobby-chip-input" class="chip-input" placeholder="+ Type hobby/interest & press Enter..." />
+          </div>
+        </div>
+
+        <!-- 14. REFERENCES (DETAILS CV) -->
+        <div class="card details-only" id="sec-references">
+          <div class="card-header">
+            <h2 class="card-title">References <span class="count-badge" id="badge-refs">0</span> <span class="details-section-badge">General CV</span></h2>
+            <button type="button" class="mini-btn soft-accent" id="btn-add-ref">+ Add Reference</button>
+          </div>
+          <div id="refs-list"></div>
+        </div>
+
+        <!-- 15. DECLARATION & SIGNATURE (DETAILS CV) -->
+        <div class="card details-only" id="sec-declaration">
+          <div class="card-header">
+            <h2 class="card-title">Declaration &amp; Signature <span class="details-section-badge">General CV</span></h2>
+          </div>
+          <div class="field">
+            <label for="f-declaration">Declaration Statement</label>
+            <textarea id="f-declaration" rows="2" placeholder="I hereby declare that all the information stated above is true and complete to the best of my knowledge and belief."></textarea>
+          </div>
+          <div class="grid-2" style="margin-top:9px;">
+            <div class="field">
+              <label for="f-sig-name">Signature Name (defaults to Full Name if empty)</label>
+              <input type="text" id="f-sig-name" placeholder="Signature label" />
+            </div>
+            <div class="field">
+              <label for="f-sig-date">Date (Optional)</label>
+              <input type="text" id="f-sig-date" placeholder="e.g. 13 Dec 2026" />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1866,10 +2864,15 @@
     <!-- RIGHT: LIVE ATS CV PREVIEW -->
     <section class="preview-pane" aria-label="Live ATS CV Preview">
       <div class="preview-meta">
-        <span>Live ATS-Optimized Preview (Single-Column Semantic HTML)</span>
+        <span id="preview-meta-left">Live ATS-Optimized Preview (Single-Column Semantic HTML)</span>
         <span id="preview-meta-right">US Letter &bull; Arial</span>
       </div>
-      <article id="cv-sheet" class="cv-sheet"></article>
+      <div id="pdf-pages-preview" class="pdf-pages-screen" aria-hidden="true"></div>
+      <table class="print-page-table" role="presentation">
+        <thead class="print-page-head" aria-hidden="true"><tr><td><div class="print-spacer-top"></div></td></tr></thead>
+        <tbody class="print-page-body"><tr><td><article id="cv-sheet" class="cv-sheet"></article></td></tr></tbody>
+        <tfoot class="print-page-foot" aria-hidden="true"><tr><td><div class="print-spacer-bottom"></div></td></tr></tfoot>
+      </table>
     </section>
   </main>
 
@@ -1997,18 +3000,28 @@
       document.getElementById("lock-subtitle").textContent = TOOL_CONFIG.LOCK_SUBTITLE;
       document.getElementById("lock-help").textContent = TOOL_CONFIG.LOCK_HELP_TEXT;
 
-      function unlockApp() {
+      const modeScreen = document.getElementById("mode-chooser-screen");
+      const SESSION_MODE_KEY = "ats_clean_cv_mode_chosen_v10";
+
+      function unlockApp(showChooser = false) {
         document.body.classList.remove("app-locked");
         lockScreen.classList.add("hidden");
         lockError.textContent = "";
         lockInput.value = "";
         try { sessionStorage.setItem(SESSION_AUTH_KEY, "1"); } catch {}
+        if (showChooser) {
+          modeScreen.classList.remove("hidden");
+        }
       }
 
       function lockApp() {
         document.body.classList.add("app-locked");
         lockScreen.classList.remove("hidden");
-        try { sessionStorage.removeItem(SESSION_AUTH_KEY); } catch {}
+        modeScreen.classList.add("hidden");
+        try {
+          sessionStorage.removeItem(SESSION_AUTH_KEY);
+          sessionStorage.removeItem(SESSION_MODE_KEY);
+        } catch {}
         setTimeout(() => lockInput.focus(), 50);
       }
 
@@ -2019,12 +3032,18 @@
       }
 
       if (!TOOL_CONFIG.ENABLE_PASSWORD_LOCK) {
-        unlockApp();
+        let modeChosen = false;
+        try { modeChosen = sessionStorage.getItem(SESSION_MODE_KEY) === "1"; } catch {}
+        unlockApp(!modeChosen);
         btnLockNow.style.display = "none";
       } else {
         let alreadyUnlocked = false;
-        try { alreadyUnlocked = sessionStorage.getItem(SESSION_AUTH_KEY) === "1"; } catch {}
-        if (alreadyUnlocked) unlockApp();
+        let modeChosen = false;
+        try {
+          alreadyUnlocked = sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
+          modeChosen = sessionStorage.getItem(SESSION_MODE_KEY) === "1";
+        } catch {}
+        if (alreadyUnlocked) unlockApp(!modeChosen);
       }
 
       btnTogglePw.addEventListener("click", () => {
@@ -2037,8 +3056,7 @@
       lockForm.addEventListener("submit", (e) => {
         e.preventDefault();
         if (verifyPassword(lockInput.value)) {
-          unlockApp();
-          showToast("Access granted.");
+          unlockApp(true);
         } else {
           lockError.textContent = "Incorrect password. Please try again.";
           lockCard.classList.remove("shake");
@@ -2100,6 +3118,7 @@
       // DEFAULT BLANK STATE (NO PRE-FILLED INFO)
       // ================================
       const BLANK_DATA = {
+        cvMode: "ats",
         name: "",
         headline: "",
         email: "",
@@ -2112,6 +3131,13 @@
         photoOffsetY: 20,
         links: [""],
         summary: "",
+        objective: "",
+        selfProfiles: [""],
+        computer: {
+          os: "",
+          apps: "",
+          design: ""
+        },
         hardSkills: [],
         softSkills: [],
         languages: [{ name: "", level: "Native" }],
@@ -2119,10 +3145,32 @@
           { role: "", company: "", location: "", from: "", to: "", current: false, bullets: [""] }
         ],
         projects: [],
+        training: [],
         education: [
           { degree: "", subject: "", school: "", year: "", location: "", details: "" }
         ],
         certs: [],
+        personal: {
+          father: "",
+          mother: "",
+          dob: "",
+          birthPlace: "",
+          homeDistrict: "",
+          gender: "",
+          marital: "",
+          nationality: "",
+          religion: "",
+          blood: "",
+          nid: "",
+          presentAddr: "",
+          permAddr: ""
+        },
+        extracurricular: [""],
+        hobbies: [],
+        references: [],
+        declaration: "I hereby declare that all the information stated above is true and complete to the best of my knowledge and belief.",
+        sigName: "",
+        sigDate: "",
         options: { size: "letter", font: "arial", align: "left", density: "standard", photoPos: "right" }
       };
 
@@ -2199,6 +3247,64 @@
           "Google Data Analytics Professional Certificate (2023)",
           "Tableau Desktop Specialist (2022)"
         ],
+        objective: "Seeking a senior analytical role where I can leverage product experimentation, SQL/Python modeling, and cross-functional leadership to accelerate customer retention and revenue growth.",
+        selfProfiles: [
+          "Dedicated, organized, and detail-oriented analytical professional.",
+          "Fast learner able to deliver consistently under strict quality standards.",
+          "Strong time management and cross-functional team coordination skills."
+        ],
+        computer: {
+          os: "Windows 10 / 11, macOS",
+          apps: "Microsoft Office (Word, Excel, PowerPoint, Access), Google Workspace",
+          design: "SQL, Python, Tableau, Power BI, Data Visualization"
+        },
+        training: [
+          {
+            title: "Applied Product Experimentation & Causal Inference",
+            institute: "Reforge Executive Program",
+            duration: "6 Weeks (2024)",
+            details: "Hands-on cohort training in A/B test design, uplift modeling, and retention diagnostics."
+          }
+        ],
+        personal: {
+          father: "Robert Taylor",
+          mother: "Elena Taylor",
+          dob: "14 May 1996",
+          birthPlace: "Austin",
+          homeDistrict: "Travis County",
+          gender: "Male",
+          marital: "Single",
+          nationality: "American",
+          religion: "",
+          blood: "O+",
+          nid: "",
+          presentAddr: "742 Evergreen Terrace, Austin, TX 78701",
+          permAddr: "742 Evergreen Terrace, Austin, TX 78701"
+        },
+        extracurricular: [
+          "Mentor for university data-science capstone teams and annual hackathon judge.",
+          "Community volunteer organizing free spreadsheet and data literacy workshops."
+        ],
+        hobbies: ["Data Visualization", "Trail Running", "Photography", "Chess"],
+        references: [
+          {
+            name: "Dr. Sarah Jenkins",
+            role: "VP of Product Analytics",
+            org: "Northstar Digital Inc.",
+            phone: "+1 (555) 890-1234",
+            email: "s.jenkins@example.com"
+          },
+          {
+            name: "Marcus Vance",
+            role: "Director of Business Intelligence",
+            org: "Veridian Commerce",
+            phone: "+1 (555) 456-7890",
+            email: "m.vance@example.com"
+          }
+        ],
+        declaration: "I hereby declare that all the information stated above is true and complete to the best of my knowledge and belief.",
+        sigName: "Jordan Taylor",
+        sigDate: "13 Dec 2026",
         photo: "",
         photoShape: "square",
         photoZoom: 100,
@@ -2246,7 +3352,9 @@
           }
         }
 
+        const rawPersonal = (rawObj.personal && typeof rawObj.personal === "object") ? rawObj.personal : {};
         const out = {
+          cvMode: rawObj.cvMode === "details" ? "details" : "ats",
           name: typeof rawObj.name === "string" ? rawObj.name : "",
           headline: typeof rawObj.headline === "string" ? rawObj.headline : "",
           email: typeof rawObj.email === "string" ? rawObj.email : "",
@@ -2355,6 +3463,56 @@
         } else if (typeof rawObj.certs === "string") {
           out.certs = rawObj.certs.split(/\r?\n/).map(c => c.replace(/^[\s\-*•]+/, "").trim()).filter(Boolean);
         }
+
+        out.objective = typeof rawObj.objective === "string" ? rawObj.objective : "";
+        out.selfProfiles = Array.isArray(rawObj.selfProfiles) ? rawObj.selfProfiles.map(String) : [""];
+        if (!out.selfProfiles.length) out.selfProfiles = [""];
+        const rawComp = (rawObj.computer && typeof rawObj.computer === "object") ? rawObj.computer : {};
+        out.computer = {
+          os: String(rawComp.os || ""),
+          apps: String(rawComp.apps || ""),
+          design: String(rawComp.design || "")
+        };
+        out.training = Array.isArray(rawObj.training)
+          ? rawObj.training.map(t => ({
+              title: String(t.title || ""),
+              institute: String(t.institute || ""),
+              duration: String(t.duration || ""),
+              details: String(t.details || "")
+            }))
+          : [];
+        out.personal = {
+          father: String(rawPersonal.father || ""),
+          mother: String(rawPersonal.mother || ""),
+          dob: String(rawPersonal.dob || ""),
+          birthPlace: String(rawPersonal.birthPlace || ""),
+          homeDistrict: String(rawPersonal.homeDistrict || ""),
+          gender: String(rawPersonal.gender || ""),
+          marital: String(rawPersonal.marital || ""),
+          nationality: String(rawPersonal.nationality || ""),
+          religion: String(rawPersonal.religion || ""),
+          blood: String(rawPersonal.blood || ""),
+          nid: String(rawPersonal.nid || ""),
+          presentAddr: String(rawPersonal.presentAddr || ""),
+          permAddr: String(rawPersonal.permAddr || "")
+        };
+        out.extracurricular = Array.isArray(rawObj.extracurricular)
+          ? rawObj.extracurricular.map(String)
+          : [""];
+        if (!out.extracurricular.length) out.extracurricular = [""];
+        out.hobbies = Array.isArray(rawObj.hobbies) ? rawObj.hobbies.map(String).filter(Boolean) : [];
+        out.references = Array.isArray(rawObj.references)
+          ? rawObj.references.map(r => ({
+              name: String(r.name || ""),
+              role: String(r.role || ""),
+              org: String(r.org || ""),
+              phone: String(r.phone || ""),
+              email: String(r.email || "")
+            }))
+          : [];
+        out.declaration = typeof rawObj.declaration === "string" ? rawObj.declaration : base.declaration;
+        out.sigName = typeof rawObj.sigName === "string" ? rawObj.sigName : "";
+        out.sigDate = typeof rawObj.sigDate === "string" ? rawObj.sigDate : "";
 
         return out;
       }
@@ -3224,11 +4382,373 @@
         if (inputs.length) inputs[inputs.length - 1].focus();
       });
 
+      // ================================
+      // DEDICATED MODE CONTROLLER: 1. ATS CV vs 2. GENERAL CV
+      // ================================
+      function syncModeChrome() {
+        const isGeneral = state.cvMode === "details";
+        document.body.classList.toggle("mode-details", isGeneral);
+        document.body.classList.toggle("mode-ats", !isGeneral);
+
+        // If ATS Score tab was open when entering General CV, switch to Fill tab
+        if (isGeneral && document.getElementById("tab-ats").classList.contains("active")) {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          document.getElementById("tab-btn-content").classList.add("active");
+          document.getElementById("tab-content").classList.add("active");
+        }
+
+        const badge = document.getElementById("brand-badge");
+        badge.textContent = isGeneral ? "CV" : "ATS";
+        badge.classList.toggle("is-general-badge", isGeneral);
+
+        document.getElementById("brand-title").textContent = isGeneral ? "General CV Builder" : "ATS CV Builder";
+        document.getElementById("brand-subtitle").textContent = isGeneral
+          ? "Classic Curriculum Vitae & Personal Biodata"
+          : "Single-Column ATS-Optimized Resume Formatter";
+
+        document.getElementById("tab-btn-content").textContent = isGeneral ? "1. Fill General CV" : "1. Fill ATS CV";
+        document.getElementById("tab-btn-format").textContent = isGeneral ? "2. Layout" : "3. Layout";
+
+        document.getElementById("upload-card-title").innerHTML = isGeneral
+          ? "Upload Old CV &rarr; Auto-Fill General CV"
+          : "Upload Old CV &rarr; Auto-Convert to ATS";
+        document.getElementById("upload-card-badge").textContent = isGeneral ? "Auto-Fill" : "Auto-ATS";
+        document.getElementById("upload-card-desc").innerHTML = isGeneral
+          ? "Drop or upload any existing CV (<strong>PDF, DOCX, DOC, TXT, HTML, JSON</strong>). Automatically extracts your profile, education, experience, and biodata."
+          : "Drop or upload any existing CV (<strong>PDF, DOCX, DOC, TXT, HTML, JSON</strong>). Automatically extracts your details, strips non-ATS formatting, and builds a clean ATS resume.";
+
+        document.getElementById("dl-menu-btn-label").textContent = isGeneral ? "Download General CV" : "Download ATS CV";
+        document.getElementById("dl-pdf-title").textContent = isGeneral ? "Download General PDF (.pdf)" : "Download ATS PDF (.pdf)";
+        document.getElementById("dl-doc-title").textContent = isGeneral ? "Download General Word (.doc)" : "Download ATS Word (.doc)";
+        document.getElementById("dl-txt-title").textContent = isGeneral ? "Download Plain Text (.txt)" : "Download ATS Plain Text (.txt)";
+
+        const previewLabel = document.getElementById("preview-meta-left");
+        if (previewLabel) {
+          previewLabel.textContent = isGeneral
+            ? "Live General CV Preview (Classic Curriculum Vitae & Biodata)"
+            : "Live ATS CV Preview (Single-Column Semantic HTML)";
+        }
+      }
+
+      function applyCvMode(mode, notify = false) {
+        state.cvMode = mode === "details" ? "details" : "ats";
+        syncModeChrome();
+        updateAll();
+        if (notify) {
+          showToast(state.cvMode === "details" ? "Opened 2. General CV Builder." : "Opened 1. ATS CV Builder.");
+        }
+      }
+
+      document.getElementById("btn-choose-ats").addEventListener("click", () => {
+        try { sessionStorage.setItem(SESSION_MODE_KEY, "1"); } catch {}
+        modeScreen.classList.add("hidden");
+        applyCvMode("ats", true);
+      });
+
+      document.getElementById("btn-choose-details").addEventListener("click", () => {
+        try { sessionStorage.setItem(SESSION_MODE_KEY, "1"); } catch {}
+        modeScreen.classList.add("hidden");
+        applyCvMode("details", true);
+      });
+
+      document.getElementById("btn-open-mode-chooser").addEventListener("click", () => {
+        closeDropdown();
+        modeScreen.classList.remove("hidden");
+      });
+
+      // Bind Details CV static inputs
+      [
+        ["f-objective", "objective"],
+        ["f-declaration", "declaration"],
+        ["f-sig-name", "sigName"],
+        ["f-sig-date", "sigDate"]
+      ].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            state[key] = el.value;
+            updateAll();
+          });
+        }
+      });
+
+      const personalFieldMap = [
+        ["f-father", "father"],
+        ["f-mother", "mother"],
+        ["f-dob", "dob"],
+        ["f-birthplace", "birthPlace"],
+        ["f-district", "homeDistrict"],
+        ["f-gender", "gender"],
+        ["f-marital", "marital"],
+        ["f-nationality", "nationality"],
+        ["f-religion", "religion"],
+        ["f-blood", "blood"],
+        ["f-nid", "nid"],
+        ["f-present-addr", "presentAddr"],
+        ["f-perm-addr", "permAddr"]
+      ];
+
+      [
+        ["f-comp-os", "os"],
+        ["f-comp-apps", "apps"],
+        ["f-comp-design", "design"]
+      ].forEach(([id, cKey]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            state.computer[cKey] = el.value;
+            updateAll();
+          });
+        }
+      });
+
+      function renderSelfProfilesEditor() {
+        const wrap = document.getElementById("self-profile-list");
+        renderBulletRows(wrap, state.selfProfiles, renderSelfProfilesEditor, "e.g. Dedicated, organized, and detail-oriented professional.");
+      }
+
+      document.getElementById("btn-add-self-profile").addEventListener("click", () => {
+        state.selfProfiles.push("");
+        renderSelfProfilesEditor();
+        const inputs = document.querySelectorAll("#self-profile-list input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      document.querySelectorAll("[data-quick-sp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const txt = btn.dataset.quickSp;
+          if (state.selfProfiles.some(x => x.trim().toLowerCase() === txt.toLowerCase())) {
+            showToast("Already added.");
+            return;
+          }
+          if (state.selfProfiles.length === 1 && !state.selfProfiles[0].trim()) {
+            state.selfProfiles[0] = txt;
+          } else {
+            state.selfProfiles.push(txt);
+          }
+          renderSelfProfilesEditor();
+          updateAll();
+        });
+      });
+
+      personalFieldMap.forEach(([id, pKey]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const evt = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(evt, () => {
+          state.personal[pKey] = el.value;
+          updateAll();
+        });
+      });
+
+      // Training & Courses Editor
+      function renderTrainingEditor() {
+        const wrap = document.getElementById("training-list");
+        wrap.innerHTML = "";
+        document.getElementById("badge-training").textContent = String(state.training.length);
+
+        if (!state.training.length) {
+          wrap.innerHTML = `<p class="hint" style="margin:0;">Click <strong>+ Add Training</strong> to include courses, workshops, or industrial training.</p>`;
+          return;
+        }
+
+        state.training.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "entry-box";
+          box.innerHTML = `
+            <div class="entry-head">
+              <span>Training #${idx + 1}</span>
+              <div class="entry-actions">
+                <button type="button" class="mini-btn" data-move="up">Up</button>
+                <button type="button" class="mini-btn" data-move="down">Down</button>
+                <button type="button" class="mini-btn ghost-danger" data-remove="1">Remove</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Training / Course Title</label><input type="text" data-k="title" placeholder="e.g. Graphic Design & Multimedia" value="${escapeHtml(item.title)}" /></div>
+              <div class="field"><label>Institute / Organization</label><input type="text" data-k="institute" placeholder="e.g. Institute name" value="${escapeHtml(item.institute)}" /></div>
+              <div class="field"><label>Duration / Year</label><input type="text" data-k="duration" placeholder="e.g. 6 Months (2022)" value="${escapeHtml(item.duration)}" /></div>
+              <div class="field"><label>Topics / Notes (Optional)</label><input type="text" data-k="details" placeholder="Key skills covered" value="${escapeHtml(item.details)}" /></div>
+            </div>
+          `;
+          box.querySelectorAll("[data-k]").forEach(el => {
+            el.addEventListener("input", () => {
+              item[el.dataset.k] = el.value;
+              updateAll();
+            });
+          });
+          box.querySelector("[data-remove]").addEventListener("click", () => {
+            state.training.splice(idx, 1);
+            renderTrainingEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="up"]').addEventListener("click", () => {
+            if (idx === 0) return;
+            [state.training[idx - 1], state.training[idx]] = [state.training[idx], state.training[idx - 1]];
+            renderTrainingEditor();
+            updateAll();
+          });
+          box.querySelector('[data-move="down"]').addEventListener("click", () => {
+            if (idx === state.training.length - 1) return;
+            [state.training[idx + 1], state.training[idx]] = [state.training[idx], state.training[idx + 1]];
+            renderTrainingEditor();
+            updateAll();
+          });
+          wrap.appendChild(box);
+        });
+      }
+
+      document.getElementById("btn-add-training").addEventListener("click", () => {
+        state.training.push({ title: "", institute: "", duration: "", details: "" });
+        renderTrainingEditor();
+        updateAll();
+      });
+
+      // Extracurricular & Volunteer Activities Editor
+      function renderExtracurricularEditor() {
+        const wrap = document.getElementById("extra-list");
+        renderBulletRows(wrap, state.extracurricular, renderExtracurricularEditor, "e.g. Volunteer work, club leadership, community events...");
+      }
+
+      document.getElementById("btn-add-extra").addEventListener("click", () => {
+        state.extracurricular.push("");
+        renderExtracurricularEditor();
+        const inputs = document.querySelectorAll("#extra-list input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      // Hobbies & Interests Tag Chip Editor
+      function renderHobbyChips() {
+        document.getElementById("badge-hobbies").textContent = String(state.hobbies.length);
+        const wrap = document.getElementById("hobby-chips-wrap");
+        wrap.innerHTML = state.hobbies.map((hb, idx) => `
+          <span class="skill-chip">
+            <span>${escapeHtml(hb)}</span>
+            <button type="button" data-del-hobby="${idx}" aria-label="Remove ${escapeHtml(hb)}">&times;</button>
+          </span>
+        `).join("");
+        wrap.querySelectorAll("[data-del-hobby]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.hobbies.splice(Number(btn.dataset.delHobby), 1);
+            renderHobbyChips();
+            updateAll();
+          });
+        });
+      }
+
+      function addHobbyTag(rawText) {
+        const parts = String(rawText || "").split(",").map(s => s.trim()).filter(Boolean);
+        for (const p of parts) {
+          if (!state.hobbies.some(x => x.toLowerCase() === p.toLowerCase())) {
+            state.hobbies.push(p);
+          }
+        }
+        renderHobbyChips();
+        updateAll();
+      }
+
+      const hobbyBox = document.getElementById("hobby-chip-box");
+      const hobbyInp = document.getElementById("hobby-chip-input");
+      hobbyBox.addEventListener("click", (e) => { if (e.target === hobbyBox) hobbyInp.focus(); });
+      hobbyInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === ",") {
+          e.preventDefault();
+          addHobbyTag(hobbyInp.value);
+          hobbyInp.value = "";
+        } else if (e.key === "Backspace" && !hobbyInp.value && state.hobbies.length) {
+          state.hobbies.pop();
+          renderHobbyChips();
+          updateAll();
+        }
+      });
+      hobbyInp.addEventListener("blur", () => {
+        if (hobbyInp.value.trim()) {
+          addHobbyTag(hobbyInp.value);
+          hobbyInp.value = "";
+        }
+      });
+
+      // References Editor
+      function renderReferencesEditor() {
+        const wrap = document.getElementById("refs-list");
+        wrap.innerHTML = "";
+        document.getElementById("badge-refs").textContent = String(state.references.length);
+
+        if (!state.references.length) {
+          wrap.innerHTML = `<p class="hint" style="margin:0;">Click <strong>+ Add Reference</strong> to add professional or academic referees.</p>`;
+          return;
+        }
+
+        state.references.forEach((ref, idx) => {
+          const box = document.createElement("div");
+          box.className = "entry-box";
+          box.innerHTML = `
+            <div class="entry-head">
+              <span>Reference #${idx + 1}</span>
+              <div class="entry-actions">
+                <button type="button" class="mini-btn ghost-danger" data-remove="1">Remove</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Referee Full Name</label><input type="text" data-k="name" placeholder="e.g. Dr. Sarah Jenkins" value="${escapeHtml(ref.name)}" /></div>
+              <div class="field"><label>Designation / Title</label><input type="text" data-k="role" placeholder="e.g. Managing Director" value="${escapeHtml(ref.role)}" /></div>
+              <div class="field"><label>Organization</label><input type="text" data-k="org" placeholder="Company or Institution" value="${escapeHtml(ref.org)}" /></div>
+              <div class="field"><label>Phone Number</label><input type="text" data-k="phone" placeholder="+880 1XXX-XXXXXX" value="${escapeHtml(ref.phone)}" /></div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label>Email Address</label>
+              <input type="email" data-k="email" placeholder="referee@example.com" value="${escapeHtml(ref.email)}" />
+            </div>
+          `;
+          box.querySelectorAll("[data-k]").forEach(el => {
+            el.addEventListener("input", () => {
+              ref[el.dataset.k] = el.value;
+              updateAll();
+            });
+          });
+          box.querySelector("[data-remove]").addEventListener("click", () => {
+            state.references.splice(idx, 1);
+            renderReferencesEditor();
+            updateAll();
+          });
+          wrap.appendChild(box);
+        });
+      }
+
+      document.getElementById("btn-add-ref").addEventListener("click", () => {
+        state.references.push({ name: "", role: "", org: "", phone: "", email: "" });
+        renderReferencesEditor();
+        updateAll();
+      });
+
       function hydrateForm() {
         for (const [id, key] of staticMap) {
           const el = document.getElementById(id);
           if (el) el.value = state[key] || "";
         }
+        [
+          ["f-objective", "objective"],
+          ["f-declaration", "declaration"],
+          ["f-sig-name", "sigName"],
+          ["f-sig-date", "sigDate"]
+        ].forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = state[key] || "";
+        });
+        personalFieldMap.forEach(([id, pKey]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = (state.personal && state.personal[pKey]) || "";
+        });
+        [
+          ["f-comp-os", "os"],
+          ["f-comp-apps", "apps"],
+          ["f-comp-design", "design"]
+        ].forEach(([id, cKey]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = (state.computer && state.computer[cKey]) || "";
+        });
+
         document.getElementById("opt-size").value = state.options.size;
         document.getElementById("opt-font").value = state.options.font;
         document.getElementById("opt-align").value = state.options.align;
@@ -3243,6 +4763,13 @@
         renderProjectsEditor();
         renderEducationEditor();
         renderCertsEditor();
+        renderSelfProfilesEditor();
+        renderTrainingEditor();
+        renderExtracurricularEditor();
+        renderHobbyChips();
+        renderReferencesEditor();
+
+        syncModeChrome();
       }
 
       // ================================
@@ -3285,7 +4812,276 @@
         return state.certs.map(c => c.trim()).filter(Boolean);
       }
 
+      function buildGeneralCvInnerHtml() {
+        const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
+        const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
+        const langs = getCleanLanguages();
+        const certs = getCleanCerts();
+        const selfProfs = state.selfProfiles.map(s => s.trim()).filter(Boolean);
+        const showPhoto = Boolean(state.photo) && state.options.photoPos !== "hidden";
+        const shapeClass = `shape-${state.photoShape || "square"}`;
+
+        const contactRows = [];
+        if (state.phone && state.phone.trim()) contactRows.push(`<div><strong>Phone:</strong> ${escapeHtml(state.phone.trim())}</div>`);
+        if (state.email && state.email.trim()) contactRows.push(`<div><strong>E-mail:</strong> ${escapeHtml(state.email.trim())}</div>`);
+        const locStr = getFormattedLocation();
+        if (locStr) contactRows.push(`<div><strong>Location:</strong> ${escapeHtml(locStr)}</div>`);
+        const cleanLinks = state.links.map(s => s.trim()).filter(Boolean);
+        if (cleanLinks.length) contactRows.push(`<div><strong>Portfolio / Links:</strong> ${cleanLinks.map(escapeHtml).join(" | ")}</div>`);
+
+        let html = `
+          <header class="gen-header" ${state.options.photoPos === "left" && showPhoto ? 'style="flex-direction:row-reverse;"' : ""}>
+            <div class="gen-header-left">
+              <div class="gen-banner">CURRICULUM VITAE</div>
+              <div class="gen-of">OF</div>
+              <h1 class="gen-name">${escapeHtml(state.name || "Your Full Name")}</h1>
+              ${state.headline ? `<p class="gen-headline">${escapeHtml(state.headline)}</p>` : ""}
+              ${contactRows.length ? `<div class="gen-contact-lines">${contactRows.join("")}</div>` : ""}
+            </div>
+            ${showPhoto ? `<img class="gen-photo ${shapeClass}" src="${state.photo}" width="300" height="300" alt="${escapeHtml(state.name || "Profile Photo")}" />` : ""}
+          </header>
+        `;
+
+        if (state.objective && state.objective.trim()) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Career Objective</h2>
+              <p class="cv-summary">${escapeHtml(state.objective.trim())}</p>
+            </section>
+          `;
+        }
+
+        if (state.summary && state.summary.trim()) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Career Summary</h2>
+              <p class="cv-summary">${escapeHtml(state.summary.trim())}</p>
+            </section>
+          `;
+        }
+
+        if (selfProfs.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Self Profiles</h2>
+              <ul class="gen-arrow-list">${selfProfs.map(sp => `<li>${escapeHtml(sp)}</li>`).join("")}</ul>
+            </section>
+          `;
+        }
+
+        const validExp = state.experience.filter(e => e.role || e.company || e.bullets.some(b => b.trim()));
+        if (validExp.length) {
+          const expBlocks = validExp.map(e => {
+            const bullets = e.bullets.map(b => b.trim()).filter(Boolean);
+            const dateStr = formatJobDateRange(e);
+            const rows = [];
+            if (e.company) rows.push(`<tr><td class="gen-kv-key">Company / Institute</td><td class="gen-kv-sep">:</td><td><strong>${escapeHtml(e.company)}</strong></td></tr>`);
+            if (e.role) rows.push(`<tr><td class="gen-kv-key">Designation</td><td class="gen-kv-sep">:</td><td>${escapeHtml(e.role)}</td></tr>`);
+            if (e.location) rows.push(`<tr><td class="gen-kv-key">Job Location</td><td class="gen-kv-sep">:</td><td>${escapeHtml(e.location)}</td></tr>`);
+            if (dateStr) rows.push(`<tr><td class="gen-kv-key">Duration (From-To)</td><td class="gen-kv-sep">:</td><td>${escapeHtml(dateStr)}</td></tr>`);
+            return `
+              <div class="gen-exp-block">
+                <table class="gen-kv-table"><tbody>${rows.join("")}</tbody></table>
+                ${bullets.length ? `<ul class="cv-bullets" style="margin-top:4px;">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
+              </div>
+            `;
+          }).join("");
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Professional Experience</h2>
+              ${expBlocks}
+            </section>
+          `;
+        }
+
+        const validEdu = state.education.filter(ed => ed.degree || ed.subject || ed.school);
+        if (validEdu.length) {
+          const eduHtml = validEdu.map(ed => {
+            const metaBits = [];
+            if (ed.year) metaBits.push(`Passed: ${escapeHtml(ed.year)}`);
+            if (ed.details) metaBits.push(escapeHtml(ed.details));
+            return `
+              <div class="gen-edu-item">
+                <div style="font-weight:700; color:#000000;">${escapeHtml(formatEduHeading(ed))}</div>
+                ${(ed.school || ed.location) ? `<div>${escapeHtml([ed.school, ed.location].filter(Boolean).join(", "))}</div>` : ""}
+                ${metaBits.length ? `<div style="font-size:9.5pt; color:#222222;">${metaBits.join(" &nbsp;|&nbsp; ")}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Academic Qualifications</h2>
+              ${eduHtml}
+            </section>
+          `;
+        }
+
+        const validTrain = state.training.filter(t => t.title || t.institute);
+        const trainAndCertItems = [
+          ...validTrain.map(t => `${t.title}${t.institute ? " — " + t.institute : ""}${t.duration ? " (" + t.duration + ")" : ""}${t.details ? ": " + t.details : ""}`),
+          ...certs
+        ].filter(Boolean);
+
+        if (trainAndCertItems.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Training &amp; Certifications</h2>
+              <ol class="gen-num-list">${trainAndCertItems.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+            </section>
+          `;
+        }
+
+        const validProj = state.projects.filter(p => p.name || p.bullets.some(b => b.trim()));
+        if (validProj.length) {
+          const projHtml = validProj.map(p => {
+            const bullets = p.bullets.map(b => b.trim()).filter(Boolean);
+            return `
+              <div class="cv-item">
+                <div class="cv-item-row">
+                  <h3 class="cv-role">${escapeHtml(p.name || "Project")}${p.tech ? ` — <span style="font-weight:400;">${escapeHtml(p.tech)}</span>` : ""}</h3>
+                  ${p.dates ? `<span class="cv-date">${escapeHtml(p.dates)}</span>` : ""}
+                </div>
+                ${bullets.length ? `<ul class="cv-bullets">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
+              </div>
+            `;
+          }).join("");
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Selected Projects &amp; Portfolio</h2>
+              ${projHtml}
+            </section>
+          `;
+        }
+
+        const validExtra = state.extracurricular.map(x => x.trim()).filter(Boolean);
+        if (validExtra.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Extra Curricular Activities</h2>
+              <ol class="gen-num-list">${validExtra.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol>
+            </section>
+          `;
+        }
+
+        const comp = state.computer || {};
+        const compRows = [];
+        if (comp.os && comp.os.trim()) compRows.push(["Operating System", comp.os.trim()]);
+        if (comp.apps && comp.apps.trim()) compRows.push(["Application Program", comp.apps.trim()]);
+        if (comp.design && comp.design.trim()) compRows.push(["Design & Web Tools", comp.design.trim()]);
+        if (!compRows.length && hardSkills.length) {
+          compRows.push(["Technical & Office Skills", hardSkills.join(", ")]);
+        }
+        if (softSkills.length) {
+          compRows.push(["Professional Skills", softSkills.join(", ")]);
+        }
+
+        if (compRows.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Computer Competence</h2>
+              <table class="gen-kv-table">
+                <tbody>
+                  ${compRows.map(([k, v]) => `<tr><td class="gen-kv-key">${escapeHtml(k)}</td><td class="gen-kv-sep">:</td><td>${escapeHtml(v)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </section>
+          `;
+        }
+
+        if (langs.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Language Skills</h2>
+              <table class="gen-kv-table">
+                <tbody>
+                  ${langs.map(l => `<tr><td class="gen-kv-key">${escapeHtml(l.name)}</td><td class="gen-kv-sep">:</td><td>Reading, Writing, Speaking &amp; Listening${l.level ? ` (${escapeHtml(l.level)})` : ""}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </section>
+          `;
+        }
+
+        const validHobbies = state.hobbies.map(h => h.trim()).filter(Boolean);
+        if (validHobbies.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Hobbies &amp; Interests</h2>
+              <p class="cv-summary">${escapeHtml(validHobbies.join(", "))}</p>
+            </section>
+          `;
+        }
+
+        const p = state.personal || {};
+        const bioRows = [
+          ["Name", state.name],
+          ["Father's Name", p.father],
+          ["Mother's Name", p.mother],
+          ["Permanent Address", p.permAddr],
+          ["Present Address", p.presentAddr],
+          ["Date of Birth", p.dob],
+          ["Birth Place", p.birthPlace],
+          ["Home District", p.homeDistrict],
+          ["Gender", p.gender],
+          ["Nationality", p.nationality],
+          ["National ID No.", p.nid],
+          ["Marital Status", p.marital],
+          ["Religion", p.religion],
+          ["Blood Group", p.blood]
+        ].filter(([, val]) => String(val || "").trim().length > 0);
+
+        if (bioRows.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Personal Profile</h2>
+              <table class="gen-kv-table">
+                <tbody>
+                  ${bioRows.map(([lbl, val]) => `<tr><td class="gen-kv-key">${escapeHtml(lbl)}</td><td class="gen-kv-sep">:</td><td>${escapeHtml(val.trim())}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </section>
+          `;
+        }
+
+        const validRefs = state.references.filter(r => r.name || r.org || r.phone || r.email);
+        if (validRefs.length) {
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">References</h2>
+              <div class="cv-ref-grid">
+                ${validRefs.map(r => `
+                  <div class="cv-ref-card">
+                    <div style="font-weight:700; color:#000000;">${escapeHtml(r.name)}</div>
+                    ${(r.role || r.org) ? `<div style="font-style:italic;">${escapeHtml([r.role, r.org].filter(Boolean).join(", "))}</div>` : ""}
+                    ${r.phone ? `<div>Phone: ${escapeHtml(r.phone)}</div>` : ""}
+                    ${r.email ? `<div>Email: ${escapeHtml(r.email)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }
+
+        if ((state.declaration && state.declaration.trim()) || state.sigName || state.sigDate) {
+          const sigLabel = (state.sigName || state.name || "Signature").trim();
+          html += `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Declaration</h2>
+              ${state.declaration && state.declaration.trim() ? `<p class="cv-summary">${escapeHtml(state.declaration.trim())}</p>` : ""}
+              <div class="cv-signature-row">
+                <div>${state.sigDate ? `<strong>Date:</strong> ${escapeHtml(state.sigDate)}` : ""}</div>
+                <div class="cv-signature-box">${escapeHtml(sigLabel)}</div>
+              </div>
+            </section>
+          `;
+        }
+
+        return html;
+      }
+
       function buildCvInnerHtml() {
+        if (state.cvMode === "details") {
+          return buildGeneralCvInnerHtml();
+        }
         const contacts = getCleanContacts();
         const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
         const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
@@ -3435,10 +5231,325 @@
           `;
         }
 
+        if (state.cvMode === "details") {
+          if (state.objective && state.objective.trim()) {
+            html = html.replace(
+              '<header class="cv-header',
+              '<header class="cv-header'
+            );
+            // Insert Career Objective right after header
+            const headerCloseIdx = html.indexOf("</header>");
+            if (headerCloseIdx !== -1) {
+              const objBlock = `
+                <section class="cv-section">
+                  <h2 class="cv-section-title">Career Objective</h2>
+                  <p class="cv-summary">${escapeHtml(state.objective.trim())}</p>
+                </section>
+              `;
+              html = html.slice(0, headerCloseIdx + 9) + objBlock + html.slice(headerCloseIdx + 9);
+            }
+          }
+
+          const validTrain = state.training.filter(t => t.title || t.institute);
+          if (validTrain.length) {
+            const trHtml = validTrain.map(t => `
+              <div class="cv-item">
+                <div class="cv-item-row">
+                  <h3 class="cv-role">${escapeHtml(t.title || "Training")}</h3>
+                  ${t.duration ? `<span class="cv-date">${escapeHtml(t.duration)}</span>` : ""}
+                </div>
+                ${t.institute ? `<div class="cv-org-row"><span class="cv-org">${escapeHtml(t.institute)}</span></div>` : ""}
+                ${t.details ? `<p class="cv-summary" style="font-size:9.5pt; margin-top:2px;">${escapeHtml(t.details)}</p>` : ""}
+              </div>
+            `).join("");
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">Training &amp; Workshops</h2>
+                ${trHtml}
+              </section>
+            `;
+          }
+
+          const validExtra = state.extracurricular.map(x => x.trim()).filter(Boolean);
+          if (validExtra.length) {
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">Extracurricular &amp; Volunteer Activities</h2>
+                <ul class="cv-bullets">${validExtra.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+              </section>
+            `;
+          }
+
+          const validHobbies = state.hobbies.map(h => h.trim()).filter(Boolean);
+          if (validHobbies.length) {
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">Hobbies &amp; Interests</h2>
+                <p class="cv-summary">${escapeHtml(validHobbies.join(", "))}</p>
+              </section>
+            `;
+          }
+
+          const p = state.personal || {};
+          const bioRows = [
+            ["Father's Name", p.father],
+            ["Mother's Name", p.mother],
+            ["Date of Birth", p.dob],
+            ["Gender", p.gender],
+            ["Marital Status", p.marital],
+            ["Nationality", p.nationality],
+            ["Religion", p.religion],
+            ["Blood Group", p.blood],
+            ["NID / Passport", p.nid],
+            ["Present Address", p.presentAddr],
+            ["Permanent Address", p.permAddr]
+          ].filter(([, val]) => String(val || "").trim().length > 0);
+
+          if (bioRows.length) {
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">Personal Information</h2>
+                <div class="cv-biodata-grid">
+                  ${bioRows.map(([lbl, val]) => `
+                    <div class="cv-biodata-row">
+                      <span class="cv-biodata-label">${escapeHtml(lbl)}:</span>
+                      <span>${escapeHtml(val.trim())}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `;
+          }
+
+          const validRefs = state.references.filter(r => r.name || r.org || r.phone || r.email);
+          if (validRefs.length) {
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">References</h2>
+                <div class="cv-ref-grid">
+                  ${validRefs.map(r => `
+                    <div class="cv-ref-card">
+                      <div style="font-weight:700; color:#000000;">${escapeHtml(r.name)}</div>
+                      ${(r.role || r.org) ? `<div style="font-style:italic;">${escapeHtml([r.role, r.org].filter(Boolean).join(", "))}</div>` : ""}
+                      ${r.phone ? `<div>Phone: ${escapeHtml(r.phone)}</div>` : ""}
+                      ${r.email ? `<div>Email: ${escapeHtml(r.email)}</div>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `;
+          }
+
+          if ((state.declaration && state.declaration.trim()) || state.sigName || state.sigDate) {
+            const sigLabel = (state.sigName || state.name || "Signature").trim();
+            html += `
+              <section class="cv-section">
+                <h2 class="cv-section-title">Declaration</h2>
+                ${state.declaration && state.declaration.trim() ? `<p class="cv-summary">${escapeHtml(state.declaration.trim())}</p>` : ""}
+                <div class="cv-signature-row">
+                  <div>${state.sigDate ? `<strong>Date:</strong> ${escapeHtml(state.sigDate)}` : ""}</div>
+                  <div class="cv-signature-box">${escapeHtml(sigLabel)}</div>
+                </div>
+              </section>
+            `;
+          }
+        }
+
         return html;
       }
 
+      function buildGeneralWordDocumentHtml() {
+        const fontCss = state.options.font === "serif"
+          ? 'Georgia, "Times New Roman", serif'
+          : (state.options.font === "calibri" ? 'Calibri, Arial, sans-serif' : 'Arial, Helvetica, sans-serif');
+        const fontSize = state.options.density === "compact" ? "9.5pt" : "10.2pt";
+        const pageSize = state.options.size === "a4" ? "210mm 297mm" : "8.5in 11in";
+        const hardSkills = state.hardSkills.map(s => s.trim()).filter(Boolean);
+        const softSkills = state.softSkills.map(s => s.trim()).filter(Boolean);
+        const langs = getCleanLanguages();
+        const certs = getCleanCerts();
+        const selfProfs = state.selfProfiles.map(s => s.trim()).filter(Boolean);
+        const showPhoto = Boolean(state.photo) && state.options.photoPos !== "hidden";
+
+        const contactLines = [];
+        if (state.phone && state.phone.trim()) contactLines.push(`<strong>Phone:</strong> ${escapeHtml(state.phone.trim())}`);
+        if (state.email && state.email.trim()) contactLines.push(`<strong>E-mail:</strong> ${escapeHtml(state.email.trim())}`);
+        const locStr = getFormattedLocation();
+        if (locStr) contactLines.push(`<strong>Location:</strong> ${escapeHtml(locStr)}`);
+        const cleanLinks = state.links.map(s => s.trim()).filter(Boolean);
+        if (cleanLinks.length) contactLines.push(`<strong>Links:</strong> ${cleanLinks.map(escapeHtml).join(" | ")}`);
+
+        const headerLeft = `
+          <p style="margin:0 0 2pt 0; font-size:14pt; font-weight:bold; text-transform:uppercase; border-bottom:1.5pt solid #111111; display:inline-block;">CURRICULUM VITAE</p>
+          <p style="margin:2pt 0 2pt 0; font-size:9.5pt; font-weight:bold; color:#333333;">OF</p>
+          <p style="margin:0 0 4pt 0; font-size:18pt; font-weight:bold; color:#000000;">${escapeHtml(state.name || "Your Full Name")}</p>
+          ${state.headline ? `<p style="margin:0 0 4pt 0; font-size:10.5pt; font-weight:bold; color:#222222;">${escapeHtml(state.headline)}</p>` : ""}
+          ${contactLines.length ? `<p style="margin:0; font-size:9.5pt; line-height:1.42;">${contactLines.join("<br/>")}</p>` : ""}
+        `;
+        const photoCell = showPhoto
+          ? `<td width="110" align="right" valign="top" style="padding-bottom:8pt;"><img src="${state.photo}" width="98" height="108" style="width:98px; height:108px; border:1.5pt solid #222222;" alt="${escapeHtml(state.name || "Photo")}" /></td>`
+          : "";
+
+        let body = `
+          <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border-bottom:1.5pt solid #111111; margin-bottom:10pt;">
+            <tr>
+              <td valign="top" style="padding-bottom:8pt;">${headerLeft}</td>
+              ${photoCell}
+            </tr>
+          </table>
+        `;
+
+        const secTitle = (t) =>
+          `<p style="margin:10pt 0 5pt 0; font-size:10.2pt; font-weight:bold; text-transform:uppercase; background:#e5e7eb; border-top:0.75pt solid #cbd5e1; border-bottom:0.75pt solid #94a3b8; padding:3pt 6pt; color:#0f172a; page-break-after:avoid;">${t}</p>`;
+
+        if (state.objective && state.objective.trim()) {
+          body += secTitle("Career Objective") + `<p style="margin:0 0 5pt 0;">${escapeHtml(state.objective.trim())}</p>`;
+        }
+        if (state.summary && state.summary.trim()) {
+          body += secTitle("Career Summary") + `<p style="margin:0 0 5pt 0;">${escapeHtml(state.summary.trim())}</p>`;
+        }
+        if (selfProfs.length) {
+          body += secTitle("Self Profiles") +
+            `<ul style="margin:2pt 0 5pt 18pt; padding:0;">${selfProfs.map(sp => `<li style="margin:0 0 2pt 0;">${escapeHtml(sp)}</li>`).join("")}</ul>`;
+        }
+
+        const validExp = state.experience.filter(e => e.role || e.company || e.bullets.some(b => b.trim()));
+        if (validExp.length) {
+          body += secTitle("Professional Experience");
+          validExp.forEach(e => {
+            const dateStr = formatJobDateRange(e);
+            const rows = [];
+            if (e.company) rows.push(`<tr><td width="150" style="font-weight:bold;">Company / Institute</td><td width="12">:</td><td><strong>${escapeHtml(e.company)}</strong></td></tr>`);
+            if (e.role) rows.push(`<tr><td width="150" style="font-weight:bold;">Designation</td><td width="12">:</td><td>${escapeHtml(e.role)}</td></tr>`);
+            if (e.location) rows.push(`<tr><td width="150" style="font-weight:bold;">Job Location</td><td width="12">:</td><td>${escapeHtml(e.location)}</td></tr>`);
+            if (dateStr) rows.push(`<tr><td width="150" style="font-weight:bold;">Duration (From-To)</td><td width="12">:</td><td>${escapeHtml(dateStr)}</td></tr>`);
+            body += `<table width="100%" cellspacing="0" cellpadding="1" style="border-collapse:collapse; font-size:9.8pt; margin-bottom:3pt;">${rows.join("")}</table>`;
+            const bullets = e.bullets.map(b => b.trim()).filter(Boolean);
+            if (bullets.length) {
+              body += `<ul style="margin:2pt 0 6pt 18pt; padding:0;">${bullets.map(b => `<li style="margin:0 0 2pt 0;">${escapeHtml(b)}</li>`).join("")}</ul>`;
+            }
+          });
+        }
+
+        const validEdu = state.education.filter(ed => ed.degree || ed.subject || ed.school);
+        if (validEdu.length) {
+          body += secTitle("Academic Qualifications");
+          validEdu.forEach(ed => {
+            const meta = [ed.year ? `Passed: ${escapeHtml(ed.year)}` : "", ed.details ? escapeHtml(ed.details) : ""].filter(Boolean).join(" | ");
+            body += `<p style="margin:4pt 0 1pt 0; font-weight:bold;">${escapeHtml(formatEduHeading(ed))}</p>`;
+            if (ed.school || ed.location) body += `<p style="margin:0 0 1pt 0;">${escapeHtml([ed.school, ed.location].filter(Boolean).join(", "))}</p>`;
+            if (meta) body += `<p style="margin:0 0 5pt 0; font-size:9.5pt;">${meta}</p>`;
+          });
+        }
+
+        const validTrain = state.training.filter(t => t.title || t.institute);
+        const trainAndCerts = [
+          ...validTrain.map(t => `${t.title}${t.institute ? " — " + t.institute : ""}${t.duration ? " (" + t.duration + ")" : ""}${t.details ? ": " + t.details : ""}`),
+          ...certs
+        ].filter(Boolean);
+        if (trainAndCerts.length) {
+          body += secTitle("Training & Certifications") +
+            `<ol style="margin:2pt 0 5pt 18pt; padding:0;">${trainAndCerts.map(c => `<li style="margin:0 0 2pt 0;">${escapeHtml(c)}</li>`).join("")}</ol>`;
+        }
+
+        const validExtra = state.extracurricular.map(x => x.trim()).filter(Boolean);
+        if (validExtra.length) {
+          body += secTitle("Extra Curricular Activities") +
+            `<ol style="margin:2pt 0 5pt 18pt; padding:0;">${validExtra.map(x => `<li style="margin:0 0 2pt 0;">${escapeHtml(x)}</li>`).join("")}</ol>`;
+        }
+
+        const comp = state.computer || {};
+        const compRows = [];
+        if (comp.os && comp.os.trim()) compRows.push(["Operating System", comp.os.trim()]);
+        if (comp.apps && comp.apps.trim()) compRows.push(["Application Program", comp.apps.trim()]);
+        if (comp.design && comp.design.trim()) compRows.push(["Design & Web Tools", comp.design.trim()]);
+        if (!compRows.length && hardSkills.length) compRows.push(["Technical & Office Skills", hardSkills.join(", ")]);
+        if (softSkills.length) compRows.push(["Professional Skills", softSkills.join(", ")]);
+        if (compRows.length) {
+          body += secTitle("Computer Competence") +
+            `<table width="100%" cellspacing="0" cellpadding="1" style="border-collapse:collapse; font-size:9.8pt;">` +
+            compRows.map(([k, v]) => `<tr><td width="150" style="font-weight:bold;">${escapeHtml(k)}</td><td width="12">:</td><td>${escapeHtml(v)}</td></tr>`).join("") +
+            `</table>`;
+        }
+
+        if (langs.length) {
+          body += secTitle("Language Skills") +
+            `<table width="100%" cellspacing="0" cellpadding="1" style="border-collapse:collapse; font-size:9.8pt;">` +
+            langs.map(l => `<tr><td width="150" style="font-weight:bold;">${escapeHtml(l.name)}</td><td width="12">:</td><td>Reading, Writing, Speaking &amp; Listening${l.level ? ` (${escapeHtml(l.level)})` : ""}</td></tr>`).join("") +
+            `</table>`;
+        }
+
+        const validHobbies = state.hobbies.map(h => h.trim()).filter(Boolean);
+        if (validHobbies.length) {
+          body += secTitle("Hobbies & Interests") + `<p style="margin:0 0 5pt 0;">${escapeHtml(validHobbies.join(", "))}</p>`;
+        }
+
+        const p = state.personal || {};
+        const bioRows = [
+          ["Name", state.name],
+          ["Father's Name", p.father],
+          ["Mother's Name", p.mother],
+          ["Permanent Address", p.permAddr],
+          ["Present Address", p.presentAddr],
+          ["Date of Birth", p.dob],
+          ["Birth Place", p.birthPlace],
+          ["Home District", p.homeDistrict],
+          ["Gender", p.gender],
+          ["Nationality", p.nationality],
+          ["National ID No.", p.nid],
+          ["Marital Status", p.marital],
+          ["Religion", p.religion],
+          ["Blood Group", p.blood]
+        ].filter(([, val]) => String(val || "").trim().length > 0);
+        if (bioRows.length) {
+          body += secTitle("Personal Profile") +
+            `<table width="100%" cellspacing="0" cellpadding="1" style="border-collapse:collapse; font-size:9.8pt;">` +
+            bioRows.map(([lbl, val]) => `<tr><td width="150" style="font-weight:bold;">${escapeHtml(lbl)}</td><td width="12">:</td><td>${escapeHtml(val.trim())}</td></tr>`).join("") +
+            `</table>`;
+        }
+
+        const validRefs = state.references.filter(r => r.name || r.org || r.phone || r.email);
+        if (validRefs.length) {
+          body += secTitle("References");
+          validRefs.forEach(r => {
+            body += `<p style="margin:4pt 0 1pt 0; font-weight:bold;">${escapeHtml(r.name)}</p>`;
+            if (r.role || r.org) body += `<p style="margin:0; font-size:9.5pt; font-style:italic;">${escapeHtml([r.role, r.org].filter(Boolean).join(", "))}</p>`;
+            if (r.phone || r.email) body += `<p style="margin:0 0 4pt 0; font-size:9.5pt;">${escapeHtml([r.phone, r.email].filter(Boolean).join(" | "))}</p>`;
+          });
+        }
+
+        if ((state.declaration && state.declaration.trim()) || state.sigName || state.sigDate) {
+          const sigLabel = (state.sigName || state.name || "Signature").trim();
+          body += secTitle("Declaration");
+          if (state.declaration && state.declaration.trim()) {
+            body += `<p style="margin:0 0 14pt 0;">${escapeHtml(state.declaration.trim())}</p>`;
+          }
+          body += `<p style="margin:10pt 0 0 0;"><strong>${escapeHtml(sigLabel)}</strong>${state.sigDate ? ` &nbsp;&nbsp;|&nbsp;&nbsp; Date: ${escapeHtml(state.sigDate)}` : ""}</p>`;
+        }
+
+        return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(state.name || "CV")} - General CV</title>
+  <!--[if gte mso 9]>
+  <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml>
+  <![endif]-->
+  <style>
+    @page Section1 { size: ${pageSize}; margin: 0.52in 0.55in; }
+    div.Section1 { page: Section1; }
+    body { font-family: ${fontCss}; font-size: ${fontSize}; line-height: 1.15; color: #111111; }
+  </style>
+</head>
+<body>
+  <div class="Section1">${body}</div>
+</body>
+</html>`;
+      }
+
       function buildWordDocumentHtml() {
+        if (state.cvMode === "details") {
+          return buildGeneralWordDocumentHtml();
+        }
         const fontCss = state.options.font === "serif"
           ? 'Georgia, "Times New Roman", serif'
           : (state.options.font === "calibri" ? 'Calibri, Arial, sans-serif' : 'Arial, Helvetica, sans-serif');
@@ -3545,6 +5656,70 @@
             `<ul style="margin:2pt 0 0 18pt; padding:0;">${certs.map(c => `<li style="margin:0 0 2pt 0;">${escapeHtml(c)}</li>`).join("")}</ul>`;
         }
 
+        if (state.cvMode === "details") {
+          if (state.objective && state.objective.trim()) {
+            body += sectionHeading("Career Objective") +
+              `<p style="margin:0 0 6pt 0;">${escapeHtml(state.objective.trim())}</p>`;
+          }
+          const validTrain = state.training.filter(t => t.title || t.institute);
+          if (validTrain.length) {
+            body += sectionHeading("Training & Workshops");
+            validTrain.forEach(t => {
+              const meta = [t.institute, t.duration].filter(Boolean).map(escapeHtml).join(" | ");
+              body += `<p style="margin:5pt 0 1pt 0; font-weight:bold; color:#000000;">${escapeHtml(t.title || "Training")}</p>`;
+              if (meta) body += `<p style="margin:0 0 2pt 0; font-size:9.5pt; color:#222222; font-style:italic;">${meta}</p>`;
+              if (t.details) body += `<p style="margin:0 0 5pt 0; font-size:9.5pt;">${escapeHtml(t.details)}</p>`;
+            });
+          }
+          const validExtra = state.extracurricular.map(x => x.trim()).filter(Boolean);
+          if (validExtra.length) {
+            body += sectionHeading("Extracurricular & Volunteer Activities") +
+              `<ul style="margin:2pt 0 0 18pt; padding:0;">${validExtra.map(x => `<li style="margin:0 0 2pt 0;">${escapeHtml(x)}</li>`).join("")}</ul>`;
+          }
+          const validHobbies = state.hobbies.map(h => h.trim()).filter(Boolean);
+          if (validHobbies.length) {
+            body += sectionHeading("Hobbies & Interests") +
+              `<p style="margin:0 0 5pt 0;">${escapeHtml(validHobbies.join(", "))}</p>`;
+          }
+          const p = state.personal || {};
+          const bioRows = [
+            ["Father's Name", p.father],
+            ["Mother's Name", p.mother],
+            ["Date of Birth", p.dob],
+            ["Gender", p.gender],
+            ["Marital Status", p.marital],
+            ["Nationality", p.nationality],
+            ["Religion", p.religion],
+            ["Blood Group", p.blood],
+            ["NID / Passport", p.nid],
+            ["Present Address", p.presentAddr],
+            ["Permanent Address", p.permAddr]
+          ].filter(([, val]) => String(val || "").trim().length > 0);
+          if (bioRows.length) {
+            body += sectionHeading("Personal Information") +
+              `<table width="100%" cellspacing="0" cellpadding="2" style="border-collapse:collapse; font-size:9.5pt;">` +
+              bioRows.map(([lbl, val]) => `<tr><td width="140" style="font-weight:bold;">${escapeHtml(lbl)}:</td><td>${escapeHtml(val.trim())}</td></tr>`).join("") +
+              `</table>`;
+          }
+          const validRefs = state.references.filter(r => r.name || r.org || r.phone || r.email);
+          if (validRefs.length) {
+            body += sectionHeading("References");
+            validRefs.forEach(r => {
+              body += `<p style="margin:4pt 0 1pt 0; font-weight:bold;">${escapeHtml(r.name)}</p>`;
+              if (r.role || r.org) body += `<p style="margin:0; font-size:9.5pt; font-style:italic;">${escapeHtml([r.role, r.org].filter(Boolean).join(", "))}</p>`;
+              if (r.phone || r.email) body += `<p style="margin:0 0 4pt 0; font-size:9.5pt;">${escapeHtml([r.phone, r.email].filter(Boolean).join(" | "))}</p>`;
+            });
+          }
+          if ((state.declaration && state.declaration.trim()) || state.sigName || state.sigDate) {
+            const sigLabel = (state.sigName || state.name || "Signature").trim();
+            body += sectionHeading("Declaration");
+            if (state.declaration && state.declaration.trim()) {
+              body += `<p style="margin:0 0 14pt 0;">${escapeHtml(state.declaration.trim())}</p>`;
+            }
+            body += `<p style="margin:10pt 0 0 0;"><strong>${escapeHtml(sigLabel)}</strong>${state.sigDate ? ` &nbsp;&nbsp;|&nbsp;&nbsp; Date: ${escapeHtml(state.sigDate)}` : ""}</p>`;
+          }
+        }
+
         return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
   <meta charset="UTF-8" />
@@ -3555,7 +5730,7 @@
   <style>
     @page Section1 { size: ${pageSize}; margin: 0.5in 0.55in; }
     div.Section1 { page: Section1; }
-    body { font-family: ${fontCss}; font-size: ${fontSize}; line-height: 1.38; color: #111111; }
+    body { font-family: ${fontCss}; font-size: ${fontSize}; line-height: 1.15; color: #111111; }
   </style>
 </head>
 <body>
@@ -3623,20 +5798,211 @@
           lines.push("", "CERTIFICATIONS", ...certs.map(c => "- " + c));
         }
 
+        if (state.cvMode === "details") {
+          if (state.objective && state.objective.trim()) {
+            lines.push("", "CAREER OBJECTIVE", state.objective.trim());
+          }
+          const selfProfs = state.selfProfiles.map(s => s.trim()).filter(Boolean);
+          if (selfProfs.length) {
+            lines.push("", "SELF PROFILES", ...selfProfs.map(sp => "- " + sp));
+          }
+          const validTrain = state.training.filter(t => t.title || t.institute);
+          if (validTrain.length) {
+            lines.push("", "TRAINING & WORKSHOPS");
+            validTrain.forEach(t => {
+              lines.push(`${t.title}${t.institute ? " | " + t.institute : ""}${t.duration ? " (" + t.duration + ")" : ""}`);
+              if (t.details) lines.push(t.details);
+            });
+          }
+          const validExtra = state.extracurricular.map(x => x.trim()).filter(Boolean);
+          if (validExtra.length) {
+            lines.push("", "EXTRACURRICULAR & VOLUNTEER ACTIVITIES", ...validExtra.map(x => "- " + x));
+          }
+          const comp = state.computer || {};
+          const compLines = [];
+          if (comp.os && comp.os.trim()) compLines.push(`Operating System: ${comp.os.trim()}`);
+          if (comp.apps && comp.apps.trim()) compLines.push(`Application Program: ${comp.apps.trim()}`);
+          if (comp.design && comp.design.trim()) compLines.push(`Design & Web Tools: ${comp.design.trim()}`);
+          if (compLines.length) {
+            lines.push("", "COMPUTER COMPETENCE", ...compLines);
+          }
+          const validHobbies = state.hobbies.map(h => h.trim()).filter(Boolean);
+          if (validHobbies.length) {
+            lines.push("", "HOBBIES & INTERESTS", validHobbies.join(", "));
+          }
+          const p = state.personal || {};
+          const bioRows = [
+            ["Father's Name", p.father],
+            ["Mother's Name", p.mother],
+            ["Date of Birth", p.dob],
+            ["Birth Place", p.birthPlace],
+            ["Home District", p.homeDistrict],
+            ["Gender", p.gender],
+            ["Marital Status", p.marital],
+            ["Nationality", p.nationality],
+            ["Religion", p.religion],
+            ["Blood Group", p.blood],
+            ["NID / Passport", p.nid],
+            ["Present Address", p.presentAddr],
+            ["Permanent Address", p.permAddr]
+          ].filter(([, val]) => String(val || "").trim().length > 0);
+          if (bioRows.length) {
+            lines.push("", "PERSONAL INFORMATION", ...bioRows.map(([k, v]) => `${k}: ${v.trim()}`));
+          }
+          const validRefs = state.references.filter(r => r.name || r.org || r.phone || r.email);
+          if (validRefs.length) {
+            lines.push("", "REFERENCES");
+            validRefs.forEach(r => {
+              lines.push([r.name, r.role, r.org, r.phone, r.email].filter(Boolean).join(" | "));
+            });
+          }
+          if (state.declaration && state.declaration.trim()) {
+            lines.push("", "DECLARATION", state.declaration.trim());
+          }
+        }
+
         return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
       }
 
       // Render Preview
+      function paginatePreviewLikePdf(sourceHtml) {
+        const host = document.getElementById("pdf-pages-preview");
+        if (!host) return;
+        host.innerHTML = "";
+
+        const isA4 = state.options.size === "a4";
+        const isCompact = state.options.density === "compact";
+        const sheetWidth = isA4 ? 794 : 816;
+        const sheetHeight = isA4 ? 1123 : 1056;
+        const padV = isCompact ? 38.4 : 48;
+        const padH = isCompact ? 46 : 52.8;
+        const maxContentH = sheetHeight - padV * 2;
+
+        const extraClasses = [];
+        if (state.cvMode === "details") extraClasses.push("is-general");
+        if (isA4) extraClasses.push("size-a4");
+        if (state.options.font === "serif") extraClasses.push("font-serif");
+        if (state.options.font === "calibri") extraClasses.push("font-calibri");
+        if (state.options.align === "center") extraClasses.push("align-center");
+        if (isCompact) extraClasses.push("density-compact");
+
+        function makePageCard(pageIndex) {
+          const card = document.createElement("div");
+          card.className = ["pdf-page-card", ...extraClasses].join(" ");
+          card.style.maxWidth = sheetWidth + "px";
+          card.style.minHeight = sheetHeight + "px";
+          card.style.padding = `${padV}px ${padH}px`;
+
+          const badge = document.createElement("span");
+          badge.className = "pdf-page-badge";
+          badge.textContent = `PDF Page ${pageIndex}`;
+          card.appendChild(badge);
+          return { card, badge };
+        }
+
+        // Measure blocks inside a hidden offscreen sheet matching exact width & typography
+        const measurer = document.createElement("div");
+        measurer.className = ["cv-sheet", ...extraClasses].join(" ");
+        measurer.style.position = "fixed";
+        measurer.style.left = "-99999px";
+        measurer.style.top = "0";
+        measurer.style.width = sheetWidth + "px";
+        measurer.style.minHeight = "0";
+        measurer.style.padding = `${padV}px ${padH}px`;
+        measurer.style.visibility = "hidden";
+        measurer.innerHTML = sourceHtml;
+        document.body.appendChild(measurer);
+
+        // Flatten sections into atomic printable chunks (header, section title + individual items/rows)
+        const chunks = [];
+        const topChildren = [...measurer.children];
+        topChildren.forEach((child, cIdx) => {
+          if (child.tagName === "HEADER") {
+            chunks.push(child.outerHTML);
+            return;
+          }
+          if (child.tagName === "SECTION") {
+            const titleEl = child.querySelector(".cv-section-title");
+            const titleHtml = titleEl ? titleEl.outerHTML : "";
+            const bodyNodes = [...child.children].filter(el => el !== titleEl);
+
+            // Expand multi-item containers (.gen-exp-block, .gen-edu-item, .cv-item, .gen-kv-table tbody > tr, .cv-biodata-grid > div)
+            const atomicItems = [];
+            bodyNodes.forEach(bn => {
+              if (bn.classList && (bn.classList.contains("gen-exp-block") || bn.classList.contains("gen-edu-item") || bn.classList.contains("cv-item"))) {
+                atomicItems.push(bn.outerHTML);
+              } else if (bn.classList && bn.classList.contains("gen-kv-table")) {
+                const trs = [...bn.querySelectorAll("tbody > tr")];
+                if (trs.length > 1) {
+                  trs.forEach(tr => {
+                    atomicItems.push(`<table class="gen-kv-table"><tbody>${tr.outerHTML}</tbody></table>`);
+                  });
+                } else {
+                  atomicItems.push(bn.outerHTML);
+                }
+              } else {
+                atomicItems.push(bn.outerHTML);
+              }
+            });
+
+            if (!atomicItems.length) {
+              chunks.push(`<section class="cv-section" ${cIdx === 0 ? 'style="margin-top:0;"' : ""}>${titleHtml}</section>`);
+            } else {
+              atomicItems.forEach((itemHtml, idx) => {
+                const secMargin = (cIdx === 0 && idx === 0) ? 'style="margin-top:0;"' : (idx > 0 ? 'style="margin-top:4px;"' : "");
+                const headPart = idx === 0 ? titleHtml : "";
+                chunks.push(`<section class="cv-section" ${secMargin}>${headPart}${itemHtml}</section>`);
+              });
+            }
+          } else {
+            chunks.push(child.outerHTML);
+          }
+        });
+
+        let pageNum = 1;
+        let cur = makePageCard(pageNum);
+        host.appendChild(cur.card);
+
+        for (const chHtml of chunks) {
+          const tempEl = document.createElement("div");
+          tempEl.innerHTML = chHtml;
+          const node = tempEl.firstElementChild;
+          if (!node) continue;
+
+          cur.card.insertBefore(node, cur.badge);
+          const usedHeight = node.offsetTop + node.offsetHeight - padV;
+
+          if (usedHeight > maxContentH && cur.card.children.length > 2) {
+            node.remove();
+            pageNum += 1;
+            cur = makePageCard(pageNum);
+            host.appendChild(cur.card);
+            cur.card.insertBefore(node, cur.badge);
+          }
+        }
+
+        // Update total page count on badges
+        const allBadges = host.querySelectorAll(".pdf-page-badge");
+        allBadges.forEach((b, i) => {
+          b.textContent = `Page ${i + 1} of ${allBadges.length}`;
+        });
+
+        measurer.remove();
+      }
+
       function renderPreview() {
         const sheet = document.getElementById("cv-sheet");
         sheet.className = "cv-sheet";
+        if (state.cvMode === "details") sheet.classList.add("is-general");
         if (state.options.size === "a4") sheet.classList.add("size-a4");
         if (state.options.font === "serif") sheet.classList.add("font-serif");
         if (state.options.font === "calibri") sheet.classList.add("font-calibri");
         if (state.options.align === "center") sheet.classList.add("align-center");
         if (state.options.density === "compact") sheet.classList.add("density-compact");
 
-        sheet.innerHTML = buildCvInnerHtml();
+        const innerHtml = buildCvInnerHtml();
+        sheet.innerHTML = innerHtml;
+        paginatePreviewLikePdf(innerHtml);
 
         const sizeLabel = state.options.size === "a4" ? "A4" : "US Letter";
         const fontLabel = state.options.font === "serif" ? "Georgia/Times" : (state.options.font === "calibri" ? "Calibri" : "Arial");
@@ -3807,17 +6173,24 @@
       // Clear & Sample Buttons
       document.getElementById("btn-clear-all").addEventListener("click", () => {
         if (!confirm("Clear all boxes back to blank?")) return;
+        const keepMode = state.cvMode || "ats";
         state = structuredClone(BLANK_DATA);
+        state.cvMode = keepMode;
+        convertStatusEl.style.display = "none";
+        btnToggleExtracted.style.display = "none";
+        lastExtractedRawText = "";
         hydrateForm();
         updateAll();
         showToast("All boxes cleared.");
       });
 
       document.getElementById("btn-load-sample").addEventListener("click", () => {
+        const keepMode = state.cvMode || "ats";
         state = structuredClone(SAMPLE_DATA);
+        state.cvMode = keepMode;
         hydrateForm();
         updateAll();
-        showToast("Loaded sample CV.");
+        showToast(keepMode === "details" ? "Loaded sample Details CV." : "Loaded sample ATS CV.");
       });
 
       // Sanitize Text
@@ -3855,6 +6228,31 @@
           ed.details = cleanString(ed.details);
         });
         state.certs = state.certs.map(cleanString);
+        ["objective", "declaration", "sigName", "sigDate"].forEach(k => {
+          state[k] = cleanString(state[k]);
+        });
+        Object.keys(state.personal).forEach(pk => {
+          state.personal[pk] = cleanString(state.personal[pk]);
+        });
+        state.training.forEach(t => {
+          t.title = cleanString(t.title);
+          t.institute = cleanString(t.institute);
+          t.duration = cleanString(t.duration);
+          t.details = cleanString(t.details);
+        });
+        state.selfProfiles = state.selfProfiles.map(cleanString);
+        Object.keys(state.computer).forEach(ck => {
+          state.computer[ck] = cleanString(state.computer[ck]);
+        });
+        state.extracurricular = state.extracurricular.map(cleanString);
+        state.hobbies = state.hobbies.map(cleanString).filter(Boolean);
+        state.references.forEach(r => {
+          r.name = cleanString(r.name);
+          r.role = cleanString(r.role);
+          r.org = cleanString(r.org);
+          r.phone = cleanString(r.phone);
+          r.email = cleanString(r.email);
+        });
         hydrateForm();
         updateAll();
         showToast("Sanitized smart quotes, hidden Unicode, and stray whitespace.");
@@ -3877,10 +6275,23 @@
         return (state.name || "ats-cv").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "ats-cv";
       }
 
+      function syncPrintPageMarginRule() {
+        const dynStyle = document.getElementById("dynamic-print-style");
+        const paperSize = state.options.size === "a4" ? "A4 portrait" : "letter portrait";
+        document.body.classList.toggle("print-compact", state.options.density === "compact");
+        if (dynStyle) {
+          dynStyle.textContent = `@page { size: ${paperSize}; margin: 0; }`;
+        }
+      }
+
+      window.addEventListener("beforeprint", syncPrintPageMarginRule);
+
       document.getElementById("btn-dl-pdf").addEventListener("click", () => {
         closeDropdown();
+        syncPrintPageMarginRule();
         const prevTitle = document.title;
-        document.title = `${slugName()}-ats-cv`;
+        const suffix = state.cvMode === "details" ? "general-cv" : "ats-cv";
+        document.title = `${slugName()}-${suffix}`;
         const restoreTitle = () => {
           document.title = prevTitle;
           window.removeEventListener("afterprint", restoreTitle);
@@ -3892,7 +6303,7 @@
 
       document.getElementById("btn-dl-doc").addEventListener("click", () => {
         closeDropdown();
-        downloadFile(`${slugName()}-ats-cv.doc`, "\ufeff" + buildWordDocumentHtml(), "application/msword;charset=utf-8");
+        downloadFile(`${slugName()}-${state.cvMode === "details" ? "general-cv" : "ats-cv"}.doc`, "\ufeff" + buildWordDocumentHtml(), "application/msword;charset=utf-8");
         showToast("Downloaded ATS-friendly Word (.doc) file.");
       });
 
@@ -3902,7 +6313,7 @@
           ? 'Georgia, "Times New Roman", Times, serif'
           : (state.options.font === "calibri" ? 'Calibri, "Segoe UI", Arial, Helvetica, sans-serif' : 'Arial, Helvetica, sans-serif');
         const fontSize = state.options.density === "compact" ? "9.8pt" : "10.5pt";
-        const lineHeight = state.options.density === "compact" ? "1.34" : "1.42";
+        const lineHeight = state.options.density === "compact" ? "1.12" : "1.15";
         const align = state.options.align === "center" ? "center" : "left";
         const maxWidth = state.options.size === "a4" ? "210mm" : "8.5in";
 
@@ -3914,7 +6325,12 @@
   <title>${escapeHtml(state.name || "CV")} - Resume</title>
   <style>
     * { box-sizing: border-box; }
-    @page { size: auto; margin: 0; }
+    @page {
+      size: auto;
+      margin: 0;
+    }
+    .print-page-table { width: 100%; border-collapse: collapse; border: none; margin: 0; padding: 0; } .print-page-body, .print-page-body > tr, .print-page-body > tr > td { display: block; width: 100%; padding: 0; margin: 0; border: none; }
+    .print-page-head, .print-page-foot { display: none; }
     body {
       margin: 0 auto;
       padding: 0.48in 0.55in;
@@ -3925,7 +6341,19 @@
       font-size: ${fontSize};
       line-height: ${lineHeight};
     }
-    @media print { body { padding: 0.48in 0.55in; max-width: none; } }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .print-page-table { display: table; width: 100%; border-collapse: collapse; }
+      .print-page-head { display: table-header-group; }
+      .print-page-body { display: table-row-group; }
+      .print-page-foot { display: table-footer-group; }
+      .print-page-head > tr, .print-page-body > tr, .print-page-foot > tr { display: table-row; }
+      .print-page-head > tr > td, .print-page-foot > tr > td { display: table-cell; padding: 0; }
+      .print-page-body > tr > td { display: table-cell; padding: 0 0.55in; vertical-align: top; }
+      .print-spacer-top, .print-spacer-bottom { height: 0.50in; width: 100%; }
+      .cv-section-title { break-after: avoid; page-break-after: avoid; }
+      .cv-item, .gen-edu-item, .gen-kv-table tr, .cv-ref-card, .cv-signature-row { break-inside: avoid; page-break-inside: avoid; }
+    }
     .cv-header { text-align: ${align}; margin-bottom: 12px; border-bottom: 1.5px solid #111111; padding-bottom: 10px; }
     .cv-header.has-photo { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
     .cv-header.has-photo.photo-left { flex-direction: row-reverse; }
@@ -3950,21 +6378,53 @@
     .cv-org { font-style: italic; }
     .cv-bullets { margin: 3px 0 0 0; padding-left: 18px; }
     .cv-bullets li { margin-bottom: 2.5px; }
+    .cv-biodata-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 9.8pt; }
+    .cv-biodata-row { display: flex; gap: 6px; line-height: 1.15; }
+    .cv-biodata-label { font-weight: 700; min-width: 122px; color: #111111; flex-shrink: 0; }
+    .cv-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+    .cv-ref-card { font-size: 9.6pt; line-height: 1.15; break-inside: avoid; }
+    .cv-signature-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-size: 9.8pt; break-inside: avoid; }
+    .cv-signature-box { border-top: 1px solid #222222; padding-top: 3px; min-width: 170px; text-align: center; font-weight: 600; }
+    .cv-sheet.is-general .cv-section-title { background: #e5e7eb; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #94a3b8; padding: 3.5px 8px; }
+    .gen-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid #111111; }
+    .gen-header-left { flex: 1; min-width: 0; }
+    .gen-banner { display: inline-block; margin: 0 0 2px 0; font-size: 15pt; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #000000; border-bottom: 1.5px solid #111111; padding-bottom: 1px; }
+    .gen-of { margin: 2px 0 3px 0; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.08em; color: #333333; }
+    .gen-name { margin: 0 0 5px 0; font-size: 18.5pt; font-weight: 800; color: #000000; line-height: 1.15; }
+    .gen-headline { margin: 0 0 5px 0; font-size: 10.5pt; font-weight: 600; color: #222222; }
+    .gen-contact-lines { margin: 0; font-size: 9.6pt; color: #111111; line-height: 1.18; }
+    .gen-photo { width: 106px; height: 118px; object-fit: cover; border: 1.5px solid #222222; padding: 2px; background: #ffffff; flex-shrink: 0; display: block; }
+    .gen-arrow-list { margin: 0; padding: 0; list-style: none; }
+    .gen-arrow-list li { position: relative; padding-left: 16px; margin-bottom: 3px; }
+    .gen-arrow-list li::before { content: "➤"; position: absolute; left: 0; top: 0; font-size: 8.5pt; color: #111111; }
+    .gen-num-list { margin: 0; padding-left: 20px; }
+    .gen-num-list li { margin-bottom: 3px; }
+    .gen-kv-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+    .gen-kv-table td { padding: 2.2px 0; vertical-align: top; line-height: 1.15; }
+    .gen-kv-key { width: 158px; font-weight: 700; color: #111111; white-space: nowrap; }
+    .gen-kv-sep { width: 14px; font-weight: 700; text-align: center; color: #111111; }
+    .gen-exp-block, .gen-edu-item { margin-bottom: 9px; break-inside: avoid; }
   </style>
 </head>
 <body>
-  <main>
+  <table class="print-page-table" role="presentation">
+    <thead class="print-page-head" aria-hidden="true"><tr><td><div class="print-spacer-top"></div></td></tr></thead>
+    <tbody class="print-page-body"><tr><td>
+      <main class="cv-sheet ${state.cvMode === "details" ? "is-general" : ""}">
 ${buildCvInnerHtml()}
-  </main>
+      </main>
+    </td></tr></tbody>
+    <tfoot class="print-page-foot" aria-hidden="true"><tr><td><div class="print-spacer-bottom"></div></td></tr></tfoot>
+  </table>
 </body>
 </html>`;
-        downloadFile(`${slugName()}-ats-cv.html`, pureHtml, "text/html;charset=utf-8");
+        downloadFile(`${slugName()}-${state.cvMode === "details" ? "general-cv" : "ats-cv"}.html`, pureHtml, "text/html;charset=utf-8");
         showToast("Downloaded pure ATS HTML file.");
       });
 
       document.getElementById("btn-dl-txt").addEventListener("click", () => {
         closeDropdown();
-        downloadFile(`${slugName()}-ats-cv.txt`, buildPlainText(), "text/plain;charset=utf-8");
+        downloadFile(`${slugName()}-${state.cvMode === "details" ? "general-cv" : "ats-cv"}.txt`, buildPlainText(), "text/plain;charset=utf-8");
         showToast("Downloaded ATS plain-text (.txt) file.");
       });
 
@@ -3974,22 +6434,1067 @@ ${buildCvInnerHtml()}
         showToast("Saved JSON backup.");
       });
 
-      document.getElementById("input-load-json").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+      // ================================================================
+      // AUTOMATIC CV UPLOAD -> EXTRACTION -> ATS CONVERSION ENGINE
+      // Supports: PDF, DOCX, DOC, TXT, MD, RTF, HTML, and JSON backups
+      // ================================================================
+      const convertStatusEl = document.getElementById("convert-status");
+      const rawPasteDrawer = document.getElementById("raw-paste-drawer");
+      const rawPasteTextarea = document.getElementById("f-raw-cv-paste");
+      const btnToggleExtracted = document.getElementById("btn-toggle-extracted");
+      let lastExtractedRawText = "";
+
+      function setConvertStatus(msg, mode = "ok") {
+        convertStatusEl.textContent = msg;
+        convertStatusEl.className = "convert-status" + (mode === "warn" ? " warn" : (mode === "busy" ? " busy" : ""));
+        convertStatusEl.style.display = "block";
+      }
+
+      document.getElementById("btn-toggle-paste-cv").addEventListener("click", () => {
+        rawPasteDrawer.classList.toggle("open");
+        if (rawPasteDrawer.classList.contains("open")) rawPasteTextarea.focus();
+      });
+
+      document.getElementById("btn-close-paste-cv").addEventListener("click", () => {
+        rawPasteDrawer.classList.remove("open");
+      });
+
+      btnToggleExtracted.addEventListener("click", () => {
+        if (!lastExtractedRawText) return;
+        rawPasteTextarea.value = lastExtractedRawText;
+        rawPasteDrawer.classList.add("open");
+      });
+
+      document.getElementById("btn-run-paste-convert").addEventListener("click", () => {
+        const txt = (rawPasteTextarea.value || "").trim();
+        if (!txt) {
+          showToast("Paste your CV text first.");
+          return;
+        }
+        applyAutoConvertedText(txt, "Pasted CV Text");
+      });
+
+      // --- Pure-JS DecompressionStream helper (for DOCX & PDF FlateDecode) ---
+      async function inflateBytes(uint8Arr, format) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("DecompressionStream unavailable");
+        }
+        const ds = new DecompressionStream(format);
+        const writer = ds.writable.getWriter();
+        writer.write(uint8Arr);
+        writer.close();
+        const outBuf = await new Response(ds.readable).arrayBuffer();
+        return new Uint8Array(outBuf);
+      }
+
+      // --- 1. Pure-JS DOCX Extractor (100% offline ZIP + Word XML reader) ---
+      async function extractTextFromDocx(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+        const decoder = new TextDecoder("utf-8", { fatal: false });
+        const entries = [];
+
+        // Scan ZIP Local File Headers (signature 0x04034b50)
+        let offset = 0;
+        while (offset + 30 <= bytes.length) {
+          const sig = view.getUint32(offset, true);
+          if (sig !== 0x04034b50) {
+            offset++;
+            continue;
+          }
+          const flags = view.getUint16(offset + 6, true);
+          const method = view.getUint16(offset + 8, true);
+          let compSize = view.getUint32(offset + 18, true);
+          const nameLen = view.getUint16(offset + 26, true);
+          const extraLen = view.getUint16(offset + 28, true);
+          const nameBytes = bytes.slice(offset + 30, offset + 30 + nameLen);
+          const fileName = decoder.decode(nameBytes);
+          const dataStart = offset + 30 + nameLen + extraLen;
+
+          // Handle streaming data descriptor (bit 3) if compSize is 0
+          if ((flags & 0x08) && compSize === 0) {
+            let scan = dataStart;
+            while (scan + 4 <= bytes.length) {
+              if (view.getUint32(scan, true) === 0x08074b50 && scan + 16 <= bytes.length) {
+                compSize = view.getUint32(scan + 8, true);
+                break;
+              }
+              if (view.getUint32(scan, true) === 0x04034b50 || view.getUint32(scan, true) === 0x02014b50) {
+                compSize = scan - dataStart;
+                break;
+              }
+              scan++;
+            }
+          }
+
+          if (dataStart + compSize <= bytes.length && compSize > 0) {
+            entries.push({ fileName, method, data: bytes.slice(dataStart, dataStart + compSize) });
+            offset = dataStart + compSize;
+          } else {
+            offset += 4;
+          }
+        }
+
+        const xmlTargets = entries
+          .filter(e => /^word\/(header\d*|document|footer\d*)\.xml$/i.test(e.fileName))
+          .sort((a, b) => {
+            const rank = (n) => n.includes("header") ? 1 : (n.includes("document") ? 2 : 3);
+            return rank(a.fileName) - rank(b.fileName);
+          });
+
+        if (!xmlTargets.length) {
+          throw new Error("Could not locate Word XML content inside DOCX.");
+        }
+
+        const lines = [];
+        const domParser = new DOMParser();
+
+        for (const entry of xmlTargets) {
+          let rawXmlBytes = entry.data;
+          if (entry.method === 8) {
+            rawXmlBytes = await inflateBytes(entry.data, "deflate-raw");
+          }
+          const xmlStr = decoder.decode(rawXmlBytes);
+          const xmlDoc = domParser.parseFromString(xmlStr, "application/xml");
+          const paragraphs = xmlDoc.getElementsByTagNameNS("*", "p");
+
+          for (let i = 0; i < paragraphs.length; i++) {
+            const p = paragraphs[i];
+            let pText = "";
+            const walker = xmlDoc.createTreeWalker(p, NodeFilter.SHOW_ELEMENT, null);
+            let node = walker.nextNode();
+            while (node) {
+              const ln = node.localName;
+              if (ln === "t") {
+                pText += node.textContent || "";
+              } else if (ln === "tab") {
+                pText += " | ";
+              } else if (ln === "br" || ln === "cr") {
+                pText += "\n";
+              }
+              node = walker.nextNode();
+            }
+            pText.split(/\r?\n/).forEach(sub => {
+              const clean = sub.replace(/\s+/g, " ").trim();
+              if (clean) lines.push(clean);
+            });
+          }
+        }
+
+        return lines.join("\n");
+      }
+
+      // --- 2. HTML / HTML-DOC / Binary-DOC / RTF Extractor ---
+      function extractTextFromHtmlString(htmlStr) {
+        const doc = new DOMParser().parseFromString(htmlStr, "text/html");
+        doc.querySelectorAll("script, style, noscript, svg").forEach(el => el.remove());
+
+        // Convert table cells on same row into " | " separated text
+        doc.querySelectorAll("tr").forEach(tr => {
+          const cells = [...tr.querySelectorAll("th, td")].map(c => c.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+          if (cells.length) {
+            const p = doc.createElement("p");
+            p.textContent = cells.join(" | ");
+            tr.replaceWith(p);
+          }
+        });
+
+        doc.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+        const blocks = doc.querySelectorAll("h1, h2, h3, h4, h5, h6, p, li, div, section, header, article");
+        if (!blocks.length) {
+          return (doc.body ? doc.body.textContent : htmlStr).trim();
+        }
+
+        const out = [];
+        blocks.forEach(el => {
+          // Only read leaf-ish blocks so parent divs don't duplicate child paragraphs
+          if (el.querySelector("p, li, h1, h2, h3, h4, h5, h6, div")) return;
+          let txt = el.textContent.replace(/\s+/g, " ").trim();
+          if (!txt) return;
+          if (el.tagName === "LI" && !/^[-•*]/.test(txt)) txt = "- " + txt;
+          out.push(txt);
+        });
+        return out.join("\n");
+      }
+
+      function extractTextFromLegacyDoc(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        // Check if it is actually HTML saved with .doc extension
+        const headProbe = new TextDecoder("utf-8", { fatal: false }).decode(bytes.slice(0, 600));
+        if (/<html|<body|xmlns:w=/i.test(headProbe)) {
+          return extractTextFromHtmlString(new TextDecoder("utf-8", { fatal: false }).decode(bytes));
+        }
+        // Fallback printable ASCII/Latin1 run extraction for legacy binary .doc
+        const latin = new TextDecoder("latin1").decode(bytes);
+        const matches = latin.match(/[\x20-\x7E\r\n\t]{5,}/g) || [];
+        return matches
+          .map(s => s.replace(/\s+/g, " ").trim())
+          .filter(s => s.length >= 4 && !/^(Root Entry|WordDocument|1Table|SummaryInformation|Microsoft Word|Normal\.dotm)/i.test(s))
+          .join("\n");
+      }
+
+      function extractTextFromRtf(rtfStr) {
+        return rtfStr
+          .replace(/\\par[d]?/g, "\n")
+          .replace(/\\line/g, "\n")
+          .replace(/\\tab/g, " | ")
+          .replace(/\{\\\*?[^{}]*\}/g, "")
+          .replace(/\\[a-z]+-?\d*\s?/gi, "")
+          .replace(/[{}]/g, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      // --- 3. Hybrid PDF Extractor (PDF.js coordinate-aware + 100% Offline Fallback) ---
+      let pdfJsPromise = null;
+      function loadPdfJsIfOnline() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsPromise) return pdfJsPromise;
+        pdfJsPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+          script.async = true;
+          script.onload = () => {
+            if (window.pdfjsLib) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+              resolve(window.pdfjsLib);
+            } else {
+              reject(new Error("pdfjsLib not initialized"));
+            }
+          };
+          script.onerror = () => reject(new Error("Offline or CDN blocked"));
+          document.head.appendChild(script);
+        });
+        return pdfJsPromise;
+      }
+
+      async function extractTextWithPdfJs(arrayBuffer) {
+        const pdfjsLib = await loadPdfJsIfOnline();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const allLines = [];
+
+        for (let pNum = 1; pNum <= pdf.numPages; pNum++) {
+          const page = await pdf.getPage(pNum);
+          const content = await page.getTextContent();
+          const items = content.items
+            .filter(it => it.str && it.str.trim())
+            .map(it => ({
+              str: it.str,
+              x: it.transform[4],
+              y: it.transform[5],
+              w: it.width || 0
+            }));
+
+          // Group items into visual rows by Y coordinate
+          items.sort((a, b) => (Math.abs(b.y - a.y) > 3.5 ? b.y - a.y : a.x - b.x));
+          const rows = [];
+          for (const it of items) {
+            const row = rows.find(r => Math.abs(r.y - it.y) <= 3.5);
+            if (row) row.items.push(it);
+            else rows.push({ y: it.y, items: [it] });
+          }
+
+          rows.sort((a, b) => b.y - a.y);
+          for (const row of rows) {
+            row.items.sort((a, b) => a.x - b.x);
+            let lineStr = "";
+            let prevEnd = null;
+            for (const it of row.items) {
+              if (prevEnd !== null) {
+                const gap = it.x - prevEnd;
+                if (gap > 28) lineStr += " | ";
+                else if (gap > 2) lineStr += " ";
+              }
+              lineStr += it.str;
+              prevEnd = it.x + it.w;
+            }
+            const cleaned = lineStr.replace(/\s+/g, " ").trim();
+            if (cleaned) allLines.push(cleaned);
+          }
+        }
+        return allLines.join("\n");
+      }
+
+      function decodePdfLiteral(raw) {
+        return raw
+          .replace(/\\n/g, "\n")
+          .replace(/\\r/g, "\r")
+          .replace(/\\t/g, " ")
+          .replace(/\\\(/g, "(")
+          .replace(/\\\)/g, ")")
+          .replace(/\\\\/g, "\\")
+          .replace(/\\([0-7]{1,3})/g, (_, oct) => String.fromCharCode(parseInt(oct, 8)));
+      }
+
+      function decodePdfHex(hex) {
+        const clean = hex.replace(/\s+/g, "");
+        if (clean.startsWith("FEFF") && clean.length >= 8) {
+          let out = "";
+          for (let i = 4; i + 3 < clean.length; i += 4) {
+            out += String.fromCharCode(parseInt(clean.slice(i, i + 4), 16));
+          }
+          return out;
+        }
+        let out = "";
+        for (let i = 0; i + 1 < clean.length; i += 2) {
+          const code = parseInt(clean.slice(i, i + 2), 16);
+          if (code >= 32 && code <= 126) out += String.fromCharCode(code);
+        }
+        return out;
+      }
+
+      async function extractTextFromPdfOffline(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const latin = new TextDecoder("latin1").decode(bytes);
+        const chunks = [];
+        let pos = 0;
+
+        while (pos < latin.length) {
+          const sIdx = latin.indexOf("stream", pos);
+          if (sIdx === -1) break;
+          let dataStart = sIdx + 6;
+          if (latin[dataStart] === "\r" && latin[dataStart + 1] === "\n") dataStart += 2;
+          else if (latin[dataStart] === "\n" || latin[dataStart] === "\r") dataStart += 1;
+
+          const eIdx = latin.indexOf("endstream", dataStart);
+          if (eIdx === -1) break;
+
+          let slice = bytes.slice(dataStart, eIdx);
+          while (slice.length && (slice[slice.length - 1] === 10 || slice[slice.length - 1] === 13)) {
+            slice = slice.slice(0, slice.length - 1);
+          }
+
+          let streamText = "";
           try {
-            state = normalizeState(JSON.parse(reader.result));
-            hydrateForm();
-            updateAll();
-            showToast("Loaded CV JSON successfully.");
+            const inf = await inflateBytes(slice, "deflate");
+            streamText = new TextDecoder("latin1").decode(inf);
           } catch {
-            showToast("Invalid JSON file.");
+            try {
+              const infRaw = await inflateBytes(slice, "deflate-raw");
+              streamText = new TextDecoder("latin1").decode(infRaw);
+            } catch {
+              streamText = new TextDecoder("latin1").decode(slice);
+            }
+          }
+
+          if (streamText.includes("BT") && (streamText.includes("Tj") || streamText.includes("TJ"))) {
+            const btBlocks = streamText.match(/BT[\s\S]*?ET/g) || [];
+            for (const bt of btBlocks) {
+              let line = "";
+              const ops = bt.match(/\((?:\\.|[^\\)])*\)\s*(?:Tj|'|")|\[(?:[\s\S]*?)\]\s*TJ|<[0-9A-Fa-f\s]+>\s*Tj|T\*|-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?\s+T[dDm]/g) || [];
+              for (const op of ops) {
+                if (/T\*$|T[dDm]$/.test(op)) {
+                  if (line.trim()) { chunks.push(line.trim()); line = ""; }
+                } else if (op.endsWith("TJ")) {
+                  const inner = op.slice(1, op.lastIndexOf("]"));
+                  const parts = inner.match(/\((?:\\.|[^\\)])*\)|<[0-9A-Fa-f\s]+>/g) || [];
+                  for (const p of parts) {
+                    line += p.startsWith("(") ? decodePdfLiteral(p.slice(1, -1)) : decodePdfHex(p.slice(1, -1));
+                  }
+                } else if (op.startsWith("(")) {
+                  const endParen = op.lastIndexOf(")");
+                  line += decodePdfLiteral(op.slice(1, endParen));
+                } else if (op.startsWith("<")) {
+                  const endAng = op.lastIndexOf(">");
+                  line += decodePdfHex(op.slice(1, endAng));
+                }
+              }
+              if (line.trim()) chunks.push(line.trim());
+            }
+          }
+          pos = eIdx + 9;
+        }
+        return chunks.join("\n");
+      }
+
+      async function extractTextFromPdf(arrayBuffer) {
+        try {
+          const txt = await extractTextWithPdfJs(arrayBuffer.slice(0));
+          if (txt && txt.trim().length > 20) return txt;
+        } catch {
+          // Fall back to offline pure-JS stream parser
+        }
+        return await extractTextFromPdfOffline(arrayBuffer);
+      }
+
+      // ================================================================
+      // SMART RESUME TEXT -> ATS STRUCTURED STATE PARSER
+      // ================================================================
+      function normalizeResumeRawText(raw) {
+        return String(raw || "")
+          .replace(/\uFB00/g, "ff")
+          .replace(/\uFB01/g, "fi")
+          .replace(/\uFB02/g, "fl")
+          .replace(/\uFB03/g, "ffi")
+          .replace(/\uFB04/g, "ffl")
+          .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "")
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2013\u2014]/g, "-")
+          .replace(/\u00A0/g, " ")
+          .replace(/\r\n?/g, "\n");
+      }
+
+      function toTitleCaseIfAllCaps(str) {
+        const s = str.trim();
+        if (s.length >= 3 && s === s.toUpperCase() && /[A-Z]/.test(s)) {
+          return s.toLowerCase().replace(/\b[a-z]/g, ch => ch.toUpperCase());
+        }
+        return s;
+      }
+
+      const SECTION_PATTERNS = [
+        { key: "objective", re: /^(?:career\s+objective|objective)$/i },
+        { key: "summary", re: /^(?:professional\s+summary|career\s+summary|executive\s+summary|summary|profile|about\s+me|overview)$/i },
+        { key: "selfProfiles", re: /^(?:self\s+profiles?|personal\s+strengths|personal\s+attributes|key\s+strengths)$/i },
+        { key: "softSkills", re: /^(?:soft\s+skills|interpersonal\s+skills|personal\s+skills|leadership\s*(?:&|and)\s*soft\s+skills)$/i },
+        { key: "skills", re: /^(?:skills|core\s+competencies|technical\s+skills|key\s+skills|areas\s+of\s+expertise|skills\s*(?:&|and)\s*(?:expertise|competencies|tools)|hard\s+skills|software\s*(?:&|and)\s*tools|tools\s*(?:&|and)\s*technologies|competencies|computer\s+competenc(?:e|ies)|computer\s+skills|it\s+skills)$/i },
+        { key: "languages", re: /^(?:languages|language\s+proficiency|spoken\s+languages|language\s+skills)$/i },
+        { key: "experience", re: /^(?:professional\s+experience|work\s+experience|experience|employment\s+history|work\s+history|career\s+history|relevant\s+experience|job\s+experience)$/i },
+        { key: "projects", re: /^(?:projects|selected\s+projects|key\s+projects|portfolio|personal\s+projects|academic\s+projects|notable\s+projects)$/i },
+        { key: "education", re: /^(?:education|academic\s+background|educational\s+qualification[s]?|academic\s+qualification[s]?|qualifications|education\s*(?:&|and)\s*training)$/i },
+        { key: "certs", re: /^(?:certifications|licenses\s*(?:&|and)\s*certifications|certificates|courses\s*(?:&|and)\s*training|training|awards\s*(?:&|and)\s*certifications|honors\s*(?:&|and)\s*awards|achievements|certifications\s*(?:&|and)\s*extra\s*curriculum)$/i },
+        { key: "extracurricular", re: /^(?:extra\s*curricular\s*activit(?:y|ies)|extracurricular\s*activit(?:y|ies)|volunteer\s*activit(?:y|ies))$/i },
+        { key: "personal", re: /^(?:personal\s+profile|personal\s+information|personal\s+details|biodata)$/i },
+        { key: "references", re: /^(?:references|referees)$/i },
+        { key: "declaration", re: /^(?:declaration)$/i }
+      ];
+
+      function detectSectionHeading(line) {
+        const cleaned = line
+          .replace(/^[\d.\-*•#]+\s*/, "")
+          .replace(/[:_|=\-]+$/g, "")
+          .trim();
+        if (!cleaned || cleaned.length > 48) return null;
+        for (const item of SECTION_PATTERNS) {
+          if (item.re.test(cleaned)) return item.key;
+        }
+        return null;
+      }
+
+      const KNOWN_SOFT_WORDS = [
+        "leadership", "communication", "teamwork", "team player", "problem solving", "problem-solving",
+        "time management", "attention to detail", "adaptability", "critical thinking", "collaboration",
+        "creativity", "organization", "organizational", "interpersonal", "negotiation", "mentoring",
+        "decision making", "conflict resolution", "work ethic", "deadline", "quality control", "multitasking",
+        "customer service", "client management", "strategic thinking", "empathy", "presentation"
+      ];
+
+      function isLikelySoftSkill(skillStr) {
+        const low = skillStr.toLowerCase();
+        return KNOWN_SOFT_WORDS.some(w => low.includes(w));
+      }
+
+      const DATE_RANGE_RE = /((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{4}|\d{1,2}\/\d{4}|\b(?:19|20)\d{2}\b)\s*(?:-|to)\s*(Present|Current|Now|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{4}|\d{1,2}\/\d{4}|\b(?:19|20)\d{2}\b)/i;
+
+      function parseExperienceLines(lines) {
+        if (!lines.length) return [];
+        // Check if experience uses General CV key-value table ("Company Name : ...", "Designation : ...")
+        if (lines.some(l => /^(?:company\s+name|designation)\s*[|:\-]+/i.test(l))) {
+          const kvJobs = [];
+          let cur = null;
+          for (const rawL of lines) {
+            const l = rawL.replace(/^\|\s*/, "").trim();
+            if (!l) continue;
+            const compM = l.match(/^company\s+name\s*[|:\-]+\s*(.+)$/i);
+            const desigM = l.match(/^designation\s*[|:\-]+\s*(.+)$/i);
+            const locM = l.match(/^job\s+location\s*[|:\-]+\s*(.+)$/i);
+            const timeM = l.match(/(?:time|duration)\s*(?:\(from-to\))?\s*[|:\-]+\s*(.+)$/i);
+            if (compM) {
+              if (cur) { if (!cur.bullets.length) cur.bullets = [""]; kvJobs.push(cur); }
+              cur = { role: "", company: compM[1].trim(), location: "", from: "", to: "", current: false, bullets: [] };
+              continue;
+            }
+            if (!cur) cur = { role: "", company: "", location: "", from: "", to: "", current: false, bullets: [] };
+            if (desigM) {
+              cur.role = desigM[1].replace(/\.$/, "").trim();
+            } else if (locM) {
+              let locVal = locM[1].trim();
+              const embeddedTime = locVal.match(/(?:time|duration)\s*(?:\(from-to\))?\s*[|:\-]+\s*(.+)$/i);
+              if (embeddedTime) {
+                const tParts = embeddedTime[1].split(/\s*(?:-|to|το)\s*/i);
+                cur.from = (tParts[0] || "").trim();
+                cur.to = (tParts[1] || "").trim();
+                cur.current = /^present$/i.test(cur.to);
+                locVal = locVal.replace(embeddedTime[0], "").trim();
+              }
+              cur.location = locVal;
+            } else if (timeM) {
+              const tParts = timeM[1].split(/\s*(?:-|to|το)\s*/i);
+              cur.from = (tParts[0] || "").trim();
+              cur.to = (tParts[1] || "").trim();
+              cur.current = /^present$/i.test(cur.to);
+            } else {
+              cur.bullets.push(l.replace(/^[-*•▪●◦➤]+\s*/, "").trim());
+            }
+          }
+          if (cur) { if (!cur.bullets.length) cur.bullets = [""]; kvJobs.push(cur); }
+          if (kvJobs.length) return kvJobs;
+        }
+        const jobs = [];
+        let currentJob = null;
+
+        function pushCurrent() {
+          if (!currentJob) return;
+          if (!currentJob.bullets.length) currentJob.bullets = [""];
+          jobs.push(currentJob);
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const isBullet = /^[-*•▪●◦➢▸►]\s+/.test(line);
+          const dateMatch = !isBullet ? line.match(DATE_RANGE_RE) : null;
+
+          if (dateMatch) {
+            const fromStr = dateMatch[1].trim();
+            const toRaw = dateMatch[2].trim();
+            const isCurrent = /^(present|current|now)$/i.test(toRaw);
+            const remainder = line.replace(dateMatch[0], "").replace(/^[|•,\-()\s]+|[|•,\-()\s]+$/g, "").trim();
+
+            // Check if previous non-bullet line was actually the Job Title (e.g., Line 1: Title, Line 2: Company | Date)
+            if (
+              currentJob &&
+              !currentJob.from &&
+              !currentJob.to &&
+              currentJob.bullets.length === 0 &&
+              currentJob.role &&
+              !currentJob.company
+            ) {
+              currentJob.from = fromStr;
+              currentJob.to = isCurrent ? "Present" : toRaw;
+              currentJob.current = isCurrent;
+              if (remainder) {
+                const segs = remainder.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+                currentJob.company = segs[0] || "";
+                if (segs[1]) currentJob.location = segs[1];
+              }
+              continue;
+            }
+
+            pushCurrent();
+            let role = "";
+            let company = "";
+            let location = "";
+
+            if (remainder) {
+              const segs = remainder.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+              if (segs.length >= 2) {
+                role = segs[0];
+                company = segs[1];
+                location = segs.slice(2).join(", ");
+              } else if (/\s+at\s+/i.test(remainder)) {
+                const atParts = remainder.split(/\s+at\s+/i);
+                role = atParts[0].trim();
+                company = atParts.slice(1).join(" at ").trim();
+              } else {
+                role = remainder;
+              }
+            }
+
+            currentJob = {
+              role,
+              company,
+              location,
+              from: fromStr,
+              to: isCurrent ? "Present" : toRaw,
+              current: isCurrent,
+              bullets: []
+            };
+          } else if (!currentJob) {
+            // First job starts without a date on line 1
+            const segs = line.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+            currentJob = {
+              role: segs[0] || line.replace(/^[-*•▪●◦➢▸►]\s+/, ""),
+              company: segs[1] || "",
+              location: segs[2] || "",
+              from: "",
+              to: "",
+              current: false,
+              bullets: []
+            };
+          } else if (!isBullet && !currentJob.company && currentJob.bullets.length === 0 && line.length < 75) {
+            const segs = line.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+            currentJob.company = segs[0] || line;
+            if (segs[1] && !currentJob.location) currentJob.location = segs[1];
+          } else {
+            const cleanBullet = line.replace(/^[-*•▪●◦➢▸►\d.)]+\s+/, "").trim();
+            if (cleanBullet) currentJob.bullets.push(cleanBullet);
+          }
+        }
+
+        pushCurrent();
+        return jobs;
+      }
+
+      function parseProjectsLines(lines) {
+        if (!lines.length) return [];
+        const projects = [];
+        let cur = null;
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const isBullet = /^[-*•▪●◦➢▸►]\s+/.test(line);
+          const dateMatch = !isBullet ? line.match(/(?:\b(?:19|20)\d{2}\s*(?:-|to)\s*(?:Present|Current|(?:19|20)\d{2})\b|\b(?:19|20)\d{2}\b)/i) : null;
+
+          if (!isBullet && (!cur || dateMatch || (line.length < 75 && cur.bullets.length > 0 && !/[.]$/.test(line)))) {
+            if (cur) {
+              if (!cur.bullets.length) cur.bullets = [""];
+              projects.push(cur);
+            }
+            let dStr = dateMatch ? dateMatch[0].trim() : "";
+            let rest = dStr ? line.replace(dateMatch[0], "").replace(/^[|•,\-()\s]+|[|•,\-()\s]+$/g, "").trim() : line;
+            const parts = rest.split(/\s*(?:\||—|–)\s*/).map(s => s.trim()).filter(Boolean);
+            cur = {
+              name: parts[0] || rest,
+              tech: parts[1] || "",
+              dates: dStr,
+              bullets: []
+            };
+          } else if (cur) {
+            const cleanB = line.replace(/^[-*•▪●◦➢▸►]\s+/, "").trim();
+            if (/^(?:tools|tech|technologies|stack)\s*:/i.test(cleanB) && !cur.tech) {
+              cur.tech = cleanB.replace(/^(?:tools|tech|technologies|stack)\s*:/i, "").trim();
+            } else if (cleanB) {
+              cur.bullets.push(cleanB);
+            }
+          }
+        }
+
+        if (cur) {
+          if (!cur.bullets.length) cur.bullets = [""];
+          projects.push(cur);
+        }
+        return projects;
+      }
+
+      function parseEducationLines(lines) {
+        if (!lines.length) return [];
+        const eduList = [];
+        let cur = null;
+        const DEGREE_RE = /\b(?:bachelor|master|ph\.?d|doctorate|associate|diploma|b\.?\s?sc|b\.?\s?a|b\.?\s?b\.?\s?a|b\.?\s?com|b\.?\s?eng|b\.?\s?tech|m\.?\s?sc|m\.?\s?a|m\.?\s?b\.?\s?a|m\.?\s?com|h\.?\s?s\.?\s?c|s\.?\s?s\.?\s?c|higher\s+secondary|secondary\s+school)\b/i;
+
+        for (const rawLine of lines) {
+          const line = rawLine.replace(/^[-*•▪●◦]\s+/, "").trim();
+          if (!line) continue;
+
+          const yearMatch = line.match(/(?:\b(?:19|20)\d{2}\s*(?:-|to)\s*(?:Present|(?:19|20)\d{2})\b|\b(?:19|20)\d{2}\b)/i);
+          const gpaMatch = line.match(/\b(?:c?gpa|grade|result|division)\s*[:\-]?\s*[a-z0-9.+/()\s]{1,28}/i);
+          const isDegreeLine = DEGREE_RE.test(line);
+
+          if (isDegreeLine || !cur) {
+            if (cur) eduList.push(cur);
+            let work = line;
+            let yr = "";
+            if (yearMatch) {
+              yr = yearMatch[0].trim();
+              work = work.replace(yearMatch[0], "").replace(/^[|•,\-()\s]+|[|•,\-()\s]+$/g, "").trim();
+            }
+            const segs = work.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+            let degPart = segs[0] || work;
+            let subjectPart = "";
+            const inMatch = degPart.match(/^(.+?)\s+(?:in|—|–|-)\s+(.+)$/i);
+            if (inMatch) {
+              degPart = inMatch[1].trim();
+              subjectPart = inMatch[2].trim();
+            }
+            cur = {
+              degree: degPart,
+              subject: subjectPart,
+              school: segs[1] || "",
+              year: yr,
+              location: segs[2] || "",
+              details: gpaMatch ? gpaMatch[0].trim() : ""
+            };
+          } else {
+            let work = line;
+            if (yearMatch && !cur.year) {
+              cur.year = yearMatch[0].trim();
+              work = work.replace(yearMatch[0], "").replace(/^[|•,\-()\s]+|[|•,\-()\s]+$/g, "").trim();
+            }
+            if (gpaMatch && !cur.details) {
+              cur.details = gpaMatch[0].trim();
+              work = work.replace(gpaMatch[0], "").replace(/^[|•,\-()\s]+|[|•,\-()\s]+$/g, "").trim();
+            }
+            if (work) {
+              const segs = work.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+              if (!cur.school) {
+                cur.school = segs[0] || work;
+                if (segs[1] && !cur.location) cur.location = segs[1];
+              } else if (!cur.location && segs[0].length < 45) {
+                cur.location = segs[0];
+              } else if (!cur.details) {
+                cur.details = work;
+              }
+            }
+          }
+        }
+
+        if (cur) eduList.push(cur);
+        return eduList;
+      }
+
+      function parseLanguagesLines(lines) {
+        const result = [];
+        const levelMap = [
+          { re: /\b(?:native|mother\s*tongue|bilingual)\b/i, val: "Native" },
+          { re: /\b(?:fluent|c1|c2|proficient)\b/i, val: "Fluent" },
+          { re: /\b(?:professional|working|b2)\b/i, val: "Professional Working" },
+          { re: /\b(?:conversational|intermediate|b1)\b/i, val: "Conversational" },
+          { re: /\b(?:basic|elementary|beginner|a1|a2)\b/i, val: "Basic" }
+        ];
+
+        for (const rawLine of lines) {
+          const line = rawLine.replace(/^[-*•▪●◦]\s+/, "").trim();
+          if (!line) continue;
+          const items = line.split(/\s*[,|•;/]\s*/).map(s => s.trim()).filter(Boolean);
+          for (const item of items) {
+            let level = "Fluent";
+            let name = item;
+            for (const lm of levelMap) {
+              if (lm.re.test(item)) {
+                level = lm.val;
+                name = item.replace(lm.re, "");
+                break;
+              }
+            }
+            name = name.replace(/[():\-–—]+/g, " ").replace(/\s+/g, " ").trim();
+            if (name && name.length <= 28 && !result.some(r => r.name.toLowerCase() === name.toLowerCase())) {
+              result.push({ name: toTitleCaseIfAllCaps(name), level });
+            }
+          }
+        }
+        return result.length ? result : [{ name: "", level: "Native" }];
+      }
+
+      function parseResumeTextToState(rawText) {
+        const normalized = normalizeResumeRawText(rawText);
+        const allLines = normalized.split("\n").map(l => l.trim()).filter(Boolean);
+
+        const nextState = structuredClone(BLANK_DATA);
+        nextState.options = { ...state.options };
+        // Preserve existing 300x300 photo if the user already uploaded one
+        if (state.photo) {
+          nextState.photo = state.photo;
+          nextState.photoShape = state.photoShape;
+          nextState.photoZoom = state.photoZoom;
+          nextState.photoOffsetY = state.photoOffsetY;
+        }
+
+        // Partition lines into headerLines + named sections
+        const headerLines = [];
+        const sections = {
+          objective: [],
+          summary: [],
+          selfProfiles: [],
+          skills: [],
+          softSkills: [],
+          languages: [],
+          experience: [],
+          projects: [],
+          education: [],
+          certs: [],
+          extracurricular: [],
+          personal: [],
+          references: [],
+          declaration: []
+        };
+
+        let activeSection = null;
+        for (const line of allLines) {
+          const detected = detectSectionHeading(line);
+          if (detected) {
+            activeSection = detected;
+            continue;
+          }
+          if (!activeSection) headerLines.push(line);
+          else sections[activeSection].push(line);
+        }
+
+        // --- Extract Contact Info from Header (and full text fallback) ---
+        const fullText = allLines.join("\n");
+        const emailMatch = fullText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        if (emailMatch) nextState.email = emailMatch[0];
+
+        // Match phone numbers (avoiding year ranges like 2020-2024)
+        const phoneCandidates = fullText.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{3,6}/g) || [];
+        for (const cand of phoneCandidates) {
+          const digits = cand.replace(/\D/g, "");
+          if (digits.length >= 7 && digits.length <= 15 && !/^(?:19|20)\d{2}(?:19|20)\d{2}$/.test(digits)) {
+            nextState.phone = cand.trim();
+            break;
+          }
+        }
+
+        // Extract links (LinkedIn, GitHub, Behance, Fiverr, Upwork, portfolio URLs)
+        const urlMatches = fullText.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com\/in\/[^\s|,;]+|github\.com\/[^\s|,;]+|behance\.net\/[^\s|,;]+|fiverr\.com\/[^\s|,;]+|upwork\.com\/[^\s|,;]+|dribbble\.com\/[^\s|,;]+|[a-zA-Z0-9-]+\.(?:com|net|org|io|me|dev|bd|co|uk|design|studio)(?:\/[^\s|,;]*)?)/gi) || [];
+        const cleanLinks = [];
+        for (const u of urlMatches) {
+          const trimmed = u.replace(/[.,;:)]+$/, "");
+          if (trimmed.includes("@")) continue;
+          if (!cleanLinks.some(x => x.toLowerCase() === trimmed.toLowerCase())) {
+            cleanLinks.push(trimmed);
+          }
+        }
+        nextState.links = cleanLinks.length ? cleanLinks.slice(0, 5) : [""];
+
+        // Parse Name, Headline, and City/Country from top headerLines
+        const pureHeaderTextLines = [];
+        for (const hLine of headerLines) {
+          const segments = hLine.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+          for (const seg of segments) {
+            if (nextState.email && seg.includes(nextState.email)) continue;
+            if (nextState.phone && seg.includes(nextState.phone)) continue;
+            if (/^(?:https?:\/\/|www\.|linkedin\.com|github\.com|behance\.net|fiverr\.com)/i.test(seg)) continue;
+
+            // Check if segment looks like "City, Country" or "City, State"
+            if (!nextState.city && /^[A-Za-z .'-]+,\s*[A-Za-z .'-]+$/.test(seg) && seg.length <= 50 && !/\b(?:engineer|designer|editor|developer|manager|analyst|specialist|retoucher)\b/i.test(seg)) {
+              const cParts = seg.split(",");
+              nextState.city = cParts.slice(0, -1).join(",").trim();
+              nextState.country = cParts[cParts.length - 1].trim();
+              continue;
+            }
+            pureHeaderTextLines.push(seg);
+          }
+        }
+
+        const filteredHeaderLines = pureHeaderTextLines.filter(l => !/^(?:curriculum\s+vitae?|resume|cv|of)$/i.test(l.trim()));
+        if (filteredHeaderLines.length > 0) {
+          const nameCand = filteredHeaderLines[0].replace(/^(?:resume|curriculum\s+vitae?|cv)\s*[:\-]?\s*/i, "").trim();
+          if (nameCand && nameCand.length <= 45) {
+            nextState.name = toTitleCaseIfAllCaps(nameCand);
+          }
+        }
+        if (filteredHeaderLines.length > 1 && filteredHeaderLines[1].length <= 95 && !/^(?:phone|e-?mail|mobile)/i.test(filteredHeaderLines[1])) {
+          nextState.headline = filteredHeaderLines[1];
+        }
+
+        // --- Populate Summary ---
+        if (sections.summary.length) {
+          nextState.summary = sections.summary.join(" ").replace(/\s+/g, " ").trim();
+        }
+
+        // --- Populate Hard & Soft Skills ---
+        const addParsedSkill = (rawSkill, forceSoft = false) => {
+          const s = rawSkill.replace(/^[-*•▪●◦]+\s*/, "").replace(/\.$/, "").trim();
+          if (!s || s.length > 48) return;
+          const target = (forceSoft || isLikelySoftSkill(s)) ? nextState.softSkills : nextState.hardSkills;
+          if (!target.some(x => x.toLowerCase() === s.toLowerCase())) {
+            target.push(s);
           }
         };
-        reader.readAsText(file);
-        e.target.value = "";
+
+        for (const sLine of sections.skills) {
+          const colonIdx = sLine.indexOf(":");
+          const body = (colonIdx > 0 && colonIdx < 38) ? sLine.slice(colonIdx + 1) : sLine;
+          body.split(/\s*[,|•·;/]\s*/).forEach(tok => addParsedSkill(tok, false));
+        }
+
+        for (const ssLine of sections.softSkills) {
+          const colonIdx = ssLine.indexOf(":");
+          const body = (colonIdx > 0 && colonIdx < 38) ? ssLine.slice(colonIdx + 1) : ssLine;
+          body.split(/\s*[,|•·;/]\s*/).forEach(tok => addParsedSkill(tok, true));
+        }
+
+        // --- Populate Languages ---
+        nextState.languages = parseLanguagesLines(sections.languages);
+
+        // --- Populate Experience ---
+        const parsedJobs = parseExperienceLines(sections.experience);
+        nextState.experience = parsedJobs.length
+          ? parsedJobs
+          : [{ role: "", company: "", location: "", from: "", to: "", current: false, bullets: [""] }];
+
+        // --- Populate Projects ---
+        nextState.projects = parseProjectsLines(sections.projects);
+
+        // --- Populate Education ---
+        const parsedEdu = parseEducationLines(sections.education);
+        nextState.education = parsedEdu.length
+          ? parsedEdu
+          : [{ degree: "", subject: "", school: "", year: "", location: "", details: "" }];
+
+        // --- Populate Certifications ---
+        nextState.certs = sections.certs
+          .map(c => c.replace(/^[-*•▪●◦\d.)]+\s+/, "").trim())
+          .filter(Boolean);
+
+        // --- Populate General CV Sections ---
+        if (sections.objective.length) {
+          nextState.objective = sections.objective.join(" ").replace(/\s+/g, " ").trim();
+        }
+        if (sections.selfProfiles.length) {
+          nextState.selfProfiles = sections.selfProfiles
+            .map(s => s.replace(/^[-*•▪●◦➤➢▸►\d.)]+\s*/, "").trim())
+            .filter(Boolean);
+        }
+        if (sections.extracurricular.length) {
+          nextState.extracurricular = sections.extracurricular
+            .map(s => s.replace(/^[-*•▪●◦➤➢▸►\d.)]+\s*/, "").trim())
+            .filter(Boolean);
+        }
+        if (sections.declaration.length) {
+          nextState.declaration = sections.declaration.join(" ").replace(/\s+/g, " ").trim();
+        }
+
+        // Extract Computer Competence key-values if present in skills lines
+        for (const sLine of sections.skills) {
+          if (/^operating\s+system\s*:/i.test(sLine)) {
+            nextState.computer.os = sLine.replace(/^operating\s+system\s*:/i, "").trim();
+          } else if (/^application\s+program\s*:/i.test(sLine)) {
+            nextState.computer.apps = sLine.replace(/^application\s+program\s*:/i, "").trim();
+          }
+        }
+
+        // Parse Personal Profile key-value lines
+        const pMap = [
+          [/^father'?s?\s+name\s*[|:\-]+\s*(.+)$/i, "father"],
+          [/^mother'?s?\s+name\s*[|:\-]+\s*(.+)$/i, "mother"],
+          [/^permanent\s+address\s*[|:\-]+\s*(.+)$/i, "permAddr"],
+          [/^present\s+address\s*[|:\-]+\s*(.+)$/i, "presentAddr"],
+          [/^date\s+of\s+birth\s*[|:\-]+\s*(.+)$/i, "dob"],
+          [/^birth\s+place\s*[|:\-]+\s*(.+)$/i, "birthPlace"],
+          [/^home\s+district\s*[|:\-]+\s*(.+)$/i, "homeDistrict"],
+          [/^gender\s*[|:\-]+\s*(.+)$/i, "gender"],
+          [/^nationality\s*[|:\-]+\s*(.+)$/i, "nationality"],
+          [/^national\s+id(?:\s+no\.?)?\s*[|:\-]+\s*(.+)$/i, "nid"],
+          [/^marital\s+status\s*[|:\-]+\s*(.+)$/i, "marital"],
+          [/^religion\s*[|:\-]+\s*(.+)$/i, "religion"],
+          [/^blood\s+group\s*[|:\-]+\s*(.+)$/i, "blood"]
+        ];
+        for (const pLine of sections.personal) {
+          const cleanP = pLine.replace(/^\|\s*/, "").trim();
+          for (const [rx, pk] of pMap) {
+            const m = cleanP.match(rx);
+            if (m && m[1]) {
+              let val = m[1].replace(/\.$/, "").trim();
+              if (pk === "blood") val = val.replace(/^0([+-])$/, "O$1");
+              nextState.personal[pk] = val;
+              break;
+            }
+          }
+        }
+
+        // Stay strictly in the currently opened CV format
+        nextState.cvMode = state.cvMode || "ats";
+
+        return nextState;
+      }
+
+      function applyAutoConvertedText(rawText, sourceLabel) {
+        const cleaned = cleanString(normalizeResumeRawText(rawText));
+        if (!cleaned || cleaned.replace(/[^a-zA-Z0-9]/g, "").length < 20) {
+          setConvertStatus(
+            `Could not read selectable text from "${sourceLabel}". If this is a scanned image PDF, paste your CV text using "Paste Raw CV Text" or upload a DOCX/TXT file.`,
+            "warn"
+          );
+          showToast("No readable text found in file.");
+          return;
+        }
+
+        lastExtractedRawText = cleaned;
+        btnToggleExtracted.style.display = "inline-block";
+
+        state = parseResumeTextToState(cleaned);
+        hydrateForm();
+        updateAll();
+
+        const jobCount = state.experience.filter(e => e.role || e.company).length;
+        const skillCount = state.hardSkills.length + state.softSkills.length;
+        const modeLabel = state.cvMode === "details" ? "General CV" : "ATS CV";
+        setConvertStatus(
+          `Converted "${sourceLabel}" into ${modeLabel}: ${state.name || "Contact Info"}, ${jobCount} job(s), ${skillCount} skill(s), sanitized & ready to download.`,
+          "ok"
+        );
+        showToast(`CV auto-converted to ${modeLabel} format!`);
+      }
+
+      async function handleUploadedCvFile(file) {
+        if (!file) return;
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        setConvertStatus(`Reading and converting "${file.name}" to ATS format...`, "busy");
+
+        try {
+          if (ext === "json" || file.type === "application/json") {
+            const text = await file.text();
+            state = normalizeState(JSON.parse(text));
+            hydrateForm();
+            updateAll();
+            setConvertStatus(`Loaded JSON backup "${file.name}" successfully.`, "ok");
+            showToast("Loaded CV JSON successfully.");
+            return;
+          }
+
+          if (ext === "docx") {
+            const buf = await file.arrayBuffer();
+            const text = await extractTextFromDocx(buf);
+            applyAutoConvertedText(text, file.name);
+            return;
+          }
+
+          if (ext === "pdf" || file.type === "application/pdf") {
+            const buf = await file.arrayBuffer();
+            const text = await extractTextFromPdf(buf);
+            applyAutoConvertedText(text, file.name);
+            return;
+          }
+
+          if (ext === "html" || ext === "htm" || file.type === "text/html") {
+            const htmlStr = await file.text();
+            const text = extractTextFromHtmlString(htmlStr);
+            applyAutoConvertedText(text, file.name);
+            return;
+          }
+
+          if (ext === "doc") {
+            const buf = await file.arrayBuffer();
+            const text = extractTextFromLegacyDoc(buf);
+            applyAutoConvertedText(text, file.name);
+            return;
+          }
+
+          // TXT, MD, RTF, or generic text
+          const rawTxt = await file.text();
+          const finalTxt = ext === "rtf" ? extractTextFromRtf(rawTxt) : rawTxt;
+          applyAutoConvertedText(finalTxt, file.name);
+        } catch (err) {
+          console.error(err);
+          setConvertStatus(
+            `Error reading "${file.name}". Try saving it as .docx or .txt, or click "Paste Raw CV Text".`,
+            "warn"
+          );
+          showToast("Could not parse uploaded CV file.");
+        }
+      }
+
+      // Wire both Upload CV inputs (top bar + card) and Drag & Drop zone
+      ["input-upload-cv-top", "input-upload-cv-card"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("change", (e) => {
+          if (e.target.files[0]) handleUploadedCvFile(e.target.files[0]);
+          e.target.value = "";
+        });
+      });
+
+      const cvDropZone = document.getElementById("cv-drop-zone");
+      ["dragenter", "dragover"].forEach(evt => {
+        cvDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          cvDropZone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(evt => {
+        cvDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          cvDropZone.classList.remove("dragover");
+        });
+      });
+      cvDropZone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleUploadedCvFile(file);
       });
 
       // Initial render
